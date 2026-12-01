@@ -7317,6 +7317,32 @@
     ]
   },
   {
+    "uri": "c::7819352448::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc",
+    "slug": "mineless",
+    "name": "MINELESS",
+    "hero": "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bdb1690-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+    "length": 28.65,
+    "sleeps": 6,
+    "cabins": 3,
+    "builtYear": 2016,
+    "builder": "Mangusta ",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": 1000000,
+    "weekPricingFrom": null,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
     "uri": "c::7580644653::vessel::d5cc7877-fe8c-11ed-889f-43d4bb723744",
     "slug": "firefly",
     "name": "FIREFLY",
@@ -7691,6 +7717,26 @@
     ]
   },
   {
+    "uri": "c::7646090758::vessel::d5cc4e94-fe8c-11ed-889f-43d4bb723744",
+    "slug": "grace",
+    "name": "GRACE",
+    "hero": "/media/media::image::a::vessel::d5cc4e94-fe8c-11ed-889f-43d4bb723744::assets::768a5100-ab34-11ef-94b9-7de7a5ef81d0/{imageVariant}",
+    "length": 28,
+    "sleeps": 10,
+    "cabins": 5,
+    "builtYear": 2013,
+    "builder": "Aegean Yachts",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 4400000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2027"
+    ]
+  },
+  {
     "uri": "c::8164602117::vessel::d5cc7878-fe8c-11ed-889f-43d4bb723744",
     "slug": "pacha",
     "name": "PACHA",
@@ -7711,26 +7757,6 @@
       "summer-2027",
       "summer-2028",
       "summer-2029"
-    ]
-  },
-  {
-    "uri": "c::7646090758::vessel::d5cc4e94-fe8c-11ed-889f-43d4bb723744",
-    "slug": "grace",
-    "name": "GRACE",
-    "hero": "/media/media::image::a::vessel::d5cc4e94-fe8c-11ed-889f-43d4bb723744::assets::768a5100-ab34-11ef-94b9-7de7a5ef81d0/{imageVariant}",
-    "length": 28,
-    "sleeps": 10,
-    "cabins": 5,
-    "builtYear": 2013,
-    "builder": "Aegean Yachts",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 4400000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2027"
     ]
   },
   {
@@ -8324,6 +8350,33 @@
     ]
   },
   {
+    "uri": "c::8294320436::vessel::260a42c0-1ba0-11f1-8c88-73b19f1925aa",
+    "slug": "funky-choice",
+    "name": "FUNKY CHOICE",
+    "hero": "/media/media::image::a::vessel::260a42c0-1ba0-11f1-8c88-73b19f1925aa::assets::bfde6420-1ba6-11f1-ae4c-d9490e1c564e/{imageVariant}",
+    "length": 27,
+    "sleeps": 8,
+    "cabins": 4,
+    "builtYear": 2025,
+    "builder": "Floeth Yachts",
+    "yachtType": [
+      "Motor",
+      "Power Catamaran"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 6800000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "summer-2029",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
     "uri": "c::8164602117::vessel::d5cca2bb-fe8c-11ed-889f-43d4bb723744",
     "slug": "lotus",
     "name": "LOTUS",
@@ -8366,32 +8419,6 @@
       "summer-2027",
       "winter-2026",
       "winter-2027"
-    ]
-  },
-  {
-    "uri": "c::8294320436::vessel::260a42c0-1ba0-11f1-8c88-73b19f1925aa",
-    "slug": "funky-choice",
-    "name": "FUNKY CHOICE",
-    "hero": "/media/media::image::a::vessel::260a42c0-1ba0-11f1-8c88-73b19f1925aa::assets::bfde6420-1ba6-11f1-ae4c-d9490e1c564e/{imageVariant}",
-    "length": 27,
-    "sleeps": 8,
-    "cabins": 4,
-    "builtYear": 2025,
-    "builder": "Floeth Yachts",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 6800000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "summer-2029",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
     ]
   },
   {

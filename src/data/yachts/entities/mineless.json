@@ -1,0 +1,191 @@
+{
+  "lastModified": null,
+  "uri": "c::7819352448::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc",
+  "yachtType": [
+    "Motor"
+  ],
+  "description": "Operating Area: Palm Beach, Boca Raton, Delray Beach\n\nMINELESS is a 28.65m / 94ft Luxury Motor Yacht built in 2016 by Mangusta. Sleeping 6 guests in 3 cabins.",
+  "blueprint": {
+    "name": "MINELESS",
+    "images": [
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bdb1690-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bdbb2d0-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd65ba0-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bdaa160-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd83060-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd968e0-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bdaef80-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bdbb2d1-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd8a590-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd74600-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bda5340-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bdc2800-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd9de10-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd98ff0-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd91ac0-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd7e240-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}",
+      "/media/media::image::a::vessel::8e417300-e8b3-11f1-802c-4971ad1aa3dc::assets::4bd83061-e8b5-11f1-9768-8f5cf6055f5a/{imageVariant}"
+    ],
+    "make": "Mangusta ",
+    "maxCrew": 1,
+    "sleeps": 6,
+    "basePort": {
+      "uri": "a::place::4e05fef0-cf16-11ee-bb79-ade526a67b32",
+      "name": "Boca Raton",
+      "coordinates": {
+        "latitude": 26.36751583358675,
+        "longitude": -80.12940723023438
+      },
+      "country": "United States"
+    },
+    "cruisingCapacity": 0,
+    "builtYear": 2016,
+    "cabinLayout": [],
+    "cabins": 3,
+    "length": 28.65,
+    "beam": 6.71,
+    "draft": 1.65,
+    "hullType": "",
+    "amenities": [
+      {
+        "label": "Air Conditioning"
+      },
+      {
+        "label": "Water maker"
+      }
+    ]
+  },
+  "crew": [],
+  "pricing": {
+    "dayPricingFrom": {
+      "currency": "USD",
+      "price": 1000000,
+      "displayCurrency": "USD",
+      "displayPrice": 1000000,
+      "unit": "HOUR"
+    },
+    "dayPricingTo": {
+      "currency": "USD",
+      "price": 1500000,
+      "displayCurrency": "USD",
+      "displayPrice": 1500000,
+      "unit": "DAY"
+    },
+    "pricingInfo": [
+      {
+        "name": "4 Hours",
+        "effectiveDates": [
+          {
+            "from": "2026-01-01T00:00:00.000Z",
+            "to": "2026-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2027-01-01T00:00:00.000Z",
+            "to": "2027-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-01-01T00:00:00.000Z",
+            "to": "2028-12-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "USD",
+          "charterFee": 1000000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "HOUR",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 1000000,
+              "amount": 1000000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 1000000,
+          "subTotal": 1000000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Florida, US, United States",
+            "type": "State",
+            "category": [
+              "Florida"
+            ],
+            "coordinates": [
+              -83.13354787154184,
+              28.36636070660095
+            ],
+            "bbox": [
+              -87.6074378816535,
+              24.542349340056262,
+              -80.04130722193477,
+              31.00167331692866
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "8 Hours",
+        "effectiveDates": [
+          {
+            "from": "2026-01-01T00:00:00.000Z",
+            "to": "2026-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2027-01-01T00:00:00.000Z",
+            "to": "2027-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-01-01T00:00:00.000Z",
+            "to": "2028-12-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "USD",
+          "charterFee": 1500000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "DAY",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 1500000,
+              "amount": 1500000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 1500000,
+          "subTotal": 1500000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Florida, US, United States",
+            "type": "State",
+            "category": [
+              "Florida"
+            ],
+            "coordinates": [
+              -83.13354787154184,
+              28.36636070660095
+            ],
+            "bbox": [
+              -87.6074378816535,
+              24.542349340056262,
+              -80.04130722193477,
+              31.00167331692866
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      }
+    ]
+  }
+}

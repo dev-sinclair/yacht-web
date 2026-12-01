@@ -1,10 +1,10 @@
 {
-  "lastModified": 1789638500020,
+  "lastModified": 1796075578279,
   "uri": "c::7646090758::vessel::d5cc4e94-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Motor"
   ],
-  "description": "Base / Home Port: Split, Croatia\nOperating Area: Adriatic Sea, Croatia, Montenegro\n\nGRACE is a modern 28 m motor yacht built in 2013 by Aegean Yachts and started her first charter season in 2018. M/Y GRACE is an extraordinary yacht kept in mint condition that allows you to fully explore the Adriatic coastline.\n\nGRACE has an extremely spacious layout for yacht of her size. She features an amazing and wide salon with panoramic windows allowing bright and voluminous feel throughout. The functional layout provides both cozy and dynamic areas for the guests to socialize and relax. Accommodating 10 guests in five elegantly designed cabins all with ensuite facilities providing all the comfort and amenities of a five-star hotel. Enjoy the scenery as you jump on the yacht’s kayak and be free as a kid using great variety of available water toys.\n\nHer professional crew of 4 will make your charter experience the best ever!",
+  "description": "Operating Area: Adriatic Sea, Croatia, Montenegro\n\nGRACE is a modern 28 m motor yacht built in 2013 by Aegean Yachts and started her first charter season in 2018. M/Y GRACE is an extraordinary yacht kept in mint condition that allows you to fully explore the Adriatic coastline.\n\nGRACE has an extremely spacious layout for yacht of her size. She features an amazing and wide salon with panoramic windows allowing bright and voluminous feel throughout. The functional layout provides both cozy and dynamic areas for the guests to socialize and relax. Accommodating 10 guests in five elegantly designed cabins all with ensuite facilities providing all the comfort and amenities of a five-star hotel. Enjoy the scenery as you jump on the yacht’s kayak and be free as a kid using great variety of available water toys.\n\nHer professional crew of 4 will make your charter experience the best ever!",
   "blueprint": {
     "name": "GRACE",
     "images": [
@@ -42,6 +42,15 @@
     "model": "",
     "maxCrew": 4,
     "sleeps": 10,
+    "basePort": {
+      "uri": "a::place::27c28dba-b3ee-11ed-9755-325096b39f47",
+      "name": "Split",
+      "coordinates": {
+        "latitude": 43.51359615,
+        "longitude": 16.43884676
+      },
+      "country": "Croatia"
+    },
     "cruisingCapacity": 0,
     "builtYear": 2013,
     "architect": "In house Aegean Yachts",
