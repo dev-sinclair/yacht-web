@@ -1,11 +1,11 @@
 {
-  "lastModified": 1784542907165,
+  "lastModified": 1796203461664,
   "uri": "c::18231584005::vessel::d5cca486-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Sailing",
     "Catamaran"
   ],
-  "description": "Operating Area: Greece\n\nWORLD’S END is a Fountaine Pajot Galathea 65 and a boat to fall in love with. The absolute best-seller in our fleet is not without reason the most requested vessel for repeat customers. Having undergone a total refit in 2016 she looks more beautiful than ever. Its stylish design, decorated with colorful cushions puts you in a playful, though relaxed mood throughout your journey. This sailing yacht catamaran was built to highest industry standards to guarantee your safety and comfort under all circumstances.\n\nThe moment you set your foot on board, you will be overwhelmed by the luxurious and translucent interior, by the comfortable and spacious cabins, the relaxing atmosphere of the deck areas, the intriguing variety of water toys and most of all the amazing service of the WORLD’S END crew, who will make you feel extravagantly spoiled in every way.\n​\nAccommodating up to 10 guests, in one King size cabin, three Queen size cabins and one twin cabin, all equipped with private bathroom facilities, it is perfectly suitable for sublime vacations with your family or friends. The aft deck will make you feel like sitting on the private terrace of your summer bungalow, enjoying the tranquility and comfort, either having a deliciously prepared meal, created according to your desires by your Chef with a vast variety of Mediterranean flavors, either simply relaxing and blending in with the amazing environment your Captain will have taken you to.\n​\nThe sailing catamaran WORLD'S END will bring you to the most beautiful places in the Mediterranean while traveling in all comfort and privacy. Guided by her crew you will yourself discover the magnificent islands, nature and culture.\n​\nIf you feel like maintaining your daily exercise and to digest the delicious meals, (you probably will gain a few pounds), there are numerous water toys waiting for you, which are going to make you feel like playing in your own amusement park, whether you are being towed on a tube, banana, or water-skis, paddle boarding, wake boarding or having a small trip in the kayaks, or living the ultimate experience of diving with one of the sea-bobs. If you’ve ever used a sea-bob before, you know what it feels like.\nDuring the hours between meals and playing in the crystal blue waters, you can either relax sunbathing on the comfortable mattresses on all decks, play with the dolphins, who often swim alongside the boats in Greece, or simply and harmoniously savour the dreamlike scenery during a sunset, whilst sipping a cocktail or a glass of champagne on the cozy upper deck.\n\nWORLD’S END will take you on a journey that will not easily be forgotten. The itinerary, activities and the menu will be based on your input and preferences to guarantee you and your guests will have a unique experience to cherish long after.",
+  "description": "Operating Area: Seychelles\n\nStep aboard WORLD’S END, a stunning Fountaine Pajot Galathea 65 and one of the most beloved yachts in our fleet. Fully refitted in 2016 and continuously upgraded since, this exceptional sailing catamaran combines performance, elegance, and comfort in perfect harmony.\n\nHer stylish design, highlighted by vibrant, playful accents, creates an atmosphere that is both luxurious and relaxed. Built to the highest industry standards, WORLD’S END ensures your safety and comfort throughout your voyage.\n\nFrom the moment you step on board, you’ll be captivated by her bright, elegant interiors, spacious and serene cabins, and generous deck areas designed for total relaxation. Whether you’re lounging in the sun, enjoying the sea breeze over a gourmet meal, or indulging in water sports, every detail invites you to unwind and enjoy.\nAccommodating up to 10 guests, WORLD’S END features one King cabin, three Queen cabins, and one Twin cabin, each with private en-suite facilities. Ideal for families or groups of friends, she offers an intimate yet indulgent setting for unforgettable Mediterranean adventures.\n\nOn the aft deck, you’ll feel as though you’re dining on your own private seaside terrace — savoring exquisite dishes prepared by your personal Chef, inspired by Mediterranean flavors and your individual preferences.\nFor those seeking excitement, WORLD’S END offers a thrilling collection of water toys, including seabobs, paddleboards, water skis, wakeboards, kayaks, tubes, and more — transforming the sea into your private playground. And with a top sailing speed of 11 knots, adventure is always within reach.\n\nWhen it’s time to slow down, bask on the sunbeds, watch dolphins play alongside the yacht, or toast the sunset from the cozy upper deck with a glass of champagne in hand.\n\nGuided by her professional and attentive crew, WORLD’S END will take you to the most beautiful destinations in the Mediterranean — where every moment is crafted around your desires. From your itinerary to your meals and daily activities, everything is customized to create a truly one-of-a-kind experience you’ll treasure long after the journey ends.\n\nWORLD’S END isn’t just a yacht — it’s a feeling, an experience, a memory waiting to be made.",
   "blueprint": {
     "name": "WORLD'S END",
     "images": [
@@ -35,13 +35,13 @@
     "maxCrew": 3,
     "sleeps": 10,
     "basePort": {
-      "uri": "a::place::f8079970-5bf8-11f0-b250-a14aba6c4f33",
-      "name": "Nea Peramos Marina",
+      "uri": "a::place::f8cedbd0-b3ed-11ed-a4a5-325096b39f47",
+      "name": "Mahé",
       "coordinates": {
-        "latitude": 37.99993867559947,
-        "longitude": 23.42040940867487
+        "latitude": -4.677879392487214,
+        "longitude": 55.46815540175682
       },
-      "country": "Greece"
+      "country": "Seychelles"
     },
     "cruisingCapacity": 0,
     "builtYear": 2011,
@@ -70,7 +70,7 @@
     "beam": 9.48,
     "draft": 1.28,
     "hullType": "Catamaran",
-    "hullConstruction": "",
+    "hullConstruction": "GRP",
     "superStructure": [],
     "engines": "2 x 150 HP Volvo D3",
     "amenities": [
@@ -238,19 +238,11 @@
     },
     "pricingInfo": [
       {
-        "name": "High Season (July & August)",
+        "name": "High Season (December 17 - January 9)",
         "effectiveDates": [
           {
-            "from": "2026-07-01T00:00:00.000Z",
-            "to": "2026-08-31T23:59:59.999Z"
-          },
-          {
-            "from": "2027-07-01T00:00:00.000Z",
-            "to": "2027-08-31T23:59:59.999Z"
-          },
-          {
-            "from": "2028-07-01T00:00:00.000Z",
-            "to": "2028-08-31T23:59:59.999Z"
+            "from": "2026-12-17T00:00:00.000Z",
+            "to": "2027-01-09T23:59:59.999Z"
           }
         ],
         "pricing": {
@@ -285,22 +277,22 @@
         },
         "inclusionZones": [
           {
-            "label": "Greece",
+            "label": "Seychelles",
             "type": "Sovereign country",
             "category": [
-              "Europe",
-              "Southern Europe",
-              "Greece"
+              "Seven seas (open ocean)",
+              "Eastern Africa",
+              "Seychelles"
             ],
             "coordinates": [
-              24.208266084703272,
-              38.07874263978093
+              55.47603279124375,
+              -4.660990935223645
             ],
             "bbox": [
-              19.333190917968754,
-              34.337078172828036,
-              28.475189208984375,
-              41.44066745847661
+              55.383398437500006,
+              -4.7855468750000085,
+              55.54296875,
+              -4.558789062500011
             ]
           }
         ],
@@ -308,31 +300,15 @@
         "petsAllowed": false
       },
       {
-        "name": "Mid Season (June & September)",
+        "name": "Mid Season (October 1 - December 16 & January 10 - April 29)",
         "effectiveDates": [
           {
-            "from": "2026-06-01T00:00:00.000Z",
-            "to": "2026-06-30T23:59:59.999Z"
+            "from": "2026-10-01T00:00:00.000Z",
+            "to": "2026-12-16T23:59:59.999Z"
           },
           {
-            "from": "2027-06-01T00:00:00.000Z",
-            "to": "2027-06-30T23:59:59.999Z"
-          },
-          {
-            "from": "2028-06-01T00:00:00.000Z",
-            "to": "2028-06-30T23:59:59.999Z"
-          },
-          {
-            "from": "2026-09-01T00:00:00.000Z",
-            "to": "2026-09-30T23:59:59.999Z"
-          },
-          {
-            "from": "2027-09-01T00:00:00.000Z",
-            "to": "2027-09-30T23:59:59.999Z"
-          },
-          {
-            "from": "2028-09-01T00:00:00.000Z",
-            "to": "2028-09-30T23:59:59.999Z"
+            "from": "2027-01-10T00:00:00.000Z",
+            "to": "2027-04-29T23:59:59.999Z"
           }
         ],
         "pricing": {
@@ -367,22 +343,22 @@
         },
         "inclusionZones": [
           {
-            "label": "Greece",
+            "label": "Seychelles",
             "type": "Sovereign country",
             "category": [
-              "Europe",
-              "Southern Europe",
-              "Greece"
+              "Seven seas (open ocean)",
+              "Eastern Africa",
+              "Seychelles"
             ],
             "coordinates": [
-              24.208266084703272,
-              38.07874263978093
+              55.47603279124375,
+              -4.660990935223645
             ],
             "bbox": [
-              19.333190917968754,
-              34.337078172828036,
-              28.475189208984375,
-              41.44066745847661
+              55.383398437500006,
+              -4.7855468750000085,
+              55.54296875,
+              -4.558789062500011
             ]
           }
         ],
@@ -390,31 +366,11 @@
         "petsAllowed": false
       },
       {
-        "name": "Low Season (all other months)",
+        "name": "Low Season (April 30 - September 30)",
         "effectiveDates": [
           {
-            "from": "2026-01-01T00:00:00.000Z",
-            "to": "2026-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2027-01-01T00:00:00.000Z",
-            "to": "2027-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2028-01-01T00:00:00.000Z",
-            "to": "2028-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2026-10-01T00:00:00.000Z",
-            "to": "2026-12-31T23:59:59.999Z"
-          },
-          {
-            "from": "2027-10-01T00:00:00.000Z",
-            "to": "2027-12-31T23:59:59.999Z"
-          },
-          {
-            "from": "2028-10-01T00:00:00.000Z",
-            "to": "2028-12-31T23:59:59.999Z"
+            "from": "2026-04-30T00:00:00.000Z",
+            "to": "2027-09-30T23:59:59.999Z"
           }
         ],
         "pricing": {
@@ -449,22 +405,22 @@
         },
         "inclusionZones": [
           {
-            "label": "Greece",
+            "label": "Seychelles",
             "type": "Sovereign country",
             "category": [
-              "Europe",
-              "Southern Europe",
-              "Greece"
+              "Seven seas (open ocean)",
+              "Eastern Africa",
+              "Seychelles"
             ],
             "coordinates": [
-              24.208266084703272,
-              38.07874263978093
+              55.47603279124375,
+              -4.660990935223645
             ],
             "bbox": [
-              19.333190917968754,
-              34.337078172828036,
-              28.475189208984375,
-              41.44066745847661
+              55.383398437500006,
+              -4.7855468750000085,
+              55.54296875,
+              -4.558789062500011
             ]
           }
         ],
