@@ -1,5 +1,5 @@
 {
-  "lastModified": 1766418974955,
+  "lastModified": 1796298983085,
   "uri": "c::30973779271::vessel::dffff7d0-d0f3-11f0-b83b-7b3e4cf16126",
   "yachtType": [
     "Sailing",
@@ -241,6 +241,13 @@
               "quantity": 0.25,
               "unitPrice": 3000000,
               "amount": 750000
+            },
+            {
+              "item": "",
+              "conditions": "",
+              "quantity": 0.22,
+              "unitPrice": 0,
+              "amount": 0
             }
           ],
           "total": 4410000,
@@ -534,6 +541,58 @@
             ]
           }
         ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "Mediterranean Low Season",
+        "effectiveDates": [
+          {
+            "from": "2026-01-01T00:00:00.000Z",
+            "to": "2026-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2027-01-01T00:00:00.000Z",
+            "to": "2027-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-01-01T00:00:00.000Z",
+            "to": "2028-12-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 3000000,
+          "inputAmountTaxed": "NONE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 3000000,
+              "amount": 3000000
+            },
+            {
+              "item": "APA",
+              "conditions": "",
+              "quantity": 0.25,
+              "unitPrice": 3000000,
+              "amount": 750000
+            },
+            {
+              "item": "",
+              "conditions": "",
+              "quantity": 1,
+              "unitPrice": 0,
+              "amount": 0
+            }
+          ],
+          "total": 3750000,
+          "subTotal": 3750000,
+          "totalTax": 0
+        },
+        "inclusionZones": [],
         "exclusionZones": [],
         "petsAllowed": false
       }
