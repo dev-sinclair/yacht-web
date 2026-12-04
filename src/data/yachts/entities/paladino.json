@@ -1,5 +1,5 @@
 {
-  "lastModified": 1784313287274,
+  "lastModified": 1796410319653,
   "uri": "c::39480359087::vessel::19df18f0-e7ba-11f0-aa37-0fbc44ed5cd4",
   "yachtType": [
     "Motor"
@@ -125,30 +125,30 @@
   "pricing": {
     "dayPricingFrom": {
       "currency": "EUR",
-      "price": 285000,
+      "price": 290000,
       "displayCurrency": "EUR",
-      "displayPrice": 285000,
+      "displayPrice": 290000,
       "unit": "HOUR"
     },
     "dayPricingTo": {
       "currency": "EUR",
-      "price": 350000,
+      "price": 370000,
       "displayCurrency": "EUR",
-      "displayPrice": 350000,
+      "displayPrice": 370000,
       "unit": "DAY"
     },
     "weekPricingFrom": {
       "currency": "EUR",
-      "price": 1500000,
+      "price": 2100000,
       "displayCurrency": "EUR",
-      "displayPrice": 1500000,
+      "displayPrice": 2100000,
       "unit": "WEEK"
     },
     "weekPricingTo": {
       "currency": "EUR",
-      "price": 1500000,
+      "price": 2100000,
       "displayCurrency": "EUR",
-      "displayPrice": 1500000,
+      "displayPrice": 2100000,
       "unit": "WEEK"
     },
     "pricingInfo": [
@@ -170,7 +170,7 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 285000,
+          "charterFee": 290000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
           "unit": "HOUR",
@@ -178,20 +178,13 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 285000,
-              "amount": 285000,
+              "unitPrice": 290000,
+              "amount": 290000,
               "conditions": "VAT not Included"
-            },
-            {
-              "item": "APA",
-              "conditions": "VAT Included",
-              "quantity": 0.3,
-              "unitPrice": 285000,
-              "amount": 85500
             }
           ],
-          "total": 370500,
-          "subTotal": 370500,
+          "total": 290000,
+          "subTotal": 290000,
           "totalTax": 0
         },
         "inclusionZones": [
@@ -253,7 +246,7 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 350000,
+          "charterFee": 370000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
           "unit": "DAY",
@@ -261,20 +254,13 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 350000,
-              "amount": 350000,
+              "unitPrice": 370000,
+              "amount": 370000,
               "conditions": "VAT not Included"
-            },
-            {
-              "item": "APA",
-              "conditions": "VAT Included",
-              "quantity": 0.3,
-              "unitPrice": 350000,
-              "amount": 105000
             }
           ],
-          "total": 455000,
-          "subTotal": 455000,
+          "total": 370000,
+          "subTotal": 370000,
           "totalTax": 0
         },
         "inclusionZones": [
@@ -348,7 +334,7 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 1500000,
+          "charterFee": 2100000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
           "unit": "WEEK",
@@ -356,20 +342,20 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 1500000,
-              "amount": 1500000,
+              "unitPrice": 2100000,
+              "amount": 2100000,
               "conditions": "VAT not Included"
             },
             {
               "item": "APA",
               "conditions": "VAT is Included",
               "quantity": 0.3,
-              "unitPrice": 1500000,
-              "amount": 450000
+              "unitPrice": 2100000,
+              "amount": 630000
             }
           ],
-          "total": 1950000,
-          "subTotal": 1950000,
+          "total": 2730000,
+          "subTotal": 2730000,
           "totalTax": 0
         },
         "inclusionZones": [
@@ -507,7 +493,7 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 1500000,
+          "charterFee": 2100000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
           "unit": "WEEK",
@@ -515,20 +501,20 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 1500000,
-              "amount": 1500000,
+              "unitPrice": 2100000,
+              "amount": 2100000,
               "conditions": "VAT not Included"
             },
             {
               "item": "APA",
               "conditions": "VAT is Included",
               "quantity": 0.3,
-              "unitPrice": 1500000,
-              "amount": 450000
+              "unitPrice": 2100000,
+              "amount": 630000
             }
           ],
-          "total": 1950000,
-          "subTotal": 1950000,
+          "total": 2730000,
+          "subTotal": 2730000,
           "totalTax": 0
         },
         "inclusionZones": [

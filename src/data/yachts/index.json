@@ -8324,6 +8324,32 @@
     ]
   },
   {
+    "uri": "c::39480359087::vessel::8bea7900-e7bd-11f0-9a46-0d14717cce0d",
+    "slug": "tamurel-ii",
+    "name": "TAMUREL II",
+    "hero": "/media/media::image::a::vessel::8bea7900-e7bd-11f0-9a46-0d14717cce0d::assets::0039b5f0-e7be-11f0-b096-5be3d91a22dd/{imageVariant}",
+    "length": 27,
+    "sleeps": 7,
+    "cabins": 3,
+    "builtYear": 2004,
+    "builder": "Alfamarine",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": 380000,
+    "weekPricingFrom": 3000000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
     "uri": "c::8294320436::vessel::260a42c0-1ba0-11f1-8c88-73b19f1925aa",
     "slug": "funky-choice",
     "name": "FUNKY CHOICE",
@@ -8517,32 +8543,6 @@
       "winter-2025",
       "winter-2026",
       "winter-2027"
-    ]
-  },
-  {
-    "uri": "c::39480359087::vessel::8bea7900-e7bd-11f0-9a46-0d14717cce0d",
-    "slug": "tamurel-ii",
-    "name": "TAMUREL II",
-    "hero": "/media/media::image::a::vessel::8bea7900-e7bd-11f0-9a46-0d14717cce0d::assets::0039b5f0-e7be-11f0-b096-5be3d91a22dd/{imageVariant}",
-    "length": 27,
-    "sleeps": 7,
-    "cabins": 3,
-    "builtYear": 2004,
-    "builder": "Alfamarine",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": 350000,
-    "weekPricingFrom": 3120000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
     ]
   },
   {
@@ -8852,8 +8852,8 @@
     "builtYear": 2026,
     "builder": "Sunreef Yachts",
     "yachtType": [
-      "Catamaran",
-      "Sailing"
+      "Motor",
+      "Power Catamaran"
     ],
     "dayPricingFrom": null,
     "weekPricingFrom": 11000000,
@@ -12362,6 +12362,32 @@
     ]
   },
   {
+    "uri": "c::39480359087::vessel::e26fd690-ea32-11f0-ae84-3d6dcb8dc31a",
+    "slug": "angelica",
+    "name": "ANGELICA",
+    "hero": "/media/media::image::a::vessel::e26fd690-ea32-11f0-ae84-3d6dcb8dc31a::assets::eb0c0d80-ea34-11f0-8450-81fa8014e4cd/{imageVariant}",
+    "length": 23,
+    "sleeps": 8,
+    "cabins": 4,
+    "builtYear": 2005,
+    "builder": "Ferretti",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": 460000,
+    "weekPricingFrom": 3200000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
     "uri": "c::18231584005::vessel::aba39dc0-a4e8-11f0-acf4-af4708853852",
     "slug": "alina",
     "name": "ALINA",
@@ -12406,32 +12432,6 @@
     ],
     "dayPricingFrom": null,
     "weekPricingFrom": 7000000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
-    ]
-  },
-  {
-    "uri": "c::39480359087::vessel::e26fd690-ea32-11f0-ae84-3d6dcb8dc31a",
-    "slug": "angelica",
-    "name": "ANGELICA",
-    "hero": "/media/media::image::a::vessel::e26fd690-ea32-11f0-ae84-3d6dcb8dc31a::assets::eb0c0d80-ea34-11f0-8450-81fa8014e4cd/{imageVariant}",
-    "length": 23,
-    "sleeps": 8,
-    "cabins": 4,
-    "builtYear": 2005,
-    "builder": "Ferretti",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": 320000,
-    "weekPricingFrom": 2500000,
     "currency": "EUR",
     "seasons": [
       "summer-2026",
@@ -13704,6 +13704,32 @@
     ]
   },
   {
+    "uri": "c::50593508610::vessel::bedf7430-067d-11f1-9942-d7bca84f5f72",
+    "slug": "mimay",
+    "name": "MIMAY",
+    "hero": "/media/media::image::c::50593508610::vessel::bedf7430-067d-11f1-9942-d7bca84f5f72::assets::dae7acf0-1c9f-11f1-a622-e9d989858b83/{imageVariant}",
+    "length": 21.3,
+    "sleeps": 6,
+    "cabins": 3,
+    "builtYear": null,
+    "builder": "",
+    "yachtType": [
+      "Sailing",
+      "Gulet"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 1600000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027"
+    ]
+  },
+  {
     "uri": "c::8193426698::vessel::77940a05-486c-11ee-a45f-fdfff6163a60",
     "slug": "amber-one",
     "name": "AMBER ONE",
@@ -13751,31 +13777,6 @@
       "winter-2026",
       "winter-2027",
       "winter-2028"
-    ]
-  },
-  {
-    "uri": "c::50593508610::vessel::bedf7430-067d-11f1-9942-d7bca84f5f72",
-    "slug": "mimay",
-    "name": "MIMAY",
-    "hero": "/media/media::image::c::50593508610::vessel::bedf7430-067d-11f1-9942-d7bca84f5f72::assets::dae7acf0-1c9f-11f1-a622-e9d989858b83/{imageVariant}",
-    "length": 21.3,
-    "sleeps": 6,
-    "cabins": 3,
-    "builtYear": null,
-    "builder": "",
-    "yachtType": [
-      "Sailing"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 1600000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027"
     ]
   },
   {
@@ -15263,6 +15264,32 @@
     ]
   },
   {
+    "uri": "c::39480359087::vessel::8007def0-1ce6-11ef-b671-cb493c376fe8",
+    "slug": "noa",
+    "name": "NOA",
+    "hero": "/media/media::image::a::vessel::8007def0-1ce6-11ef-b671-cb493c376fe8::assets::f0146920-1ce6-11ef-b671-cb493c376fe8.webp/{imageVariant}",
+    "length": 20,
+    "sleeps": 6,
+    "cabins": 3,
+    "builtYear": 2006,
+    "builder": " Cantieri di Sarnico",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": 340000,
+    "weekPricingFrom": 2400000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
     "uri": "c::18231584005::vessel::1815c120-d5d3-11f0-95d9-795c4eaaa068",
     "slug": "ariva",
     "name": "ARIVA",
@@ -15353,32 +15380,6 @@
     ],
     "dayPricingFrom": null,
     "weekPricingFrom": 3200000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
-    ]
-  },
-  {
-    "uri": "c::39480359087::vessel::8007def0-1ce6-11ef-b671-cb493c376fe8",
-    "slug": "noa",
-    "name": "NOA",
-    "hero": "/media/media::image::a::vessel::8007def0-1ce6-11ef-b671-cb493c376fe8::assets::f0146920-1ce6-11ef-b671-cb493c376fe8.webp/{imageVariant}",
-    "length": 20,
-    "sleeps": 6,
-    "cabins": 3,
-    "builtYear": 2006,
-    "builder": " Cantieri di Sarnico",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": 180000,
-    "weekPricingFrom": 2300000,
     "currency": "EUR",
     "seasons": [
       "summer-2026",
@@ -18513,6 +18514,32 @@
     ]
   },
   {
+    "uri": "c::39480359087::vessel::19df18f0-e7ba-11f0-aa37-0fbc44ed5cd4",
+    "slug": "paladino",
+    "name": "PALADINO",
+    "hero": "/media/media::image::a::vessel::19df18f0-e7ba-11f0-aa37-0fbc44ed5cd4::assets::b75e16b0-e7bc-11f0-b096-5be3d91a22dd/{imageVariant}",
+    "length": 17,
+    "sleeps": 6,
+    "cabins": 3,
+    "builtYear": 2004,
+    "builder": "Fairline",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": 290000,
+    "weekPricingFrom": 2100000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
     "uri": "c::19532238409::vessel::fde356a0-00e5-11ef-9abf-67590b02e9d1",
     "slug": "il-consigliere",
     "name": "IL CONSIGLIERE",
@@ -18527,32 +18554,6 @@
     ],
     "dayPricingFrom": 299000,
     "weekPricingFrom": 50000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
-    ]
-  },
-  {
-    "uri": "c::39480359087::vessel::19df18f0-e7ba-11f0-aa37-0fbc44ed5cd4",
-    "slug": "paladino",
-    "name": "PALADINO",
-    "hero": "/media/media::image::a::vessel::19df18f0-e7ba-11f0-aa37-0fbc44ed5cd4::assets::b75e16b0-e7bc-11f0-b096-5be3d91a22dd/{imageVariant}",
-    "length": 17,
-    "sleeps": 6,
-    "cabins": 3,
-    "builtYear": 2004,
-    "builder": "Fairline",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": 285000,
-    "weekPricingFrom": 1500000,
     "currency": "EUR",
     "seasons": [
       "summer-2026",
