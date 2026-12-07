@@ -1,5 +1,5 @@
 {
-  "lastModified": 1782164088380,
+  "lastModified": 1796660263701,
   "uri": "c::7580644256::vessel::8cda3750-3fe4-11f0-8eb4-9330118c2ec5",
   "yachtType": [
     "Motor"
@@ -180,22 +180,26 @@
   "crew": [
     {
       "name": "Martin Fritsch",
+      "avatar": "/media/media::image::c::7580644256::vessel::8cda3750-3fe4-11f0-8eb4-9330118c2ec5::assets::6828c6f0-f259-11f1-990c-f399c7230969/{imageVariant}",
+      "role": "Captain",
+      "bio": "Captain Martin Fritsch brings over a decade of hands-on experience aboard yachts ranging from 20 to 50 meters, including five years dedicated to charter. With a background in the French Navy and volunteer firefighting, Martin blends discipline, calm authority, and a deep sense of responsibility into every journey.\nA passionate watersports enthusiast, Martin has also competed in wakeboard competitions - bringing an energetic, playful edge to his role as captain. His favorite charter destinations include the Porquerolles Islands, Cap Taillat, Corsica, Porto Venere, and Capri. When asked what he would rename the yacht, he says: “AQUALAND.” Guests value his quiet strength, unwavering focus on safety, and the warm, adventurous spirit he brings to every charter.\n\nExperience:\n10 years of yachting from 20 to 50m, including 5 years of charter\n- Captain M/Y BLUE EYES since 2025\n- Captain M/Y REGINE 30m (2023-2024)\n- Captain M/Y LA PETITE OURSE (2019-2022)\n- First mate and deckhand on diff yachts since 2015"
+    },
+    {
+      "name": "Lucas Scaringella",
+      "avatar": "/media/media::image::c::7580644256::vessel::8cda3750-3fe4-11f0-8eb4-9330118c2ec5::assets::2d175130-f259-11f1-990c-f399c7230969/{imageVariant}",
+      "role": "Captain",
+      "bio": "Now in his third season in yachting, Lucas brings a dynamic mix of energy and enthusiasm to his role as Deckhand on ships up to 35 meters.\nParatrooper in the French army for 5 years, passionate about sports and water activities, he flourishes in any setting that combines movement and sea. Always eager to help customers with water sports while ensuring that everything goes well.\nRigorous and attentive, guests appreciate his accessible nature, his positive attitude and his true passion for creating memorable moments on board.\n\nExperience:\n- BLUE EYES since summer 2026\n- Deckhand M/Y CHEEKY TIGER 34m (2025-2024)\n- Chase boat Captain"
+    },
+    {
+      "name": "",
       "role": "Captain"
     },
     {
-      "name": "Teo Ginesta",
+      "name": "",
       "role": "Captain"
     },
     {
-      "name": "Carole Merland",
-      "role": "Captain"
-    },
-    {
-      "name": "Lauren Fowlds",
-      "role": "Captain"
-    },
-    {
-      "name": "Ruben Morante Aviles",
+      "name": "",
       "role": "Captain"
     }
   ],
@@ -209,9 +213,9 @@
     },
     "weekPricingTo": {
       "currency": "EUR",
-      "price": 6000000,
+      "price": 6500000,
       "displayCurrency": "EUR",
-      "displayPrice": 6000000,
+      "displayPrice": 6500000,
       "unit": "WEEK"
     },
     "pricingInfo": [
@@ -233,7 +237,7 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 6000000,
+          "charterFee": 6500000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
           "unit": "WEEK",
@@ -241,20 +245,20 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 6000000,
-              "amount": 6000000,
+              "unitPrice": 6500000,
+              "amount": 6500000,
               "conditions": "VAT & APA Excluded"
             },
             {
               "item": "APA",
               "conditions": "",
               "quantity": 0.35,
-              "unitPrice": 6000000,
-              "amount": 2100000
+              "unitPrice": 0,
+              "amount": 0
             }
           ],
-          "total": 8100000,
-          "subTotal": 8100000,
+          "total": 6500000,
+          "subTotal": 6500000,
           "totalTax": 0
         },
         "inclusionZones": [
@@ -378,16 +382,12 @@
         "name": "Summer/Winter: Mediterranean - Low Season",
         "effectiveDates": [
           {
-            "from": "2025-09-01T00:00:00.000Z",
-            "to": "2026-06-30T23:59:59.999Z"
-          },
-          {
-            "from": "2026-09-01T00:00:00.000Z",
+            "from": "2026-05-01T00:00:00.000Z",
             "to": "2027-06-30T23:59:59.999Z"
           },
           {
             "from": "2027-09-01T00:00:00.000Z",
-            "to": "2028-06-30T23:59:59.999Z"
+            "to": "2027-10-31T23:59:59.999Z"
           }
         ],
         "pricing": {
@@ -408,12 +408,12 @@
               "item": "APA",
               "conditions": "",
               "quantity": 0.35,
-              "unitPrice": 4800000,
-              "amount": 1680000
+              "unitPrice": 0,
+              "amount": 0
             }
           ],
-          "total": 6480000,
-          "subTotal": 6480000,
+          "total": 4800000,
+          "subTotal": 4800000,
           "totalTax": 0
         },
         "inclusionZones": [
