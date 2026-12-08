@@ -5293,6 +5293,30 @@
     "seasons": []
   },
   {
+    "uri": "c::18227086393::vessel::d5cc7979-fe8c-11ed-889f-43d4bb723744",
+    "slug": "flying-fish",
+    "name": "FLYING FISH",
+    "hero": "/media/media::image::c::18227086393::vessel::d5cc7979-fe8c-11ed-889f-43d4bb723744::assets::d38901c0-e506-11ee-b3ea-8b46082d0724.jpeg/{imageVariant}",
+    "length": 32,
+    "sleeps": 8,
+    "cabins": 4,
+    "builtYear": 1991,
+    "builder": "Warren Yachts",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": 1650000,
+    "weekPricingFrom": 10150000,
+    "currency": "AUD",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027"
+    ]
+  },
+  {
     "uri": "c::7819298091::vessel::d5cabfd0-fe8c-11ed-889f-43d4bb723744",
     "slug": "s-dogu",
     "name": "S DOGU",
@@ -5311,30 +5335,6 @@
     "currency": "EUR",
     "seasons": [
       "summer-2027"
-    ]
-  },
-  {
-    "uri": "c::18227086393::vessel::d5cc7979-fe8c-11ed-889f-43d4bb723744",
-    "slug": "flying-fish",
-    "name": "FLYING FISH",
-    "hero": "/media/media::image::c::18227086393::vessel::d5cc7979-fe8c-11ed-889f-43d4bb723744::assets::d38901c0-e506-11ee-b3ea-8b46082d0724.jpeg/{imageVariant}",
-    "length": 32,
-    "sleeps": 8,
-    "cabins": 4,
-    "builtYear": 1991,
-    "builder": "Warren Yachts",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": 1650000,
-    "weekPricingFrom": 6105000,
-    "currency": "AUD",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027"
     ]
   },
   {
@@ -6428,33 +6428,6 @@
     ]
   },
   {
-    "uri": "c::7819217464::vessel::490fd9f0-cc11-11ee-bf8a-ad14a1404930",
-    "slug": "happy-days",
-    "name": "HAPPY DAYS",
-    "hero": "/media/media::image::c::7819217464::vessel::490fd9f0-cc11-11ee-bf8a-ad14a1404930::assets::7844eb21-bcc0-11ef-881f-f57cb0c05129/{imageVariant}",
-    "length": 30,
-    "sleeps": 10,
-    "cabins": 5,
-    "builtYear": 2011,
-    "builder": "Fethiye Shipyard",
-    "yachtType": [
-      "Gulet",
-      "Sailing"
-    ],
-    "dayPricingFrom": 340000,
-    "weekPricingFrom": null,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
-    ]
-  },
-  {
     "uri": "c::7819217464::vessel::d5cca4c7-fe8c-11ed-889f-43d4bb723744",
     "slug": "serenity-86",
     "name": "SERENITY 86",
@@ -6868,32 +6841,6 @@
       "winter-2026",
       "winter-2027",
       "winter-2028"
-    ]
-  },
-  {
-    "uri": "c::7819217464::vessel::d5cccd28-fe8c-11ed-889f-43d4bb723744",
-    "slug": "caneren",
-    "name": "CANEREN",
-    "hero": "/media/media::image::a::vessel::d5cccd28-fe8c-11ed-889f-43d4bb723744::assets::8f8b6490-bd82-11ef-b585-a71fd936cda4/{imageVariant}",
-    "length": 29.5,
-    "sleeps": 8,
-    "cabins": 4,
-    "builtYear": 1996,
-    "builder": "Mengi Yay Shipyard",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": 240000,
-    "weekPricingFrom": 1680000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2027",
-      "summer-2028",
-      "summer-2029",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028",
-      "winter-2029"
     ]
   },
   {
@@ -9300,33 +9247,6 @@
       "winter-2027",
       "winter-2028",
       "winter-2029"
-    ]
-  },
-  {
-    "uri": "c::7819217464::vessel::d5cc24b5-fe8c-11ed-889f-43d4bb723744",
-    "slug": "tango-charlie",
-    "name": "TANGO CHARLIE",
-    "hero": "/media/media::image::a::vessel::d5cc24b5-fe8c-11ed-889f-43d4bb723744::assets::82bf8d40-a378-11f0-8237-07e9117c6be0/{imageVariant}",
-    "length": 26,
-    "sleeps": 8,
-    "cabins": 4,
-    "builtYear": 2008,
-    "builder": "Cobanoglu Shipyards",
-    "yachtType": [
-      "Gulet",
-      "Sailing"
-    ],
-    "dayPricingFrom": 250000,
-    "weekPricingFrom": null,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
     ]
   },
   {

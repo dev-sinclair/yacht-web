@@ -1,5 +1,5 @@
 {
-  "lastModified": 1794623241600,
+  "lastModified": 1796704123901,
   "uri": "c::18227086393::vessel::d5cc7979-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Motor"
@@ -214,9 +214,9 @@
     },
     "weekPricingFrom": {
       "currency": "AUD",
-      "price": 6105000,
+      "price": 10150000,
       "displayCurrency": "AUD",
-      "displayPrice": 6105000,
+      "displayPrice": 10150000,
       "unit": "WEEK"
     },
     "weekPricingTo": {
@@ -331,12 +331,12 @@
               "item": "APA (non-commissionable)",
               "conditions": "",
               "quantity": 0.3,
-              "unitPrice": 4400300,
-              "amount": 1320090
+              "unitPrice": 4400000,
+              "amount": 1320000
             }
           ],
-          "total": 6160090,
-          "subTotal": 5720090,
+          "total": 6160000,
+          "subTotal": 5720000,
           "totalTax": 440000
         },
         "inclusionZones": [
@@ -1005,7 +1005,7 @@
           "charterFee": 6105000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
@@ -1015,7 +1015,8 @@
               "taxRate": {
                 "label": "GST",
                 "value": 0.1
-              }
+              },
+              "conditions": "3 Night"
             },
             {
               "item": "APA",
