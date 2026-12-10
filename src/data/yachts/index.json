@@ -4240,6 +4240,32 @@
     ]
   },
   {
+    "uri": "c::3805e02f5a704175bac07ed8af84d08d::vessel::d5cca19d-fe8c-11ed-889f-43d4bb723744",
+    "slug": "phoenix-one",
+    "name": "PHOENIX ONE",
+    "hero": "/media/media::image::a::vessel::d5cca19d-fe8c-11ed-889f-43d4bb723744::assets::520be770-50d6-11ef-aaee-03084cf6c8ec.jpeg/{imageVariant}",
+    "length": 35,
+    "sleeps": 8,
+    "cabins": 4,
+    "builtYear": 1983,
+    "builder": "Lloyds Ships",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 240000,
+    "currency": "AUD",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
     "uri": "c::7579684728::vessel::d5cbfad9-fe8c-11ed-889f-43d4bb723744",
     "slug": "go",
     "name": "GO ",
@@ -4299,32 +4325,6 @@
     "currency": "EUR",
     "seasons": [
       "summer-2027"
-    ]
-  },
-  {
-    "uri": "c::3805e02f5a704175bac07ed8af84d08d::vessel::d5cca19d-fe8c-11ed-889f-43d4bb723744",
-    "slug": "phoenix-one",
-    "name": "PHOENIX ONE",
-    "hero": "/media/media::image::a::vessel::d5cca19d-fe8c-11ed-889f-43d4bb723744::assets::520be770-50d6-11ef-aaee-03084cf6c8ec.jpeg/{imageVariant}",
-    "length": 35,
-    "sleeps": 8,
-    "cabins": 4,
-    "builtYear": 1983,
-    "builder": "Lloyds Ships",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 9300000,
-    "currency": "AUD",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
     ]
   },
   {
@@ -5825,32 +5825,6 @@
       "summer-2025",
       "winter-2024",
       "winter-2025"
-    ]
-  },
-  {
-    "uri": "c::7580634126::vessel::d5cc4d40-fe8c-11ed-889f-43d4bb723744",
-    "slug": "jajaro",
-    "name": "JAJARO'",
-    "hero": "/media/media::image::a::vessel::d5cc4d40-fe8c-11ed-889f-43d4bb723744::assets::c7790de0-ae54-11ef-a587-f156faf8c4c0/{imageVariant}",
-    "length": 31,
-    "sleeps": 8,
-    "cabins": 4,
-    "builtYear": 2009,
-    "builder": "Tecnomar",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 6200000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2025",
-      "summer-2026",
-      "summer-2027",
-      "winter-2024",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027"
     ]
   },
   {
@@ -10563,6 +10537,57 @@
     ]
   },
   {
+    "uri": "c::7818389938::vessel::d5cc799d-fe8c-11ed-889f-43d4bb723744",
+    "slug": "la-mar",
+    "name": "LA MAR",
+    "hero": "/media/media::image::c::7818389938::vessel::d5cc799d-fe8c-11ed-889f-43d4bb723744::assets::26520f60-cb48-11ee-8920-5f633014f4e9.jpeg/{imageVariant}",
+    "length": 24,
+    "sleeps": 6,
+    "cabins": 3,
+    "builtYear": 2012,
+    "builder": "Lazzara",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": 620000,
+    "weekPricingFrom": 6650000,
+    "currency": "AUD",
+    "seasons": [
+      "summer-2025",
+      "summer-2026",
+      "summer-2027",
+      "winter-2024",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027"
+    ]
+  },
+  {
+    "uri": "c::8294912922::vessel::0605ac00-25c7-11f0-a5ed-07ed1955bd42",
+    "slug": "zeus",
+    "name": "ZEUS",
+    "hero": "/media/media::image::a::vessel::0605ac00-25c7-11f0-a5ed-07ed1955bd42::assets::d1a9bbc0-ae94-11f0-add1-351232e55f8f/{imageVariant}",
+    "length": 24,
+    "sleeps": 7,
+    "cabins": 3,
+    "builtYear": 2006,
+    "builder": "Leopard (Arno)",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 3000000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2025",
+      "summer-2026",
+      "summer-2027",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027"
+    ]
+  },
+  {
     "uri": "c::55554307711::vessel::b236d420-665f-11f1-bb17-c776abae74e5",
     "slug": "kimberley-quest-ii",
     "name": "KIMBERLEY QUEST II",
@@ -10670,31 +10695,6 @@
       "winter-2026",
       "winter-2027",
       "winter-2028"
-    ]
-  },
-  {
-    "uri": "c::8294912922::vessel::0605ac00-25c7-11f0-a5ed-07ed1955bd42",
-    "slug": "zeus",
-    "name": "ZEUS",
-    "hero": "/media/media::image::a::vessel::0605ac00-25c7-11f0-a5ed-07ed1955bd42::assets::d1a9bbc0-ae94-11f0-add1-351232e55f8f/{imageVariant}",
-    "length": 24,
-    "sleeps": 7,
-    "cabins": 3,
-    "builtYear": 2006,
-    "builder": "Leopard (Arno)",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 3000000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2025",
-      "summer-2026",
-      "summer-2027",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027"
     ]
   },
   {
@@ -15968,6 +15968,31 @@
       "summer-2027",
       "summer-2028",
       "winter-2025",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
+    "uri": "c::8294912922::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744",
+    "slug": "orion",
+    "name": "ORION",
+    "hero": "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38ff49d0-f4a2-11f1-ad81-a1423a4864bc/{imageVariant}",
+    "length": 19.2,
+    "sleeps": 4,
+    "cabins": 2,
+    "builtYear": 2002,
+    "builder": "Baia",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 1300000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2027",
+      "summer-2028",
+      "summer-2029",
       "winter-2026",
       "winter-2027",
       "winter-2028"
@@ -22702,6 +22727,29 @@
       "winter-2025",
       "winter-2026",
       "winter-2027"
+    ]
+  },
+  {
+    "uri": "c::8294912922::vessel::6585c900-f49f-11f1-8944-91fe407f4b03",
+    "slug": "elvira-50",
+    "name": "ELVIRA 50",
+    "hero": "/media/media::image::a::vessel::6585c900-f49f-11f1-8944-91fe407f4b03::assets::aaa57c40-f4a1-11f1-a9d9-3b0aad0300b5/{imageVariant}",
+    "length": 15.24,
+    "sleeps": 10,
+    "cabins": 5,
+    "builtYear": 2022,
+    "builder": "Lagoon",
+    "yachtType": [
+      "Sailing",
+      "Catamaran"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 1550000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2027",
+      "summer-2028",
+      "summer-2029"
     ]
   },
   {

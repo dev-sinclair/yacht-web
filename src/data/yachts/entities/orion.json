@@ -1,0 +1,337 @@
+{
+  "lastModified": null,
+  "uri": "c::8294912922::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744",
+  "yachtType": [
+    "Motor"
+  ],
+  "description": "Operating Area: Greece\n\nCombining iconic Italian styling, exhilarating performance and refined comfort, this Baia Azzurra 68 offers an exceptional charter experience. Powered by twin MTU engines delivering 2,300 HP, she is an ideal choice for guests looking to explore multiple destinations in style and comfort. Her sleek, sporty profile is complemented by generous outdoor living areas, with spacious sunbathing areas and an inviting aft cockpit, perfect for al fresco dining, socialising and relaxing. The elegant interior features a naturally lit salon and well-appointed guest cabins, offering a welcoming atmosphere and comfortable accommodation. Having undergone an extensive refit in 2025, including renewed interior finishes and a complete exterior repaint, she further benefited from a comprehensive W6 engine and generator overhaul and a new air-conditioning unit in March 2026. Blending performance, contemporary elegance and Mediterranean lifestyle, she is an excellent choice for guests seeking a stylish and memorable yachting experience.",
+  "blueprint": {
+    "name": "ORION",
+    "images": [
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38ff49d0-f4a2-11f1-ad81-a1423a4864bc/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fb7940-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fc3c90-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::39064eb0-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::3907d550-f4a2-11f1-8fc1-b3cacaa66598/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fe3860-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38ffbf00-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fe3861-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::39005b40-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fc8ab0-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fd26f0-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38ff22c0-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::3900a960-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fcd8d0-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38ff97f0-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fab5f0-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38ff49d0-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fdea40-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38ffe610-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fd4e00-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}",
+      "/media/media::image::a::vessel::d5cbab5e-fe8c-11ed-889f-43d4bb723744::assets::38fd9c20-f4a2-11f1-8ce9-75a2278f63e9/{imageVariant}"
+    ],
+    "make": "Baia",
+    "model": "Azzurra 68",
+    "maxCrew": 0,
+    "sleeps": 4,
+    "basePort": {
+      "uri": "a::place::5e595eb8-b3ed-11ed-be02-325096b39f47",
+      "name": "Athens",
+      "coordinates": {
+        "latitude": 37.986174,
+        "longitude": 23.7268443
+      },
+      "country": "Greece"
+    },
+    "cruisingCapacity": 0,
+    "builtYear": 2002,
+    "architect": "",
+    "interiorDesigner": "",
+    "refitYear": 2026,
+    "topSpeed": 45,
+    "cruiseSpeed": 33,
+    "fuelCapacity": 0,
+    "cabinLayout": [
+      {
+        "label": "Queen Cabin",
+        "value": "1"
+      },
+      {
+        "label": "Twin Cabin",
+        "value": "1"
+      }
+    ],
+    "cabins": 2,
+    "bathrooms": 2,
+    "decks": "",
+    "length": 19.2,
+    "beam": 5,
+    "draft": 0.82,
+    "hullType": "",
+    "hullConstruction": "",
+    "tonnage": "",
+    "superStructure": [],
+    "engines": "2 x 1150 hp MTU",
+    "amenities": [
+      {
+        "label": "Air conditioning"
+      },
+      {
+        "label": "Water Maker"
+      },
+      {
+        "label": "Electric Heads"
+      },
+      {
+        "label": "Pets Onboard"
+      },
+      {
+        "label": "Children Allowed"
+      },
+      {
+        "label": "Sunbathing Areas"
+      },
+      {
+        "label": "Generator"
+      },
+      {
+        "label": "BBQ"
+      },
+      {
+        "label": "Deck Shower"
+      },
+      {
+        "label": "Dine In"
+      },
+      {
+        "label": "Inverter"
+      },
+      {
+        "label": "Sun Awning"
+      },
+      {
+        "label": "Freezer"
+      },
+      {
+        "label": "Refrigerator"
+      },
+      {
+        "label": "Heater"
+      },
+      {
+        "label": "Microwave"
+      },
+      {
+        "label": "Coffee machine Nespresso"
+      },
+      {
+        "label": "Retractable sun roof hard top"
+      }
+    ],
+    "toys": [
+      {
+        "label": "Boarding Ladder"
+      },
+      {
+        "label": "Sea Bobs",
+        "quantity": "1"
+      },
+      {
+        "label": "Snorkel Gear",
+        "quantity": "1"
+      },
+      {
+        "label": "Stand-up Paddle Boards",
+        "quantity": "1"
+      },
+      {
+        "label": "Swim Platform"
+      },
+      {
+        "label": "Tube",
+        "quantity": "1"
+      }
+    ],
+    "entertainment": [
+      "CDs/Music",
+      "iPod/MP3 Hookups",
+      "Onboard WIFI",
+      "Salon Stereo/Music",
+      "Salon TV/DVD"
+    ],
+    "tenders": [
+      "3.40m Highfield with 25hp engine"
+    ]
+  },
+  "crew": [],
+  "pricing": {
+    "weekPricingFrom": {
+      "currency": "EUR",
+      "price": 1300000,
+      "displayCurrency": "EUR",
+      "displayPrice": 1300000,
+      "unit": "WEEK"
+    },
+    "weekPricingTo": {
+      "currency": "EUR",
+      "price": 1500000,
+      "displayCurrency": "EUR",
+      "displayPrice": 1500000,
+      "unit": "WEEK"
+    },
+    "pricingInfo": [
+      {
+        "name": "Low Season",
+        "effectiveDates": [
+          {
+            "from": "2027-04-01T00:00:00.000Z",
+            "to": "2027-06-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-04-01T00:00:00.000Z",
+            "to": "2028-06-30T23:59:59.999Z"
+          },
+          {
+            "from": "2029-04-01T00:00:00.000Z",
+            "to": "2029-06-30T23:59:59.999Z"
+          },
+          {
+            "from": "2027-09-01T00:00:00.000Z",
+            "to": "2027-10-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-09-01T00:00:00.000Z",
+            "to": "2028-10-31T23:59:59.999Z"
+          },
+          {
+            "from": "2029-09-01T00:00:00.000Z",
+            "to": "2029-10-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 1300000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 1300000,
+              "amount": 1300000,
+              "conditions": "VAT & APA Excluded",
+              "taxRate": {
+                "label": "VAT",
+                "value": 0.13
+              }
+            },
+            {
+              "item": "APA",
+              "conditions": "",
+              "quantity": 0.4,
+              "unitPrice": 1300000,
+              "amount": 520000
+            }
+          ],
+          "total": 1989000,
+          "subTotal": 1820000,
+          "totalTax": 169000
+        },
+        "inclusionZones": [
+          {
+            "label": "Greece",
+            "type": "Sovereign country",
+            "category": [
+              "Europe",
+              "Southern Europe",
+              "Greece"
+            ],
+            "coordinates": [
+              24.208266084703272,
+              38.07874263978093
+            ],
+            "bbox": [
+              19.333190917968754,
+              34.337078172828036,
+              28.475189208984375,
+              41.44066745847661
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "High Season",
+        "effectiveDates": [
+          {
+            "from": "2027-07-01T00:00:00.000Z",
+            "to": "2027-08-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-07-01T00:00:00.000Z",
+            "to": "2028-08-31T23:59:59.999Z"
+          },
+          {
+            "from": "2029-07-01T00:00:00.000Z",
+            "to": "2029-08-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 1500000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 1500000,
+              "amount": 1500000,
+              "conditions": "VAT & APA Excluded",
+              "taxRate": {
+                "label": "VAT",
+                "value": 0.13
+              }
+            },
+            {
+              "item": "APA",
+              "conditions": "",
+              "quantity": 0.4,
+              "unitPrice": 1500000,
+              "amount": 600000
+            }
+          ],
+          "total": 2295000,
+          "subTotal": 2100000,
+          "totalTax": 195000
+        },
+        "inclusionZones": [
+          {
+            "label": "Greece",
+            "type": "Sovereign country",
+            "category": [
+              "Europe",
+              "Southern Europe",
+              "Greece"
+            ],
+            "coordinates": [
+              24.208266084703272,
+              38.07874263978093
+            ],
+            "bbox": [
+              19.333190917968754,
+              34.337078172828036,
+              28.475189208984375,
+              41.44066745847661
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      }
+    ]
+  }
+}

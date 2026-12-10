@@ -1,5 +1,5 @@
 {
-  "lastModified": 1795403029629,
+  "lastModified": 1796878591594,
   "uri": "c::3805e02f5a704175bac07ed8af84d08d::vessel::d5cca19d-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Motor"
@@ -183,9 +183,8 @@
       "Top-deck Cocktail Bar and Jacuzzi Lounge"
     ],
     "tenders": [
-      "27ft Boston Whaler Outrage, twin 250hp V6 Yamahas, outriggers",
-      "5m RIB, 60HP Mercury",
-      "Garmin displays with Navionics Vision Plus (Boston Whaler)"
+      "27ft Boston Whaler Outrage, twin 250hp V6 Yamahas, outriggers, Garmin displays with Navionics Vision Plus",
+      "5m RIB, 60HP Mercury"
     ]
   },
   "crew": [
@@ -223,9 +222,9 @@
   "pricing": {
     "weekPricingFrom": {
       "currency": "AUD",
-      "price": 9300000,
+      "price": 240000,
       "displayCurrency": "AUD",
-      "displayPrice": 9300000,
+      "displayPrice": 240000,
       "unit": "WEEK"
     },
     "weekPricingTo": {
@@ -384,6 +383,221 @@
         ],
         "exclusionZones": [],
         "petsAllowed": true
+      },
+      {
+        "name": "NIghly Rate QLD",
+        "effectiveDates": [
+          {
+            "from": "2026-04-01T00:00:00.000Z",
+            "to": "2026-12-01T23:59:59.999Z"
+          },
+          {
+            "from": "2027-04-01T00:00:00.000Z",
+            "to": "2027-12-01T23:59:59.999Z"
+          },
+          {
+            "from": "2028-04-01T00:00:00.000Z",
+            "to": "2028-12-01T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "AUD",
+          "charterFee": 1550000,
+          "inputAmountTaxed": "INCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 1550000,
+              "amount": 1550000,
+              "conditions": ""
+            }
+          ],
+          "total": 1550000,
+          "subTotal": 1550000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Whitsundays",
+            "type": "Custom Area",
+            "category": [
+              "Whitsundays"
+            ],
+            "coordinates": [
+              148.85478758014648,
+              -20.286588575238913
+            ],
+            "bbox": [
+              148.54727721508357,
+              -20.688663051370852,
+              149.2369812531822,
+              -20.003004469006882
+            ]
+          },
+          {
+            "label": "Hamilton Island",
+            "type": "Custom Area",
+            "category": [
+              "Hamilton Island"
+            ],
+            "coordinates": [
+              148.9609911188941,
+              -20.35465596825154
+            ],
+            "bbox": [
+              148.94423796309758,
+              -20.378944614233887,
+              148.98425949687993,
+              -20.3310077052694
+            ]
+          },
+          {
+            "label": "Gold Coast, Queensland, Australia",
+            "type": "Custom Area",
+            "category": [
+              "Gold Coast"
+            ],
+            "coordinates": [
+              153.395833,
+              -28.0166665
+            ],
+            "bbox": [
+              153.283333,
+              -28.175,
+              153.508333,
+              -27.858333
+            ]
+          },
+          {
+            "label": "Brisbane, Queensland, Australia",
+            "type": "Custom Area",
+            "category": [
+              "Brisbane"
+            ],
+            "coordinates": [
+              152.954167,
+              -27.4458335
+            ],
+            "bbox": [
+              152.716667,
+              -27.675,
+              153.191667,
+              -27.216667
+            ]
+          },
+          {
+            "label": "Great Barrier Reef",
+            "type": "Custom Area",
+            "category": [
+              "Great Barrier Reef"
+            ],
+            "coordinates": [
+              147.77471376964013,
+              -17.443523176627277
+            ],
+            "bbox": [
+              142.7798433778594,
+              -25.564640801701245,
+              153.29553628088772,
+              -9.638419311251553
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": true
+      },
+      {
+        "name": "Hourly Rate - Day Charters",
+        "effectiveDates": [
+          {
+            "from": "2026-01-01T00:00:00.000Z",
+            "to": "2026-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2027-01-01T00:00:00.000Z",
+            "to": "2027-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-01-01T00:00:00.000Z",
+            "to": "2028-12-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "AUD",
+          "charterFee": 240000,
+          "inputAmountTaxed": "INCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 240000,
+              "amount": 240000
+            }
+          ],
+          "total": 240000,
+          "subTotal": 240000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Sydney, New South Wales, Australia",
+            "type": "Custom Area",
+            "category": [
+              "Sydney"
+            ],
+            "coordinates": [
+              151.086815,
+              -33.845833500000005
+            ],
+            "bbox": [
+              150.831963,
+              -34.091667,
+              151.341667,
+              -33.6
+            ]
+          },
+          {
+            "label": "Whitsundays",
+            "type": "Custom Area",
+            "category": [
+              "Whitsundays"
+            ],
+            "coordinates": [
+              148.85478758014648,
+              -20.286588575238913
+            ],
+            "bbox": [
+              148.54727721508357,
+              -20.688663051370852,
+              149.2369812531822,
+              -20.003004469006882
+            ]
+          },
+          {
+            "label": "Hamilton Island",
+            "type": "Custom Area",
+            "category": [
+              "Hamilton Island"
+            ],
+            "coordinates": [
+              148.9609911188941,
+              -20.35465596825154
+            ],
+            "bbox": [
+              148.94423796309758,
+              -20.378944614233887,
+              148.98425949687993,
+              -20.3310077052694
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
       }
     ]
   }
