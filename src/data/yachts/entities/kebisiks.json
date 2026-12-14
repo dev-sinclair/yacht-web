@@ -1,5 +1,5 @@
 {
-  "lastModified": 1776764198796,
+  "lastModified": 1797244573098,
   "uri": "c::30662703947::vessel::fc5f7100-bc7a-11ef-a23b-0feec8e96c56",
   "yachtType": [
     "Sailing",
@@ -100,7 +100,7 @@
     "refitYear": -2,
     "topSpeed": 10,
     "cruiseSpeed": 8,
-    "fuelCapacity": 0,
+    "fuelCapacity": 1100,
     "cabinLayout": [
       {
         "label": "Master Cabin",
@@ -108,7 +108,7 @@
       },
       {
         "label": "Double Cabins",
-        "value": "4"
+        "value": "3"
       }
     ],
     "cabins": 5,

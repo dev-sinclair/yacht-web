@@ -1,5 +1,5 @@
 {
-  "lastModified": 1782226310474,
+  "lastModified": 1797238540246,
   "uri": "c::8164602117::vessel::4b541b90-cb79-11f0-acd2-fd114d639802",
   "yachtType": [
     "Motor"
@@ -108,9 +108,6 @@
         "quantity": "2"
       },
       {
-        "label": "Manta Jet Surf"
-      },
-      {
         "label": "Water skiing"
       },
       {
@@ -133,268 +130,21 @@
   "pricing": {
     "weekPricingFrom": {
       "currency": "EUR",
-      "price": 8700000,
+      "price": 9900000,
       "displayCurrency": "EUR",
-      "displayPrice": 8700000,
+      "displayPrice": 9900000,
       "unit": "WEEK"
     },
     "weekPricingTo": {
       "currency": "EUR",
-      "price": 12000000,
+      "price": 13000000,
       "displayCurrency": "EUR",
-      "displayPrice": 12000000,
+      "displayPrice": 13000000,
       "unit": "WEEK"
     },
     "pricingInfo": [
       {
-        "name": "Season A (From 01 May 2026 till 15 May 2026) & Season E (From 18 September 2026 till 30 October 2026)",
-        "effectiveDates": [
-          {
-            "from": "2026-05-01T00:00:00.000Z",
-            "to": "2026-05-15T23:59:59.999Z"
-          },
-          {
-            "from": "2026-09-18T00:00:00.000Z",
-            "to": "2026-10-30T23:59:59.999Z"
-          },
-          {
-            "from": "2027-09-18T00:00:00.000Z",
-            "to": "2027-10-30T23:59:59.999Z"
-          },
-          {
-            "from": "2028-09-18T00:00:00.000Z",
-            "to": "2028-10-30T23:59:59.999Z"
-          }
-        ],
-        "pricing": {
-          "currency": "EUR",
-          "charterFee": 8700000,
-          "inputAmountTaxed": "EXCLUSIVE",
-          "note": "",
-          "unit": "WEEK",
-          "lineItems": [
-            {
-              "item": "Charter Fee",
-              "quantity": 1,
-              "unitPrice": 8700000,
-              "amount": 8700000,
-              "conditions": "VAT & APA Excluded",
-              "taxRate": {
-                "label": "VAT",
-                "value": 0.13
-              }
-            },
-            {
-              "item": "APA",
-              "conditions": "",
-              "quantity": 0.3,
-              "unitPrice": 8700000,
-              "amount": 2610000
-            },
-            {
-              "item": "VAT",
-              "conditions": "",
-              "quantity": 0.13,
-              "unitPrice": 8700000,
-              "amount": 1131000
-            }
-          ],
-          "total": 13572000,
-          "subTotal": 12441000,
-          "totalTax": 1131000
-        },
-        "inclusionZones": [
-          {
-            "label": "Croatia",
-            "type": "Sovereign country",
-            "category": [
-              "Europe",
-              "Southern Europe",
-              "Croatia"
-            ],
-            "coordinates": [
-              15.734076081803607,
-              43.82766941998277
-            ],
-            "bbox": [
-              13.376541137695312,
-              42.265114458337585,
-              18.511962890625004,
-              45.53521281284293
-            ]
-          }
-        ],
-        "exclusionZones": [],
-        "petsAllowed": false
-      },
-      {
-        "name": "Season B (From 15 May 2026 till 26 June 2026) & Season D (From 28 August 2026 till 18 September 2026)",
-        "effectiveDates": [
-          {
-            "from": "2026-05-15T00:00:00.000Z",
-            "to": "2026-06-26T23:59:59.999Z"
-          },
-          {
-            "from": "2027-05-15T00:00:00.000Z",
-            "to": "2027-06-26T23:59:59.999Z"
-          },
-          {
-            "from": "2028-05-15T00:00:00.000Z",
-            "to": "2028-06-26T23:59:59.999Z"
-          },
-          {
-            "from": "2026-08-28T00:00:00.000Z",
-            "to": "2026-09-18T23:59:59.999Z"
-          },
-          {
-            "from": "2027-08-28T00:00:00.000Z",
-            "to": "2027-09-18T23:59:59.999Z"
-          },
-          {
-            "from": "2028-08-28T00:00:00.000Z",
-            "to": "2028-09-18T23:59:59.999Z"
-          }
-        ],
-        "pricing": {
-          "currency": "EUR",
-          "charterFee": 9200000,
-          "inputAmountTaxed": "EXCLUSIVE",
-          "note": "",
-          "unit": "WEEK",
-          "lineItems": [
-            {
-              "item": "Charter Fee",
-              "quantity": 1,
-              "unitPrice": 9200000,
-              "amount": 9200000,
-              "conditions": "VAT & APA Excluded",
-              "taxRate": {
-                "label": "VAT",
-                "value": 0.13
-              }
-            },
-            {
-              "item": "APA",
-              "conditions": "",
-              "quantity": 0.3,
-              "unitPrice": 9200000,
-              "amount": 2760000
-            },
-            {
-              "item": "VAT",
-              "conditions": "",
-              "quantity": 0.13,
-              "unitPrice": 9200000,
-              "amount": 1196000
-            }
-          ],
-          "total": 14352000,
-          "subTotal": 13156000,
-          "totalTax": 1196000
-        },
-        "inclusionZones": [
-          {
-            "label": "Croatia",
-            "type": "Sovereign country",
-            "category": [
-              "Europe",
-              "Southern Europe",
-              "Croatia"
-            ],
-            "coordinates": [
-              15.734076081803607,
-              43.82766941998277
-            ],
-            "bbox": [
-              13.376541137695312,
-              42.265114458337585,
-              18.511962890625004,
-              45.53521281284293
-            ]
-          }
-        ],
-        "exclusionZones": [],
-        "petsAllowed": false
-      },
-      {
-        "name": "Season C (From 26 June 2026 till 28 August 2026)",
-        "effectiveDates": [
-          {
-            "from": "2026-06-26T00:00:00.000Z",
-            "to": "2026-08-28T23:59:59.999Z"
-          },
-          {
-            "from": "2027-06-26T00:00:00.000Z",
-            "to": "2027-08-28T23:59:59.999Z"
-          },
-          {
-            "from": "2028-06-26T00:00:00.000Z",
-            "to": "2028-08-28T23:59:59.999Z"
-          }
-        ],
-        "pricing": {
-          "currency": "EUR",
-          "charterFee": 9900000,
-          "inputAmountTaxed": "EXCLUSIVE",
-          "note": "",
-          "unit": "WEEK",
-          "lineItems": [
-            {
-              "item": "Charter Fee",
-              "quantity": 1,
-              "unitPrice": 9900000,
-              "amount": 9900000,
-              "conditions": "VAT & APA Excluded",
-              "taxRate": {
-                "label": "VAT",
-                "value": 0.13
-              }
-            },
-            {
-              "item": "APA",
-              "conditions": "",
-              "quantity": 0.3,
-              "unitPrice": 9900000,
-              "amount": 2970000
-            },
-            {
-              "item": "VAT",
-              "conditions": "",
-              "quantity": 0.13,
-              "unitPrice": 9900000,
-              "amount": 1287000
-            }
-          ],
-          "total": 15444000,
-          "subTotal": 14157000,
-          "totalTax": 1287000
-        },
-        "inclusionZones": [
-          {
-            "label": "Croatia",
-            "type": "Sovereign country",
-            "category": [
-              "Europe",
-              "Southern Europe",
-              "Croatia"
-            ],
-            "coordinates": [
-              15.734076081803607,
-              43.82766941998277
-            ],
-            "bbox": [
-              13.376541137695312,
-              42.265114458337585,
-              18.511962890625004,
-              45.53521281284293
-            ]
-          }
-        ],
-        "exclusionZones": [],
-        "petsAllowed": false
-      },
-      {
-        "name": "2027 - Season A & Season E",
+        "name": "2027 - Season A (From 01 May 2027 till 15 May 2027) & Season E (From 18 September 2027 till 30 October 2027)",
         "effectiveDates": [
           {
             "from": "2027-05-01T00:00:00.000Z",
@@ -447,7 +197,7 @@
         "petsAllowed": false
       },
       {
-        "name": "2027 - Season B & Season D",
+        "name": "2027 - Season B (From 15 May 2027 till 26 June 2027) & Season D (From 28 August 2027 till 18 September 2027)",
         "effectiveDates": [
           {
             "from": "2027-05-15T00:00:00.000Z",
@@ -495,7 +245,7 @@
         "petsAllowed": false
       },
       {
-        "name": "2027 - Season E",
+        "name": "2027 - Season E (From 26 June 2027 till 28 August 2027)",
         "effectiveDates": [
           {
             "from": "2027-06-26T00:00:00.000Z",
@@ -535,6 +285,199 @@
           "totalTax": 0
         },
         "inclusionZones": [],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "2028 - Season A (From 29 May 2028 till 24 June 2028) & Season C (From 26 August 2028 till 16 September 2028)",
+        "effectiveDates": [
+          {
+            "from": "2028-05-29T00:00:00.000Z",
+            "to": "2028-06-24T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 12000000,
+          "inputAmountTaxed": "NONE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 12000000,
+              "amount": 12000000,
+              "conditions": ""
+            },
+            {
+              "item": "VAT 13%",
+              "conditions": "",
+              "quantity": 0.13,
+              "unitPrice": 12000000,
+              "amount": 1560000
+            },
+            {
+              "item": "A.P.A. 30%",
+              "conditions": "",
+              "quantity": 0.3,
+              "unitPrice": 12000000,
+              "amount": 3600000
+            }
+          ],
+          "total": 17160000,
+          "subTotal": 17160000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Croatia",
+            "type": "Sovereign country",
+            "category": [
+              "Europe",
+              "Southern Europe",
+              "Croatia"
+            ],
+            "coordinates": [
+              15.734076081803607,
+              43.82766941998277
+            ],
+            "bbox": [
+              13.376541137695312,
+              42.265114458337585,
+              18.511962890625004,
+              45.53521281284293
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "2028 - Season B (From 24 June 2028 till 26 August 2028)",
+        "effectiveDates": [
+          {
+            "from": "2028-06-24T00:00:00.000Z",
+            "to": "2028-08-26T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 13000000,
+          "inputAmountTaxed": "NONE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 13000000,
+              "amount": 13000000
+            },
+            {
+              "item": "VAT 13%",
+              "conditions": "",
+              "quantity": 0.13,
+              "unitPrice": 13000000,
+              "amount": 1690000
+            },
+            {
+              "item": "A.P.A. 30%",
+              "conditions": "",
+              "quantity": 0.3,
+              "unitPrice": 13000000,
+              "amount": 3900000
+            }
+          ],
+          "total": 18590000,
+          "subTotal": 18590000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Croatia",
+            "type": "Sovereign country",
+            "category": [
+              "Europe",
+              "Southern Europe",
+              "Croatia"
+            ],
+            "coordinates": [
+              15.734076081803607,
+              43.82766941998277
+            ],
+            "bbox": [
+              13.376541137695312,
+              42.265114458337585,
+              18.511962890625004,
+              45.53521281284293
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "2028 - Season D (From 16 September 2028 till 02 October 2028)",
+        "effectiveDates": [
+          {
+            "from": "2028-09-16T00:00:00.000Z",
+            "to": "2028-10-02T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 9900000,
+          "inputAmountTaxed": "NONE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 9900000,
+              "amount": 9900000
+            },
+            {
+              "item": "VAT 13%",
+              "conditions": "",
+              "quantity": 0.13,
+              "unitPrice": 9900000,
+              "amount": 1287000
+            },
+            {
+              "item": "A.P.A. 30%",
+              "conditions": "",
+              "quantity": 0.3,
+              "unitPrice": 9900000,
+              "amount": 2970000
+            }
+          ],
+          "total": 14157000,
+          "subTotal": 14157000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Croatia",
+            "type": "Sovereign country",
+            "category": [
+              "Europe",
+              "Southern Europe",
+              "Croatia"
+            ],
+            "coordinates": [
+              15.734076081803607,
+              43.82766941998277
+            ],
+            "bbox": [
+              13.376541137695312,
+              42.265114458337585,
+              18.511962890625004,
+              45.53521281284293
+            ]
+          }
+        ],
         "exclusionZones": [],
         "petsAllowed": false
       }

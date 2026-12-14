@@ -26,6 +26,27 @@
     ]
   },
   {
+    "uri": "c::8164602117::vessel::4b541b90-cb79-11f0-acd2-fd114d639802",
+    "slug": "premier",
+    "name": "PREMIER",
+    "hero": "/media/media::image::c::8164602117::vessel::4b541b90-cb79-11f0-acd2-fd114d639802::assets::0bbc7fc0-63fb-11f1-bc19-4b78139e214a/{imageVariant}",
+    "length": 55,
+    "sleeps": 22,
+    "cabins": 11,
+    "builtYear": 2021,
+    "builder": "",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 9900000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2027",
+      "summer-2028"
+    ]
+  },
+  {
     "uri": "c::7646090758::vessel::d5cbd332-fe8c-11ed-889f-43d4bb723744",
     "slug": "argo",
     "name": "ARGO",
@@ -45,28 +66,6 @@
       "summer-2027",
       "winter-2026",
       "winter-2027"
-    ]
-  },
-  {
-    "uri": "c::8164602117::vessel::4b541b90-cb79-11f0-acd2-fd114d639802",
-    "slug": "premier",
-    "name": "PREMIER",
-    "hero": "/media/media::image::c::8164602117::vessel::4b541b90-cb79-11f0-acd2-fd114d639802::assets::0bbc7fc0-63fb-11f1-bc19-4b78139e214a/{imageVariant}",
-    "length": 55,
-    "sleeps": 22,
-    "cabins": 11,
-    "builtYear": 2021,
-    "builder": "",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 8700000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028"
     ]
   },
   {
@@ -20960,6 +20959,30 @@
     ]
   },
   {
+    "uri": "c::30662703947::vessel::fc5f7100-bc7a-11ef-a23b-0feec8e96c56",
+    "slug": "kebisiks",
+    "name": "KEBISIKS",
+    "hero": "/media/media::image::a::vessel::fc5f7100-bc7a-11ef-a23b-0feec8e96c56::assets::5d4c08e0-bc7e-11ef-a8c3-f3c2479af11d/{imageVariant}",
+    "length": 15.91,
+    "sleeps": 10,
+    "cabins": 5,
+    "builtYear": 2025,
+    "builder": "Fountaine Pajot",
+    "yachtType": [
+      "Sailing",
+      "Catamaran"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 1550000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2025",
+      "summer-2026",
+      "winter-2025",
+      "winter-2026"
+    ]
+  },
+  {
     "uri": "c::10549594650::vessel::d5af5010-7e6f-11ee-8554-8768321783e2",
     "slug": "beyond",
     "name": "BEYOND",
@@ -21032,30 +21055,6 @@
     "weekPricingFrom": null,
     "currency": "EUR",
     "seasons": []
-  },
-  {
-    "uri": "c::30662703947::vessel::fc5f7100-bc7a-11ef-a23b-0feec8e96c56",
-    "slug": "kebisiks",
-    "name": "KEBISIKS",
-    "hero": "/media/media::image::a::vessel::fc5f7100-bc7a-11ef-a23b-0feec8e96c56::assets::5d4c08e0-bc7e-11ef-a8c3-f3c2479af11d/{imageVariant}",
-    "length": 15.91,
-    "sleeps": 10,
-    "cabins": 5,
-    "builtYear": 2025,
-    "builder": "Fountaine Pajot",
-    "yachtType": [
-      "Sailing",
-      "Catamaran"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 1550000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2025",
-      "summer-2026",
-      "winter-2025",
-      "winter-2026"
-    ]
   },
   {
     "uri": "c::22672890147::vessel::01a262d0-f2e4-11f0-a55a-d5c007b21ce5",
