@@ -1,5 +1,5 @@
 {
-  "lastModified": null,
+  "lastModified": 1797421599024,
   "uri": "c::7819143053::vessel::d5cc77aa-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Sailing"
@@ -168,9 +168,9 @@
     },
     "weekPricingTo": {
       "currency": "EUR",
-      "price": 24000000,
+      "price": 24500000,
       "displayCurrency": "EUR",
-      "displayPrice": 24000000,
+      "displayPrice": 24500000,
       "unit": "WEEK"
     },
     "pricingInfo": [
@@ -236,20 +236,12 @@
         "effectiveDates": [
           {
             "from": "2027-01-01T00:00:00.000Z",
-            "to": "2027-12-31T23:59:59.999Z"
-          },
-          {
-            "from": "2028-01-01T00:00:00.000Z",
-            "to": "2028-12-31T23:59:59.999Z"
-          },
-          {
-            "from": "2029-01-01T00:00:00.000Z",
-            "to": "2029-12-31T23:59:59.999Z"
+            "to": "2029-03-30T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 24000000,
+          "charterFee": 24500000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
           "unit": "WEEK",
@@ -257,16 +249,243 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 24000000,
-              "amount": 24000000,
+              "unitPrice": 24500000,
+              "amount": 24500000,
               "conditions": "VAT & APA Excluded"
             }
           ],
-          "total": 24000000,
-          "subTotal": 24000000,
+          "total": 24500000,
+          "subTotal": 24500000,
           "totalTax": 0
         },
-        "inclusionZones": [],
+        "inclusionZones": [
+          {
+            "label": "Caribbean Sea",
+            "type": "Custom Area",
+            "category": [
+              "Caribbean Sea"
+            ],
+            "coordinates": [
+              -75.20942221363948,
+              15.447039028480969
+            ],
+            "bbox": [
+              -88.34899451369023,
+              8.493693752471486,
+              -59.20886105003194,
+              22.689132188400592
+            ]
+          },
+          {
+            "label": "Galápagos Is.",
+            "type": "Geo subunit",
+            "category": [
+              "South America",
+              "South America",
+              "Galápagos Is."
+            ],
+            "coordinates": [
+              -90.64760842755655,
+              -0.651925503691989
+            ],
+            "bbox": [
+              -91.65415039062499,
+              -1.3419921875000114,
+              -89.25937499999999,
+              0.12583007812499147
+            ]
+          },
+          {
+            "label": "Panama",
+            "type": "Sovereign country",
+            "category": [
+              "North America",
+              "Central America",
+              "Panama"
+            ],
+            "coordinates": [
+              -80.17046312580969,
+              8.418187708502673
+            ],
+            "bbox": [
+              -83.02734375,
+              7.2200683593749915,
+              -77.19599609375,
+              9.597851562499997
+            ]
+          },
+          {
+            "label": "Fr. Polynesia",
+            "type": "Dependency",
+            "category": [
+              "Oceania",
+              "Polynesia",
+              "Fr. Polynesia"
+            ],
+            "coordinates": [
+              -142.50019145276352,
+              -15.455280067613575
+            ],
+            "bbox": [
+              -151.51240234375,
+              -20.87587890625001,
+              -136.293896484375,
+              -8.781542968750003
+            ]
+          },
+          {
+            "label": "Fiji",
+            "type": "Sovereign country",
+            "category": [
+              "Oceania",
+              "Melanesia",
+              "Fiji"
+            ],
+            "coordinates": [
+              19.643807969695064,
+              -17.661387590807376
+            ],
+            "bbox": [
+              -180,
+              -21.705859375000003,
+              180,
+              -12.476953125000009
+            ]
+          },
+          {
+            "label": "Tonga",
+            "type": "Sovereign country",
+            "category": [
+              "Oceania",
+              "Polynesia",
+              "Tonga"
+            ],
+            "coordinates": [
+              -174.6879386583028,
+              -20.231884371963883
+            ],
+            "bbox": [
+              -175.362353515625,
+              -21.45058593750001,
+              -173.921875,
+              -18.56533203125001
+            ]
+          },
+          {
+            "label": "Cook Is.",
+            "type": "Dependency",
+            "category": [
+              "Oceania",
+              "Polynesia",
+              "Cook Is."
+            ],
+            "coordinates": [
+              -159.78724218541578,
+              -21.219272881544303
+            ],
+            "bbox": [
+              -159.84248046875,
+              -21.24951171875,
+              -159.736865234375,
+              -21.18642578125001
+            ]
+          },
+          {
+            "label": "Vanuatu",
+            "type": "Sovereign country",
+            "category": [
+              "Oceania",
+              "Melanesia",
+              "Vanuatu"
+            ],
+            "coordinates": [
+              168.0311182136657,
+              -16.471860242519757
+            ],
+            "bbox": [
+              166.52607421875,
+              -20.241796875000006,
+              169.89628906250005,
+              -13.70947265625
+            ]
+          },
+          {
+            "label": "New Zealand",
+            "type": "Country",
+            "category": [
+              "Oceania",
+              "Australia and New Zealand",
+              "New Zealand"
+            ],
+            "coordinates": [
+              -18.677620423939118,
+              -34.08865541316071
+            ],
+            "bbox": [
+              -177.9579971999999,
+              -52.60031327099995,
+              178.84392337300005,
+              -8.543226820999905
+            ]
+          },
+          {
+            "label": "Australia",
+            "type": "Country",
+            "category": [
+              "Oceania",
+              "Australia and New Zealand",
+              "Australia"
+            ],
+            "coordinates": [
+              134.10701705798022,
+              -25.516879284507734
+            ],
+            "bbox": [
+              112.908203125,
+              -39.1455078125,
+              153.61689453125,
+              -10.0517578125
+            ]
+          },
+          {
+            "label": "Indonesia",
+            "type": "Sovereign country",
+            "category": [
+              "Asia",
+              "South-Eastern Asia",
+              "Indonesia"
+            ],
+            "coordinates": [
+              118.72577241895752,
+              -2.3003954218333598
+            ],
+            "bbox": [
+              95.20664062500003,
+              -10.90966796875,
+              140.97617187500003,
+              5.907031249999989
+            ]
+          },
+          {
+            "label": "Thailand",
+            "type": "Sovereign country",
+            "category": [
+              "Asia",
+              "South-Eastern Asia",
+              "Thailand"
+            ],
+            "coordinates": [
+              101.06522438153657,
+              13.598432590232552
+            ],
+            "bbox": [
+              97.37392578125002,
+              5.636767578124989,
+              105.64101562500002,
+              20.42441406249999
+            ]
+          }
+        ],
         "exclusionZones": [],
         "petsAllowed": false
       }

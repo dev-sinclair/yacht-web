@@ -3293,6 +3293,28 @@
     ]
   },
   {
+    "uri": "c::7646090758::vessel::d5cc796a-fe8c-11ed-889f-43d4bb723744",
+    "slug": "silent-world",
+    "name": "SILENT WORLD",
+    "hero": "/media/media::image::c::7646090758::vessel::d5cc796a-fe8c-11ed-889f-43d4bb723744::assets::997b4d30-79f1-11f1-9d05-57aec737e232/{imageVariant}",
+    "length": 39,
+    "sleeps": 12,
+    "cabins": 6,
+    "builtYear": 2014,
+    "builder": "IAG Yacht Engineering Co LTD",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 12000000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2027",
+      "winter-2026",
+      "winter-2027"
+    ]
+  },
+  {
     "uri": "c::17584404748::vessel::5b3ff620-92ad-11ee-9b8a-ab47c0abddd4",
     "slug": "kontiki-wayra",
     "name": "KONTIKI WAYRA",
@@ -3360,28 +3382,6 @@
       "summer-2026",
       "summer-2027",
       "summer-2028"
-    ]
-  },
-  {
-    "uri": "c::7646090758::vessel::d5cc796a-fe8c-11ed-889f-43d4bb723744",
-    "slug": "silent-world",
-    "name": "SILENT WORLD",
-    "hero": "/media/media::image::c::7646090758::vessel::d5cc796a-fe8c-11ed-889f-43d4bb723744::assets::997b4d30-79f1-11f1-9d05-57aec737e232/{imageVariant}",
-    "length": 39,
-    "sleeps": 12,
-    "cabins": 6,
-    "builtYear": 2014,
-    "builder": "IAG Yacht Engineering Co LTD",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 12000000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2027",
-      "winter-2026",
-      "winter-2027"
     ]
   },
   {
@@ -14625,6 +14625,33 @@
     ]
   },
   {
+    "uri": "c::18231584005::vessel::c7382290-a728-11ef-98a6-c783fcd23fe2",
+    "slug": "majesty-of-greece",
+    "name": "MAJESTY OF GREECE",
+    "hero": "/media/media::image::c::18231584005::vessel::c7382290-a728-11ef-98a6-c783fcd23fe2::assets::40eaa0c0-f959-11f1-965f-0dde4b06f7b9/{imageVariant}",
+    "length": 20.36,
+    "sleeps": 10,
+    "cabins": 5,
+    "builtYear": 2025,
+    "builder": "Fountaine Pajot",
+    "yachtType": [
+      "Motor",
+      "Power Catamaran"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 3400000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2025",
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027"
+    ]
+  },
+  {
     "uri": "c::18231584005::vessel::d5cc2512-fe8c-11ed-889f-43d4bb723744",
     "slug": "alena",
     "name": "ALENA",
@@ -14810,33 +14837,6 @@
       "winter-2026",
       "winter-2027",
       "winter-2028"
-    ]
-  },
-  {
-    "uri": "c::18231584005::vessel::c7382290-a728-11ef-98a6-c783fcd23fe2",
-    "slug": "majesty-of-greece",
-    "name": "MAJESTY OF GREECE",
-    "hero": "/media/media::image::a::vessel::c7382290-a728-11ef-98a6-c783fcd23fe2::assets::93f385d0-a72a-11ef-bd85-ad29c331738d/{imageVariant}",
-    "length": 20.36,
-    "sleeps": 10,
-    "cabins": 5,
-    "builtYear": 2025,
-    "builder": "Fountaine Pajot",
-    "yachtType": [
-      "Motor",
-      "Power Catamaran"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 3400000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2025",
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027"
     ]
   },
   {
@@ -21838,6 +21838,25 @@
     ]
   },
   {
+    "uri": "c::8183534776::vessel::779458be-486c-11ee-a45f-fdfff6163a60",
+    "slug": "l-octant",
+    "name": "L'OCTANT",
+    "hero": "/media/media::image::c::8183534776::vessel::779458be-486c-11ee-a45f-fdfff6163a60::assets::nSvX_Xnl0.jpg/{imageVariant}",
+    "length": 15.6,
+    "sleeps": 8,
+    "cabins": 4,
+    "builtYear": 2018,
+    "builder": "Neel Trimarans",
+    "yachtType": [
+      "Sailing",
+      "Catamaran"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": null,
+    "currency": "EUR",
+    "seasons": []
+  },
+  {
     "uri": "c::7579706445::vessel::23b283e0-8559-11ef-8860-43af137a6273",
     "slug": "effie-star",
     "name": "EFFIE STAR",
@@ -21888,33 +21907,6 @@
       "winter-2025",
       "winter-2026",
       "winter-2027"
-    ]
-  },
-  {
-    "uri": "c::8183534776::vessel::779458be-486c-11ee-a45f-fdfff6163a60",
-    "slug": "l-octant",
-    "name": "L'OCTANT",
-    "hero": "/media/media::image::c::8183534776::vessel::779458be-486c-11ee-a45f-fdfff6163a60::assets::nSvX_Xnl0.jpg/{imageVariant}",
-    "length": 15.6,
-    "sleeps": 6,
-    "cabins": 3,
-    "builtYear": 2018,
-    "builder": "Neel Trimarans",
-    "yachtType": [
-      "Sailing",
-      "Catamaran"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": 1235000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
     ]
   },
   {
