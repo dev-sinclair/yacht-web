@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+---
+
+<BaseLayout
+  title="Page Not Found | Sinclair Yachting"
+  description="This page has moved or no longer exists. Browse our charter yachts and destinations, or speak to a broker."
+  noindex
+>
+  <Navbar />
+  <main class="flex min-h-[80vh] items-center bg-warm-white px-6 pt-32 pb-24">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <p class="text-[11px] font-light tracking-[0.3em] uppercase text-gold/70">404</p>
+      <h1
+        class="mt-4 text-3xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-4xl"
+        style="font-family: 'Raleway', sans-serif; font-weight: 300;"
+      >
+        This page has drifted off course
+      </h1>
+      <p class="mx-auto mt-6 max-w-lg text-base font-light leading-[1.8] text-taupe">
+        The page you were looking for has moved or no longer exists. Let us take you somewhere worth the journey.
+      </p>
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn-fill inline-flex items-center justify-center border border-deep/20 px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase text-charcoal">
+          Return home
+        </a>
+        <a href="/yachts" class="btn-fill inline-flex items-center justify-center border border-deep/20 px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase text-charcoal">
+          Browse yachts
+        </a>
+        <a href="/#contact" class="btn-fill inline-flex items-center justify-center border border-deep/20 px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase text-charcoal">
+          Speak to a broker
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

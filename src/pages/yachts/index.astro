@@ -45,8 +45,8 @@ const facets: YachtFacets = getFacets(await getAllYachts());
 ---
 
 <BaseLayout
-  title="Yachts · Sinclair Yachting"
-  description="Browse our curated fleet of luxury charter yachts available in the Mediterranean and beyond."
+  title="Superyachts for Charter | Sinclair Yachting"
+  description="Search crewed superyachts and sailing yachts for charter worldwide — filter by region, size, guests, season and weekly rate."
 >
   <Navbar />
 
@@ -82,7 +82,7 @@ const facets: YachtFacets = getFacets(await getAllYachts());
             <p class="text-[11px] font-light tracking-[0.3em] uppercase text-gold/70">
               {activeLocationData ? "Location" : activeRegionData ? "Region" : "Hand-picked"}
             </p>
-            <h2
+            <h1
               class="mt-3 text-2xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-3xl"
               style="font-family: 'Raleway', sans-serif; font-weight: 300;"
             >
@@ -90,8 +90,8 @@ const facets: YachtFacets = getFacets(await getAllYachts());
                 ? `Yachts Cruising ${activeLocationData.name}`
                 : activeRegionData
                   ? `Yachts Cruising ${activeRegionData.name}`
-                  : "Featured Yachts"}
-            </h2>
+                  : "Yachts for Charter"}
+            </h1>
             {activeRegionData && (
               <p class="mt-3 max-w-2xl text-sm font-light leading-relaxed text-taupe">
                 {(activeLocationData?.tagline ?? activeRegionData.tagline)}.
@@ -537,6 +537,33 @@ const facets: YachtFacets = getFacets(await getAllYachts());
   // or grows the result set). Avoids tearing the dropdown on every page click.
   let renderedTotalPages = 0;
 
+  // Analytics: report how the yacht search is used (GA only, after consent).
+  // Debounced so dragging a slider sends one event, not dozens.
+  let searchTimer: ReturnType<typeof setTimeout> | undefined;
+  let lastSearchKey = "";
+  function trackSearch(resultCount: number): void {
+    const f = filterState;
+    const params: Record<string, string | number> = {
+      yacht_type: activeYachtType || "all",
+      region: activeRegion || "all",
+      location: activeLocation || "all",
+      season: activeSeason || "all",
+      sort: sortMode,
+      length_m: f.length.active ? `${f.length.min}-${f.length.max}` : "any",
+      guests: f.guests.active ? `${f.guests.min}-${f.guests.max}` : "any",
+      price_eur: f.price.active ? `${f.price.min}-${f.price.max}` : "any",
+      search_term: f.search ? f.search.slice(0, 50) : "",
+      results: resultCount,
+    };
+    const key = JSON.stringify(params);
+    if (key === lastSearchKey) return;
+    lastSearchKey = key;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      (window as unknown as { syTrack?: (n: string, p: Record<string, unknown>) => void }).syTrack?.("yacht_search", params);
+    }, 1500);
+  }
+
   function render(): void {
     const fleet = document.getElementById("fleet");
     const pagination = document.getElementById("pagination") as HTMLElement | null;
@@ -553,6 +580,7 @@ const facets: YachtFacets = getFacets(await getAllYachts());
 
     const filtered = allYachts.filter((y) => matchesFilter(y, filterState));
     const sorted = sortYachts(filtered, sortMode);
+    trackSearch(filtered.length);
     const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     if (currentPage > totalPages) currentPage = totalPages;
     if (currentPage < 1) currentPage = 1;

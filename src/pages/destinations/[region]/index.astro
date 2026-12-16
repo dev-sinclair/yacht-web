@@ -45,8 +45,8 @@ const seasonRows: Array<{ label: string; value?: string }> = region.seasonCondit
 ---
 
 <BaseLayout
-  title={`${region.name} — Yacht Charter Destinations | Sinclair Yachting`}
-  description={`Charter yachts cruising ${region.name}. ${region.tagline}. ${region.locations.length} locations, ${totalSpots} curated anchorages.`}
+  title={`${region.name} Yacht Charter | Sinclair Yachting`}
+  description={`Charter yachts cruising ${region.name}. ${region.tagline}. ${region.locations.length} ${region.locations.length === 1 ? "location" : "locations"}, ${totalSpots} curated anchorages.`}
 >
   <Navbar />
   <main>

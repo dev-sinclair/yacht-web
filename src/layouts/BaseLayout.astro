@@ -1,21 +1,69 @@
 ---
+import ConsentAnalytics from "../components/analytics/ConsentAnalytics.astro";
+import { SITE_URL, BUSINESS, absoluteUrl } from "../lib/site";
+
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   url?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD objects for this page (e.g. a yacht listing). */
+  structuredData?: Record<string, unknown>[];
 }
 
 const {
-  title = "Sinclair Yachting · Luxury Yacht Brokerage",
-  description = "Sinclair Yachting offers bespoke yacht charter, sales, management and custom build services for the world's most discerning clients.",
+  title = "Superyacht Charter & Yacht Brokerage | Sinclair Yachting",
+  description = "Independent superyacht brokerage in London and Palma de Mallorca. Crewed yacht charter, charter management, yacht management, acquisition and new build.",
   image,
   url,
+  noindex = false,
+  structuredData = [],
 } = Astro.props;
 
 const defaultShareImage = !image;
-const sharePageUrl = new URL(Astro.url.pathname, "https://yacht-web-indol.vercel.app").href;
-const shareImage = new URL(image || "/sinclair-share-v2.jpg", "https://yacht-web-indol.vercel.app").href;
+// Canonical: always the sinclairyachting.com address of this page, without
+// query strings, so filtered/duplicate URLs and the Vercel preview address
+// don't compete with the real page in search results.
+const path = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/+$/, "") : "/";
+const canonicalUrl = url ?? absoluteUrl(path);
+const sharePageUrl = canonicalUrl;
+const shareImage = new URL(image || "/sinclair-share-v2.jpg", SITE_URL).href;
+const robots = noindex || Astro.url.pathname === "/welcome" ? "noindex, follow" : "index, follow, max-image-preview:large";
+
+const organisation = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "TravelAgency"],
+  "@id": `${SITE_URL}/#organization`,
+  name: BUSINESS.name,
+  legalName: BUSINESS.legalName,
+  url: SITE_URL,
+  logo: absoluteUrl("/favicon.png"),
+  image: absoluteUrl("/sinclair-share-v2.jpg"),
+  description: BUSINESS.description,
+  email: BUSINESS.email,
+  telephone: BUSINESS.telephone,
+  address: { "@type": "PostalAddress", ...BUSINESS.address },
+  areaServed: "Worldwide",
+  knowsAbout: [
+    "Superyacht charter",
+    "Crewed yacht charter",
+    "Yacht charter management",
+    "Yacht management",
+    "Yacht sales and acquisition",
+    "New-build yacht representation",
+  ],
+  sameAs: [BUSINESS.linkedin],
+};
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: BUSINESS.name,
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+const jsonLd = [organisation, website, ...structuredData];
 ---
 
 <!doctype html>
@@ -24,14 +72,16 @@ const shareImage = new URL(image || "/sinclair-share-v2.jpg", "https://yacht-web
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={sharePageUrl} />
-    {Astro.url.pathname === "/welcome" && <meta name="robots" content="noindex, follow" />}
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:secure_url" content={shareImage} />
     <meta property="og:image:alt" content={defaultShareImage ? "Sinclair Yachting" : title} />
@@ -42,7 +92,10 @@ const shareImage = new URL(image || "/sinclair-share-v2.jpg", "https://yacht-web
     </>}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={shareImage} />
-    {url && <link rel="canonical" href={url} />}
+    <meta property="og:site_name" content="Sinclair Yachting" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,6 +106,7 @@ const shareImage = new URL(image || "/sinclair-share-v2.jpg", "https://yacht-web
   </head>
   <body class="min-h-screen overflow-x-hidden bg-warm-white">
     <slot />
+    <ConsentAnalytics />
 
     <script>
       // Scroll reveal observer

@@ -1,0 +1,121 @@
+---
+// Google Analytics 4 with a cookie consent banner (UK/EU PECR + GDPR).
+// GA only loads after the visitor accepts. Vercel Web Analytics is
+// cookie-free and runs separately (enabled in astro.config.mjs).
+//
+// Set PUBLIC_GA_MEASUREMENT_ID (e.g. G-XXXXXXXXXX) in Vercel → Settings →
+// Environment Variables. If it is not set, nothing on this component renders.
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
+---
+
+{gaId && (
+  <>
+    <div
+      id="cookie-banner"
+      role="dialog"
+      aria-live="polite"
+      aria-label="Cookie preferences"
+      data-ga-id={gaId}
+      hidden
+      class="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl border border-beige bg-warm-white px-5 py-4 shadow-lg sm:inset-x-6 sm:bottom-6 sm:px-6 sm:py-5"
+    >
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-[13px] leading-relaxed text-taupe-dark">
+          We use analytics cookies to understand how visitors use this site and improve it.
+          Read our <a href="/privacy-policy#cookies" class="underline underline-offset-2 hover:text-deep-text">Privacy Policy</a>.
+        </p>
+        <div class="flex shrink-0 gap-2">
+          <button type="button" data-consent="denied" class="cursor-pointer border border-deep px-4 py-2.5 text-[10px] font-medium tracking-[0.2em] uppercase text-charcoal transition-colors hover:bg-deep hover:text-white">
+            Decline
+          </button>
+          <button type="button" data-consent="granted" class="cursor-pointer border border-deep bg-deep px-4 py-2.5 text-[10px] font-medium tracking-[0.2em] uppercase text-white transition-colors hover:bg-transparent hover:text-charcoal">
+            Accept
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const KEY = "sy-cookie-consent";
+      const banner = document.getElementById("cookie-banner") as HTMLElement | null;
+      const gaId = banner?.dataset.gaId;
+
+      type Gtag = (...args: unknown[]) => void;
+      const w = window as unknown as { dataLayer: unknown[]; gtag: Gtag; syTrack?: (name: string, params?: Record<string, unknown>) => void };
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); } as Gtag;
+
+      // Google Consent Mode v2: everything denied until the visitor chooses.
+      w.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
+
+      let loaded = false;
+      function loadGa(): void {
+        if (loaded || !gaId) return;
+        loaded = true;
+        w.gtag("consent", "update", { analytics_storage: "granted" });
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        document.head.appendChild(s);
+        w.gtag("js", new Date());
+        w.gtag("config", gaId, { anonymize_ip: true });
+      }
+
+      function readChoice(): string | null {
+        try { return localStorage.getItem(KEY); } catch { return null; }
+      }
+      function saveChoice(v: string): void {
+        try { localStorage.setItem(KEY, v); } catch { /* storage unavailable */ }
+      }
+
+      const choice = readChoice();
+      if (choice === "granted") loadGa();
+      else if (choice !== "denied" && banner) banner.hidden = false;
+
+      banner?.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const v = btn.dataset.consent!;
+          saveChoice(v);
+          banner.hidden = true;
+          if (v === "granted") loadGa();
+        });
+      });
+
+      // "Cookie settings" links reopen the banner.
+      document.addEventListener("click", (e) => {
+        const t = (e.target as HTMLElement | null)?.closest("[data-cookie-settings]");
+        if (t && banner) { e.preventDefault(); banner.hidden = false; }
+      });
+
+      // Shared tracking helper — a no-op until GA has consent.
+      w.syTrack = (name, params = {}) => { if (loaded) w.gtag("event", name, params); };
+
+      // Enquiry tracking: WhatsApp, email and phone links anywhere on the site.
+      document.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement | null)?.closest("a[href]") as HTMLAnchorElement | null;
+        if (!a) return;
+        const href = a.href;
+        const method = href.includes("wa.me") ? "whatsapp" : href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone" : null;
+        if (!method) return;
+        w.syTrack!("generate_lead", {
+          method,
+          page_path: location.pathname,
+          link_text: (a.textContent || "").trim().slice(0, 80),
+        });
+      }, { capture: true });
+
+      // Homepage enquiry form (WhatsApp or email).
+      document.addEventListener("submit", (e) => {
+        const form = e.target as HTMLFormElement | null;
+        if (form?.id !== "contact-form") return;
+        const submitter = (e as SubmitEvent).submitter as HTMLButtonElement | null;
+        w.syTrack!("generate_lead", { method: submitter?.value || "whatsapp", page_path: location.pathname, link_text: "Enquiry form" });
+      }, { capture: true });
+    </script>
+  </>
+)}

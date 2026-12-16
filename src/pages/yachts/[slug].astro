@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Navbar from "../../components/layout/Navbar.astro";
 import Footer from "../../components/layout/Footer.astro";
 import YachtDetailSkeleton from "../../components/yacht/YachtDetailSkeleton.astro";
+import { getAllYachts, weekEquivalentCents, formatPrice } from "../../data/yacht-service";
 
 // No data fetched in the frontmatter — page renders shell + skeleton instantly.
 // Real data loads from /api/yacht/{slug}.json. Unknown slugs trigger a
@@ -16,10 +17,38 @@ Astro.response.headers.set(
   "public, s-maxage=300, stale-while-revalidate=86400",
 );
 
-// Generic title until data loads. SEO regression vs the previous SSR — see
-// plan note about Option B's tradeoff.
-const title = "Charter Yacht · Sinclair Yachting";
-const description = "Detailed specs, gallery, pricing, and inquiry for this charter yacht in our curated fleet.";
+// Title and description come from the (memoised) snapshot index so search
+// engines and AI crawlers see the yacht's name and key facts in the HTML,
+// even though the full page content still loads client-side.
+const card = slug ? (await getAllYachts()).find((c) => c.slug === slug) : undefined;
+
+function typeLabel(types: string[]): string {
+  const t = types.map((x) => x.toLowerCase());
+  if (t.some((x) => x.includes("catamaran"))) return "catamaran";
+  if (t.some((x) => x.includes("sail"))) return "sailing yacht";
+  if (t.some((x) => x.includes("motor"))) return "motor yacht";
+  return "yacht";
+}
+
+let title = "Yacht for Charter | Sinclair Yachting";
+let description = "Specifications, gallery and charter rates for this crewed yacht, with enquiries handled personally by Sinclair Yachting.";
+if (card) {
+  const kind = typeLabel(card.yachtType);
+  const len = card.length ? `${Math.round(card.length)}m ` : "";
+  const kindTitle = kind.replace(/\b\w/g, (c) => c.toUpperCase());
+  title = `${card.name} | ${len}${kindTitle} for Charter | Sinclair Yachting`;
+  const weekCents = weekEquivalentCents(card);
+  const facts = [
+    card.length ? `${card.length.toFixed(1)}m` : "",
+    card.builder ? `${card.builder}` : "",
+    kind,
+  ].filter(Boolean).join(" ");
+  const guests = card.sleeps ? ` for ${card.sleeps} guests` : "";
+  const cabins = card.cabins ? ` in ${card.cabins} cabins` : "";
+  const built = card.builtYear ? `, built ${card.builtYear}` : "";
+  const price = weekCents ? ` Available for crewed charter from ${formatPrice(weekCents, card.currency)} per week.` : " Available for crewed charter.";
+  description = `${card.name}, a ${facts}${guests}${cabins}${built}.${price}`;
+}
 ---
 
 <BaseLayout title={title} description={description}>
@@ -182,6 +211,13 @@ const description = "Detailed specs, gallery, pricing, and inquiry for this char
     return yachtWhatsAppUrl(yachtName, window.location.pathname);
   }
 
+  // Ankor cabin types sometimes already end in "Cabins" ("Double Cabins"),
+  // which used to render as "Double Cabins Cabins".
+  function cabinLabel(type: string): string {
+    const base = String(type ?? "").trim().replace(/\s*cabins?$/i, "");
+    return `${base} cabins`;
+  }
+
   // ----- section renderers -----
   function renderHero(yacht: Yacht): string {
     const image = yacht.images[0] ?? { url: "", alt: yacht.blueprint.name };
@@ -268,7 +304,7 @@ const description = "Detailed specs, gallery, pricing, and inquiry for this char
       `).join("")}
       ${yacht.cabins.byType.map((c) => `
         <div class="flex justify-between border-b border-beige/40 py-3">
-          <span class="text-xs font-medium tracking-[0.1em] uppercase text-taupe-light">${escapeHtml(c.type)} cabins</span>
+          <span class="text-xs font-medium tracking-[0.1em] uppercase text-taupe-light">${escapeHtml(cabinLabel(c.type))}</span>
           <span class="num text-sm text-charcoal">${escapeHtml(c.count)}</span>
         </div>
       `).join("")}
@@ -580,7 +616,7 @@ const description = "Detailed specs, gallery, pricing, and inquiry for this char
       content.removeAttribute("hidden");
 
       // Update page title now that we know the yacht name
-      document.title = `${yacht.blueprint.name} · Charter | Sinclair Yachting`;
+      // Title is set server-side (see frontmatter) for SEO; keep it as-is.
 
       // Notify the navbar's transparency check so it re-evaluates against
       // the freshly inserted #hero element.

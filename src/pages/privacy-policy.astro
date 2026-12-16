@@ -6,7 +6,7 @@ import Footer from "../components/layout/Footer.astro";
 
 // Last reviewed date is hard-coded so the page is stable across rebuilds and
 // across user time-zones. Bump it whenever this document is revised.
-const lastUpdated = "11 October 2026";
+const lastUpdated = "16 December 2026";
 
 Astro.response.headers.set(
   "Cache-Control",
@@ -15,7 +15,7 @@ Astro.response.headers.set(
 ---
 
 <BaseLayout
-  title="Privacy Policy · Sinclair Yachting"
+  title="Privacy Policy | Sinclair Yachting"
   description="How Sinclair Yachting collects, uses, and protects the personal data you share with us."
 >
   <Navbar />
@@ -155,10 +155,11 @@ Astro.response.headers.set(
               d. What we do <em>not</em> collect
             </h3>
             <p class="mt-3">
-              We do not use analytics or tracking pixels (no Google Analytics,
-              no Meta Pixel, no Hotjar or similar). We do not set advertising
-              cookies. We do not run session-replay tools. We do not buy or
-              enrich your data from third parties.
+              We do not use advertising or tracking pixels (no Meta Pixel,
+              no Hotjar or similar). We do not set advertising cookies. We do
+              not run session-replay tools. We do not buy or enrich your data
+              from third parties. We use analytics only as described in
+              &sect;5.
             </p>
           </div>
 
@@ -215,6 +216,8 @@ Astro.response.headers.set(
               <li><strong class="text-charcoal font-medium">Unsplash</strong> &mdash; some imagery is served from <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">images.unsplash.com</code> or <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">plus.unsplash.com</code>. Unsplash may receive your IP address when images are loaded.</li>
               <li><strong class="text-charcoal font-medium">WhatsApp / Meta</strong> &mdash; if you tap a WhatsApp link, your conversation is handled by WhatsApp under Meta&rsquo;s terms and privacy policy.</li>
               <li><strong class="text-charcoal font-medium">Email &amp; phone</strong> &mdash; messages sent to <a href="mailto:info@sinclairyachting.com" class="text-charcoal underline decoration-gold/40 underline-offset-4 transition-colors duration-300 hover:text-gold">info@sinclairyachting.com</a> or to <a href="tel:+447779130021" class="text-charcoal underline decoration-gold/40 underline-offset-4 transition-colors duration-300 hover:text-gold">+44 7779 130021</a> reach us through our email and telephony providers.</li>
+              <li><strong class="text-charcoal font-medium">Vercel Web Analytics</strong> &mdash; cookie-free, aggregated visit statistics (pages viewed, referring site, country and device type). It does not set cookies or identify you.</li>
+              <li><strong class="text-charcoal font-medium">Google Analytics</strong> &mdash; only if you accept analytics cookies. Google Ireland Ltd / Google LLC processes pseudonymous usage data (pages viewed, how the yacht search is used, which enquiry buttons are clicked) on our behalf. IP addresses are not stored by Google Analytics 4.</li>
               <li><strong class="text-charcoal font-medium">Ankor</strong> &mdash; we synchronise yacht specifications and availability from the Ankor charter platform. This sync runs server-side as part of our publishing process; your browser never contacts Ankor directly, and no data about you is sent to them.</li>
               <li><strong class="text-charcoal font-medium">Exchange-rate data</strong> &mdash; the currency converter uses public rates from open.er-api.com via a proxy on our own server. The upstream provider only sees a request from our server, not from you.</li>
             </ul>
@@ -226,7 +229,7 @@ Astro.response.headers.set(
           </div>
 
           <!-- 5. Cookies -->
-          <div>
+          <div id="cookies" class="scroll-mt-32">
             <h2
               data-reveal="up"
               class="text-2xl font-light tracking-[0.12em] uppercase text-charcoal"
@@ -236,11 +239,28 @@ Astro.response.headers.set(
             </h2>
             <div data-reveal-line class="mt-4 h-px bg-gold"></div>
             <p class="mt-6">
-              We do not set any cookies of our own. The single
-              <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">sinclair:fx-rates</code>
+              <strong class="text-charcoal font-medium">Strictly necessary storage.</strong>
+              The <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">sinclair:fx-rates</code>
               value described in &sect;2(b) is stored in your browser&rsquo;s
-              localStorage and is strictly necessary for the catalogue&rsquo;s
-              FX-conversion feature to function efficiently.
+              localStorage so the catalogue&rsquo;s currency conversion works
+              efficiently. We also store your cookie choice
+              (<code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">sy-cookie-consent</code>)
+              so we don&rsquo;t ask you again on every visit.
+            </p>
+            <p class="mt-4">
+              <strong class="text-charcoal font-medium">Analytics cookies (optional).</strong>
+              With your consent, Google Analytics sets first-party cookies
+              (<code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">_ga</code> and
+              <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">_ga_*</code>,
+              kept for up to 2 years) to tell us how visitors find and use the
+              site, so we can improve it. These are not set unless you choose
+              &ldquo;Accept&rdquo;, and declining has no effect on how the site works.
+              Our cookie-free Vercel Web Analytics runs for all visitors and
+              sets no cookies.
+            </p>
+            <p class="mt-4">
+              You can change your choice at any time:
+              <a href="#cookies" data-cookie-settings class="text-charcoal underline decoration-gold/40 underline-offset-4 transition-colors duration-300 hover:text-gold">open cookie settings</a>.
             </p>
             <p class="mt-4">
               Third parties listed in &sect;4 may set their own cookies under

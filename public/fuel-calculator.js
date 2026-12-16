@@ -5,6 +5,29 @@ const points = [];
 let map, markers = [], mapReady = false;
 const fmt = (value, digits = 1) => new Intl.NumberFormat('en-GB', { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(value);
 const time = hours => { const mins = Math.round(hours * 60); return `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, '0')}m`; };
+// "Send this route on WhatsApp" — shown once a valid estimate exists, with
+// the route and figures pre-filled so the broker has everything at once.
+const WHATSAPP_NUMBER = '34744409765';
+function updateEnquiry(result) {
+  const box = $('cta');
+  if (!box) return;
+  box.hidden = !(result.valid && points.length >= 2);
+  if (box.hidden) return;
+  const s = settings();
+  const cost = new Intl.NumberFormat('en-GB', { style: 'currency', currency: $('currency').value, maximumFractionDigits: 0 }).format(result.cost);
+  const route = points.map((p, i) => `${i + 1}. ${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}`).join('\n');
+  const message = [
+    "Hi, I've planned a route with the Sinclair Yachting fuel calculator and would like help planning a charter around it.",
+    '',
+    `Route points (lat, long):`,
+    route,
+    '',
+    `Distance: ${fmt(result.distance)} nm${s.returnTrip ? ' (including return)' : ''}`,
+    `Cruising time: ${time(result.hours)} at ${fmt(s.speed)} kn`,
+    `Estimated fuel cost: ${cost}`,
+  ].join('\n');
+  $('cta-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 function settings() {
   return { speed: $('speed').valueAsNumber, burn: $('burn').valueAsNumber, price: $('price').valueAsNumber, allowance: $('allowance').valueAsNumber, returnTrip: $('return').checked };
 }
@@ -15,6 +38,7 @@ function refresh() {
   $('litres').textContent = result.valid ? `${fmt(result.litres, 0)} L` : '—';
   $('cost').textContent = result.valid ? new Intl.NumberFormat('en-GB', { style: 'currency', currency: $('currency').value, maximumFractionDigits: 0 }).format(result.cost) : '—';
   $('budget').textContent = result.valid ? `Fuel budget: ${fmt(result.budgetLitres, 0)} litres, including ${fmt(result.allowanceLitres, 0)} litres of additional allowance (${fmt(settings().allowance, 0)}%).` : '';
+  updateEnquiry(result);
   $('input-status').textContent = result.valid ? 'Estimate updated using your figures.' : 'Enter positive speed, consumption and price, an allowance of 0–100%, and at least two route points.';
   $('undo').disabled = $('clear').disabled = points.length === 0;
   $('fit').disabled = points.length < 2;

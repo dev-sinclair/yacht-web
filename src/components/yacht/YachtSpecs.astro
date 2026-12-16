@@ -66,7 +66,7 @@ const detailSpecs = [
       <!-- Cabin breakdown -->
       {yacht.cabins.byType.map((cabin) => (
         <div class="flex justify-between border-b border-beige/40 py-3">
-          <span class="text-xs font-medium tracking-[0.1em] uppercase text-taupe-light">{cabin.type} cabins</span>
+          <span class="text-xs font-medium tracking-[0.1em] uppercase text-taupe-light">{String(cabin.type ?? "").trim().replace(/\s*cabins?$/i, "")} cabins</span>
           <span class="num text-sm text-charcoal">{cabin.count}</span>
         </div>
       ))}
