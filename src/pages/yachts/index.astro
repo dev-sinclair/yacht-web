@@ -305,6 +305,9 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
   }
 
   const PAGE_SIZE = 36;
+  // Default ordering: these yachts lead the list (see sortYachts).
+  const CORE_MIN_WEEK_EUR = 100_000;
+  const CORE_MAX_GUESTS = 12;
   function formatPrice(cents: number | null | undefined, currency = "EUR"): string {
     if (!cents) return "On Request";
     return new Intl.NumberFormat("en-US", {
@@ -472,15 +475,25 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
       // they fall to later pages via pagination. Category-filtered views
       // (?yachtType=...) keep the snapshot order untouched.
       if (activeYachtType) return items;
+      // Core business leads: from €100,000/week and up to 12 guests (private
+      // charter). Everything else follows on later pages — nothing is
+      // removed, so clients filtering for larger groups or lower budgets
+      // still find it.
+      const core: YachtCard[] = [];
       const eligible: YachtCard[] = [];
       const tail: YachtCard[] = [];
       for (const y of items) {
         const types = y.yachtType ?? [];
         const excluded =
           y.length > 100 || types.includes("Sailing") || types.includes("Classic");
-        (excluded ? tail : eligible).push(y);
+        if (excluded) { tail.push(y); continue; }
+        const eur = priceInEurCents(y);
+        const isCore =
+          eur != null && eur >= CORE_MIN_WEEK_EUR * 100 &&
+          Number.isFinite(y.sleeps) && y.sleeps > 0 && y.sleeps <= CORE_MAX_GUESTS;
+        (isCore ? core : eligible).push(y);
       }
-      return [...eligible, ...tail];
+      return [...core, ...eligible, ...tail];
     }
     const out = items.slice();
     switch (mode) {
