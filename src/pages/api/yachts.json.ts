@@ -32,7 +32,7 @@ export const GET: APIRoute = async ({ url }) => {
 
     if (region) {
       const allowed = location
-        ? await getYachtSlugsForLocation(location)
+        ? await getYachtSlugsForLocation(location, region.slug)
         : await getYachtSlugsForRegion(region);
       items = items.filter((y) => allowed.has(y.slug));
     }

@@ -1,0 +1,8 @@
+---
+// Standard disclaimer for yacht data synchronised from Ankor (central agents).
+interface Props { class?: string }
+const { class: cls = "" } = Astro.props;
+---
+<p class={`yacht-data-note text-[12px] font-light leading-relaxed text-taupe-light ${cls}`}>
+  Yacht specifications, cruising areas and rates are supplied by each yacht&rsquo;s central agent and are subject to confirmation at the time of enquiry.
+</p>

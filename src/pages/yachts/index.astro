@@ -42,6 +42,7 @@ const activeSeasonLabel = activeSeason ? formatSeason(activeSeason) : "";
 // hit after the first one. Categories filter doesn't apply here — we want
 // facet bounds for the full eligible catalog, not just the active type.
 const facets: YachtFacets = getFacets(await getAllYachts());
+import YachtDataNote from "../../components/ui/YachtDataNote.astro";
 ---
 
 <BaseLayout
@@ -172,6 +173,8 @@ const facets: YachtFacets = getFacets(await getAllYachts());
               </svg>
             </button>
           </nav>
+
+          <YachtDataNote class="mt-10 text-center" />
 
           <p id="yachts-error" class="mt-10 hidden text-sm text-taupe">
             Couldn't load the fleet right now. Please refresh in a moment.

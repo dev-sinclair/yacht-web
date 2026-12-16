@@ -4,6 +4,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Navbar from "../../../components/layout/Navbar.astro";
 import Footer from "../../../components/layout/Footer.astro";
 import YachtCardCatalogue from "../../../components/catalogue/YachtCardCatalogue.astro";
+import YachtDataNote from "../../../components/ui/YachtDataNote.astro";
 import { getAllRegionPaths } from "../../../lib/destinations/registry";
 import { getYachtsForRegion } from "../../../lib/destinations/location-yachts";
 import type { Region } from "../../../data/types/destination";
@@ -509,7 +510,9 @@ const seasonRows: Array<{ label: string; value?: string }> = region.seasonCondit
             ))}
           </div>
 
-          <div class="mt-12 text-center">
+          <YachtDataNote class="mt-8 text-center" />
+
+          <div class="mt-10 text-center">
             <a
               href={`/yachts?region=${region.slug}`}
               class="group inline-flex items-center gap-3 bg-deep px-10 py-4 text-[12px] font-medium tracking-[0.3em] uppercase text-white shadow-md transition-all duration-300 hover:bg-charcoal hover:shadow-lg sm:px-12"
