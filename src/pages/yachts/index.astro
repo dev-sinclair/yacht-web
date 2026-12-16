@@ -93,6 +93,11 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
                   ? `Yachts Cruising ${activeRegionData.name}`
                   : "Yachts for Charter"}
             </h1>
+            {!activeRegionData && (
+              <p class="mt-3 max-w-2xl text-sm font-light leading-relaxed text-taupe">
+                This is a small selection of the yachts available for charter. Many more are not listed publicly. Tell us what you&rsquo;re looking for, and we&rsquo;ll prepare a shortlist of yachts tailored to your group, your itinerary and the way you like to travel.
+              </p>
+            )}
             {activeRegionData && (
               <p class="mt-3 max-w-2xl text-sm font-light leading-relaxed text-taupe">
                 {(activeLocationData?.tagline ?? activeRegionData.tagline)}.
