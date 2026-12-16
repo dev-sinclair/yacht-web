@@ -105,18 +105,21 @@
     "currency": "USD"
   },
   {
-    "uri": "",
-    "slug": "ariela",
-    "name": "ARIELA",
-    "hero": "https://api.ankor.io/media/media::image::c::7819298091::vessel::d5cbd3ad-fe8c-11ed-889f-43d4bb723744::assets::23add3a0-8d3d-11ee-93dd-617b2970d5d9.jpeg/{imageVariant}",
-    "length": 40.0,
-    "sleeps": 12,
-    "cabins": 6,
-    "builtYear": 2004,
-    "builder": "",
-    "yachtType": ["Motor"],
+    "uri": "c::9938368400::vessel::7e274ae0-b0dd-11ef-8d44-b1bb7846f71d",
+    "slug": "double-happiness",
+    "name": "DOUBLE HAPPINESS",
+    "hero": "https://api.ankor.io/media/media::image::a::vessel::7e274ae0-b0dd-11ef-8d44-b1bb7846f71d::assets::07e7ebd0-b0df-11ef-a508-e18c3b7c20e8/{imageVariant}",
+    "length": 18.03,
+    "sleeps": 8,
+    "cabins": 4,
+    "builtYear": 2024,
+    "builder": "Sunreef Yachts",
+    "yachtType": [
+      "Power Catamaran",
+      "Motor"
+    ],
     "dayPricingFrom": null,
-    "weekPricingFrom": 11500000,
+    "weekPricingFrom": 4800000,
     "currency": "EUR"
   },
   {

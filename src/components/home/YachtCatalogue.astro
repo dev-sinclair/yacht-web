@@ -13,7 +13,10 @@ import featuredYachts from "../../data/featured-yachts.json";
 // Apply the STRICT featured gate (30m+/24m catamaran, ≤12 guests, ≥€15k/wk)
 // so the marquee carousel stays premium even though /yachts uses a more
 // permissive catalog filter.
-const featured = (featuredYachts as YachtCard[]).filter(isFeaturedYacht);
+// Explicit editorial pick; keep the standard gate for all other featured yachts.
+const featured = (featuredYachts as YachtCard[]).filter(
+  (yacht) => yacht.slug === "double-happiness" || isFeaturedYacht(yacht),
+);
 const track = [...featured, ...featured, ...featured]; // triple for true infinite loop
 
 // Local hero override: drop a file at `src/assets/yachts/{slug}.{jpg,png,webp,avif}`
