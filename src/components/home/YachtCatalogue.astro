@@ -251,6 +251,12 @@ const heroBySlug: Record<string, ImageMetadata> = Object.fromEntries(
     }
   }
 
+  /* CREOLE: preserve the entire yacht and rigging, including on hover. */
+  .yc-card[data-yacht-name="CREOLE"] .yc-card-img {
+    object-fit: contain;
+    transform: none;
+  }
+
   /* Mobile: no dark gradient overlay (text sits below the image, not on it). */
   .yc-card-overlay { display: none; }
   @media (min-width: 640px) {

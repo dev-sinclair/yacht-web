@@ -140,18 +140,21 @@
     "currency": "EUR"
   },
   {
-    "uri": "",
-    "slug": "summer-fun",
-    "name": "SUMMER FUN",
-    "hero": "https://api.ankor.io/media/media::image::c::7579706445::vessel::d5cc24d5-fe8c-11ed-889f-43d4bb723744::assets::2fdeb1c0-a332-11ee-8b76-63ca3befad7f.jpeg/{imageVariant}",
-    "length": 30.8,
-    "sleeps": 12,
+    "uri": "c::19286405998::vessel::d5cca207-fe8c-11ed-889f-43d4bb723744",
+    "slug": "creole",
+    "name": "CREOLE",
+    "hero": "https://api.ankor.io/media/media::image::c::19286405998::vessel::d5cca207-fe8c-11ed-889f-43d4bb723744::assets::47027060-46c1-11f0-801d-55036f65bce6/{imageVariant}",
+    "length": 65.3,
+    "sleeps": 11,
     "cabins": 6,
-    "builtYear": 2001,
-    "builder": "",
-    "yachtType": ["Motor"],
+    "builtYear": 1927,
+    "builder": "Camper & Nicholsons",
+    "yachtType": [
+      "Sailing",
+      "Classic"
+    ],
     "dayPricingFrom": null,
-    "weekPricingFrom": 4500000,
+    "weekPricingFrom": 18900000,
     "currency": "EUR"
   },
   {
