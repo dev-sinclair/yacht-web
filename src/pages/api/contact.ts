@@ -3,9 +3,8 @@ import { Resend } from "resend";
 
 export const prerender = false;
 
-// Where the inquiry lands. Mirrors the address used in the footer / privacy
-// / terms pages so brokers see all customer mail in one inbox.
-const TO_ADDRESS = "info@sinclairyachting.com";
+// Private enquiry delivery inbox; the public-facing address remains info@.
+const TO_ADDRESS = "claire@sinclairyachting.com";
 
 // Same validation envelope the client form already enforces — duplicated
 // here so a curl-by-hand request can't bypass it.
