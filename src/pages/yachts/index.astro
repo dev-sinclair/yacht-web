@@ -80,8 +80,8 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
 
         <div class="min-w-0" data-yachts-root data-active-type={activeType} data-active-region={activeRegion} data-active-location={activeLocation} data-active-season={activeSeason}>
           <div class="mb-8" data-reveal>
-            <p class="text-[11px] font-light tracking-[0.3em] uppercase text-gold/70">
-              {activeLocationData ? "Location" : activeRegionData ? "Region" : "Hand-picked"}
+            <p class="text-[11px] font-medium tracking-[0.3em] uppercase text-charcoal">
+              {activeLocationData ? "Location" : activeRegionData ? "Region" : "Explore"}
             </p>
             <h1
               class="mt-3 text-2xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-3xl"
@@ -91,15 +91,15 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
                 ? `Yachts Cruising ${activeLocationData.name}`
                 : activeRegionData
                   ? `Yachts Cruising ${activeRegionData.name}`
-                  : "Yachts for Charter"}
+                  : "Some of the Worldwide Fleet"}
             </h1>
             {!activeRegionData && (
-              <p class="mt-3 max-w-2xl text-sm font-light leading-relaxed text-taupe">
+              <p class="mt-3 max-w-2xl text-base font-normal leading-relaxed text-charcoal">
                 This is a small selection of the yachts available for charter. Many more are not listed publicly. Tell us what you&rsquo;re looking for, and we&rsquo;ll prepare a shortlist of yachts tailored to your group, your itinerary and the way you like to travel.
               </p>
             )}
             {activeRegionData && (
-              <p class="mt-3 max-w-2xl text-sm font-light leading-relaxed text-taupe">
+              <p class="mt-3 max-w-2xl text-base font-normal leading-relaxed text-charcoal">
                 {(activeLocationData?.tagline ?? activeRegionData.tagline)}.
                 <a
                   href={`/destinations/${activeRegionData.slug}`}
