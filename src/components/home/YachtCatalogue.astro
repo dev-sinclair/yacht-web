@@ -357,7 +357,7 @@ const heroBySlug: Record<string, ImageMetadata> = Object.fromEntries(
     background: none;
     border: none;
     padding: 0.25rem;
-    color: var(--color-deep);
+    color: var(--color-charcoal);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -365,22 +365,23 @@ const heroBySlug: Record<string, ImageMetadata> = Object.fromEntries(
   }
   .yc-ctrl-btn:hover { color: var(--color-charcoal); }
   .yc-ctrl-btn:focus-visible {
-    outline: 1px solid var(--color-deep);
+    outline: 1px solid var(--color-charcoal);
     outline-offset: 3px;
   }
 
   .yc-ctrl-sep {
     width: 1rem;
     height: 1px;
-    background: var(--color-deep);
+    background: var(--color-charcoal);
     flex-shrink: 0;
   }
   @media (min-width: 640px) { .yc-ctrl-sep { width: 1.5rem; } }
 
   .yc-ctrl-counter {
     font-size: 9px;
+    font-weight: 500;
     letter-spacing: 0.15em;
-    color: var(--color-deep);
+    color: var(--color-charcoal);
     white-space: nowrap;
   }
   @media (min-width: 640px) {
@@ -389,7 +390,7 @@ const heroBySlug: Record<string, ImageMetadata> = Object.fromEntries(
   .yc-ctrl-slash {
     display: inline-block;
     margin: 0 0.3em;
-    opacity: 0.6;
+    opacity: 1;
   }
 
   @media (prefers-reduced-motion: reduce) {
