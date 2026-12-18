@@ -370,7 +370,6 @@ const seasonRows: Array<{ label: string; value?: string }> = region.seasonCondit
                   </div>
                 </div>
 
-                {region.slug === "west-mediterranean" && (
                   <div class="mt-10 flex justify-center sm:mt-12">
                     <a
                       href={`/yachts?region=${region.slug}&location=${location.slug}`}
@@ -383,7 +382,6 @@ const seasonRows: Array<{ label: string; value?: string }> = region.seasonCondit
                       </svg>
                     </a>
                   </div>
-                )}
 
                 {/* Divider between locations (skip after last) */}
                 {i < region.locations.length - 1 && (
