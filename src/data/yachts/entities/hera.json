@@ -1,5 +1,5 @@
 {
-  "lastModified": 1795617971471,
+  "lastModified": 1797589588676,
   "uri": "c::19057409635::vessel::d5cccc5d-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Gulet",
@@ -168,16 +168,16 @@
   "pricing": {
     "weekPricingFrom": {
       "currency": "EUR",
-      "price": 1290000,
+      "price": 1096500,
       "displayCurrency": "EUR",
-      "displayPrice": 1290000,
+      "displayPrice": 1096500,
       "unit": "WEEK"
     },
     "weekPricingTo": {
       "currency": "EUR",
-      "price": 1670000,
+      "price": 1419500,
       "displayCurrency": "EUR",
-      "displayPrice": 1670000,
+      "displayPrice": 1419500,
       "unit": "WEEK"
     },
     "pricingInfo": [
@@ -195,7 +195,7 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 1290000,
+          "charterFee": 1096500,
           "inputAmountTaxed": "INCLUSIVE",
           "note": "",
           "unit": "WEEK",
@@ -203,8 +203,8 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 1290000,
-              "amount": 1290000,
+              "unitPrice": 1096500,
+              "amount": 1096500,
               "conditions": "Weekly",
               "taxRate": {
                 "label": "VAT",
@@ -212,9 +212,9 @@
               }
             }
           ],
-          "total": 1290000,
-          "subTotal": 1290000,
-          "totalTax": 167700
+          "total": 1096500,
+          "subTotal": 1096500,
+          "totalTax": 142545
         },
         "inclusionZones": [
           {
@@ -271,7 +271,7 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 1450000,
+          "charterFee": 1232500,
           "inputAmountTaxed": "INCLUSIVE",
           "note": "",
           "unit": "WEEK",
@@ -279,8 +279,8 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 1450000,
-              "amount": 1450000,
+              "unitPrice": 1232500,
+              "amount": 1232500,
               "conditions": "Weekly",
               "taxRate": {
                 "label": "VAT",
@@ -288,9 +288,9 @@
               }
             }
           ],
-          "total": 1450000,
-          "subTotal": 1450000,
-          "totalTax": 188500
+          "total": 1232500,
+          "subTotal": 1232500,
+          "totalTax": 160225
         },
         "inclusionZones": [
           {
@@ -347,7 +347,7 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 1570000,
+          "charterFee": 1334500,
           "inputAmountTaxed": "INCLUSIVE",
           "note": "",
           "unit": "WEEK",
@@ -355,8 +355,8 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 1570000,
-              "amount": 1570000,
+              "unitPrice": 1334500,
+              "amount": 1334500,
               "conditions": "Weekly",
               "taxRate": {
                 "label": "VAT",
@@ -364,9 +364,9 @@
               }
             }
           ],
-          "total": 1570000,
-          "subTotal": 1570000,
-          "totalTax": 204100
+          "total": 1334500,
+          "subTotal": 1334500,
+          "totalTax": 173485
         },
         "inclusionZones": [
           {
@@ -419,7 +419,7 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 1670000,
+          "charterFee": 1419500,
           "inputAmountTaxed": "INCLUSIVE",
           "note": "",
           "unit": "WEEK",
@@ -427,13 +427,13 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 1670000,
-              "amount": 1670000,
+              "unitPrice": 1419500,
+              "amount": 1419500,
               "conditions": "Weekly"
             }
           ],
-          "total": 1670000,
-          "subTotal": 1670000,
+          "total": 1419500,
+          "subTotal": 1419500,
           "totalTax": 0
         },
         "inclusionZones": [
