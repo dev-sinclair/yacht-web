@@ -1378,13 +1378,13 @@
     "slug": "north-america",
     "name": "North America",
     "ankorRegion": "North America",
-    "tagline": "New England summers, Alaskan wilderness and two distinct seasons",
+    "tagline": "New England summers, Alaskan wilderness and Florida's coastal gateways",
     "heroImage": "https://images.unsplash.com/photo-1600193043751-2f5f2222f58b?w=1600&q=80&auto=format&fit=crop",
     "heroCredit": "Unsplash",
     "intro": [
       "North America is not a single cruising ground, but a collection of distinct, highly seasonal destinations — each with its own character, pace and purpose.",
       "New England defines the summer season. From Newport to Nantucket and Martha's Vineyard, the coastline becomes one of the most established yachting circuits in the United States — understated, elegant and shaped as much by time ashore as time on the water. The anchorages are well known, and the rhythm is social: beach clubs, private houses, long lunches and a calendar that reflects a more traditional kind of wealth.",
-      "Florida operates in a different capacity — Miami and Fort Lauderdale are among the most important yachting centres in the world, primarily as event bases, departure points for the Bahamas and Caribbean, and staging grounds for the major yacht shows.",
+      "Florida operates in a different capacity — Miami and Fort Lauderdale are established charter bases, centres for refit and shipyard work, and departure points for the Bahamas. Sheltered waterways and extensive marina infrastructure support yachts between cruising seasons, while local charters offer a distinct combination of city life, coastal cruising and time in the Keys.",
       "Alaska sits at the opposite end of the spectrum. Vast, remote and largely untouched, it offers one of the most compelling expedition charter environments in the Northern Hemisphere. Glaciers, wildlife and protected waterways shape the experience, with itineraries built around distance, conditions and access.",
       "This is a region that rewards clarity. Each destination serves a different purpose — and when chosen correctly, each delivers exactly what it should."
     ],
@@ -1397,10 +1397,10 @@
       "Experienced charterers"
     ],
     "seasonConditions": {
-      "charterSeason": "June – September",
-      "peakPeriod": "July – August",
+      "charterSeason": "New England & Alaska: June – September · Florida: principally winter and spring",
+      "peakPeriod": "New England & Alaska: July – August · Florida: varies by itinerary and events",
       "waterTemperature": "New England 18°C – 22°C · Alaska 8°C – 14°C",
-      "charterBases": "Newport · Nantucket · Juneau"
+      "charterBases": "Newport · Nantucket · Juneau · Miami · Fort Lauderdale"
     },
     "locations": [
       {
@@ -1460,6 +1460,32 @@
           "Expedition cruising — serious, remote and experience-led",
           "Low charter density — vast, uncrowded and largely untouched",
           "A Northern Hemisphere counterpart to Norway and Greenland"
+        ]
+      },
+      {
+        "slug": "florida-and-miami",
+        "name": "Florida & Miami",
+        "tagline": "A yachting hub, a gateway to the Bahamas, and a destination in its own right",
+        "cruisingSpots": [
+          "Miami",
+          "Biscayne Bay",
+          "Fort Lauderdale",
+          "Florida Keys",
+          "Key West"
+        ],
+        "description": [
+          "Florida holds a particular place in the yachting calendar — somewhere to prepare, regroup and depart, but also a destination worth spending time in.",
+          "Miami and Fort Lauderdale are established bases for yachts between cruising seasons. Shipyards, refit specialists and extensive marina infrastructure support maintenance and longer stays, while sheltered waterways offer practical operating bases. For many yachts, Florida is the starting point for the Bahamas, with passages shaped by weather, draft and entry arrangements.",
+          "That working role does not define the whole experience. Miami offers charters with the city close at hand — skyline views from Biscayne Bay, waterfront dining and time ashore balanced with the privacy of being aboard.",
+          "Further south, the Florida Keys bring a different rhythm. Fishing, snorkelling and unhurried days on the water replace the pace of the city. Shallow approaches make yacht selection and careful route planning important.",
+          "Florida works best with a clear purpose: a local charter, an event, or the beginning of a longer itinerary. Each calls for the right yacht, crew and timing."
+        ],
+        "whyCharter": [
+          "Miami & Biscayne Bay — city views, dining and time aboard",
+          "Fort Lauderdale — established charter and yachting infrastructure",
+          "Florida Keys — fishing, snorkelling and a slower pace",
+          "Flexible embarkation points for a planned Bahamas passage",
+          "Local and event charters shaped around your plans"
         ]
       }
     ]
