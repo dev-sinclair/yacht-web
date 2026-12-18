@@ -370,6 +370,21 @@ const seasonRows: Array<{ label: string; value?: string }> = region.seasonCondit
                   </div>
                 </div>
 
+                {region.slug === "west-mediterranean" && (
+                  <div class="mt-10 flex justify-center sm:mt-12">
+                    <a
+                      href={`/yachts?region=${region.slug}&location=${location.slug}`}
+                      class="location-yachts-link inline-flex max-w-full items-center justify-center gap-3 bg-deep px-6 py-3 text-center text-[11px] font-medium tracking-[0.2em] uppercase text-white transition-colors duration-300 hover:bg-deep-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep-dark"
+                      style="font-family: 'Raleway', sans-serif;"
+                    >
+                      View yachts in {location.name}
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                      </svg>
+                    </a>
+                  </div>
+                )}
+
                 {/* Divider between locations (skip after last) */}
                 {i < region.locations.length - 1 && (
                   <div class="mt-20 sm:mt-24 lg:mt-28 h-px w-full bg-gradient-to-r from-transparent via-deep/20 to-transparent"></div>
