@@ -111,7 +111,7 @@ const heading = "itin-heading mt-4 text-3xl uppercase text-charcoal sm:text-4xl"
             {d.image && (
               <img
                 src={at(d.image, 960)}
-                srcset={`${at(d.image, 640)} 640w, ${at(d.image, 1400)} 1400w`}
+                srcset={d.image.includes("w=") ? `${at(d.image, 640)} 640w, ${at(d.image, 1400)} 1400w` : undefined}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 alt={d.imageAlt ?? ""}
                 loading="lazy"
