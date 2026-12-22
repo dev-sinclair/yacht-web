@@ -1,0 +1,208 @@
+---
+import "../../styles/global.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/layout/Navbar.astro";
+import Footer from "../../components/layout/Footer.astro";
+import RouteMap from "../../components/itinerary/RouteMap.astro";
+import type { Itinerary } from "../../data/types/itinerary";
+import { getAllItineraries, getCoastline, passageTime } from "../../lib/itineraries";
+import { getAllYachts, formatLength } from "../../data/yacht-service";
+import { resolveImage } from "../../lib/ankor/image";
+import { BUSINESS } from "../../lib/site";
+
+// Unlisted pages: reachable by link only. They are left out of the menu and
+// the sitemap, and marked noindex. They are not password protected, so keep
+// client names and prices out of the itinerary files.
+export const prerender = true;
+
+export function getStaticPaths() {
+  return getAllItineraries().map((itinerary) => ({ params: { slug: itinerary.slug }, props: { itinerary } }));
+}
+
+interface Props {
+  itinerary: Itinerary;
+}
+const { itinerary: it } = Astro.props;
+
+const at = (url: string, w: number) => url.replace(/([?&])w=\d+/, `$1w=${w}`);
+const total = it.days.reduce((n, d) => n + (d.distanceNm ?? 0), 0);
+const allYachts = await getAllYachts();
+const yachts = (it.yachts ?? []).flatMap((slug) => allYachts.find((y) => y.slug === slug) ?? []);
+
+const message = `Hi Claire, I've been looking at "${it.title}" and would like to know more.`;
+const waUrl = `https://wa.me/34744409765?text=${encodeURIComponent(message)}`;
+const mailUrl = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(it.title)}`;
+
+const facts = [
+  ["Length", `${it.days.length} days, ${it.days.length - 1} nights`],
+  ["Distance", `About ${total} nautical miles`],
+  ["Embark", it.embark],
+  ["Best season", it.season],
+];
+const eyebrow = "text-[11px] font-medium tracking-[0.35em] uppercase text-deep";
+const heading = "itin-heading mt-4 text-3xl uppercase text-charcoal sm:text-4xl";
+---
+
+<BaseLayout title={`${it.title} | Sinclair Yachting`} description={`${it.tagline}.`} image={at(it.heroImage, 1200)} noindex>
+  <Navbar />
+  <main>
+    <header class="relative flex min-h-[88svh] items-end bg-charcoal">
+      <img
+        src={at(it.heroImage, 1600)}
+        srcset={`${at(it.heroImage, 960)} 960w, ${at(it.heroImage, 2000)} 2000w`}
+        sizes="100vw"
+        alt={it.heroAlt}
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20"></div>
+      <div class="relative mx-auto w-full max-w-[1280px] px-6 pt-40 pb-16 sm:px-8 sm:pb-20 lg:px-12">
+        <p class="text-[11px] font-medium tracking-[0.35em] uppercase text-white/85">{it.region} itinerary</p>
+        <h1 class="itin-heading mt-5 max-w-4xl text-4xl uppercase text-white sm:text-6xl lg:text-7xl">{it.title}</h1>
+        <p class="mt-6 max-w-2xl text-lg font-light leading-relaxed text-white/90 sm:text-xl">{it.tagline}.</p>
+      </div>
+    </header>
+
+    <section class="bg-warm-white">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 sm:px-8 sm:py-24 lg:px-12">
+        <dl class="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
+          {facts.map(([k, v]) => (
+            <div class="border-t border-deep/40 pt-4">
+              <dt class="text-[10px] font-medium tracking-[0.25em] uppercase text-deep">{k}</dt>
+              <dd class="mt-2 text-base text-charcoal sm:text-lg">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-16 grid items-center gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <div>
+            <h2 class="itin-heading text-3xl uppercase text-charcoal sm:text-4xl">The route</h2>
+            <div class="mt-7 space-y-5">
+              {it.intro.map((p) => <p class="text-base leading-[1.85] text-taupe-dark sm:text-lg">{p}</p>)}
+            </div>
+          </div>
+          <RouteMap stops={it.stops} coastline={getCoastline(it.slug)} title={it.title} />
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white" aria-label="At a glance">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 sm:px-8 sm:py-20 lg:px-12">
+        <p class={eyebrow}>At a glance</p>
+        <ol class="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-8">
+          {it.days.map((d, i) => (
+            <li class="border-t border-beige">
+              <a href={`#day-${i + 1}`} class="group flex gap-5 py-4 lg:block">
+                <span class="num w-12 shrink-0 text-sm text-deep">Day {i + 1}</span>
+                <span class="lg:mt-2 lg:block">
+                  <span class="block text-base font-medium text-charcoal group-hover:underline">{d.title}</span>
+                  <span class="num mt-1 block text-sm text-taupe">{d.distanceNm ? `${d.distanceNm} nm` : "No passage"}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="bg-warm-white" aria-label="Day by day">
+      <div class="mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-12">
+        {it.days.map((d, i) => (
+          <article id={`day-${i + 1}`} class:list={["itin-day grid items-center gap-8 border-b border-deep/20 py-14 last:border-0 sm:py-20 lg:gap-16", d.image && "lg:grid-cols-2"]}>
+            {d.image && (
+              <img
+                src={at(d.image, 960)}
+                srcset={`${at(d.image, 640)} 640w, ${at(d.image, 1400)} 1400w`}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                alt={d.imageAlt ?? ""}
+                loading="lazy"
+                class:list={["aspect-[4/3] w-full bg-beige object-cover", i % 2 === 1 && "lg:order-2"]}
+              />
+            )}
+            <div class="max-w-2xl">
+              <p class={eyebrow}>Day {i + 1}</p>
+              <h2 class={heading}>{d.title}</h2>
+              {d.distanceNm && (
+                <p class="num mt-4 text-sm text-taupe">
+                  {d.distanceNm} nautical miles, {d.distanceNm < 10
+                    ? "an hour or less"
+                    : `about ${passageTime(d.distanceNm, 12)} at 12 knots or ${passageTime(d.distanceNm, 9)} at 9 knots`}
+                </p>
+              )}
+              <div class="mt-6 space-y-4">
+                {d.body.map((p) => <p class="text-base leading-[1.85] text-taupe-dark sm:text-lg">{p}</p>)}
+              </div>
+              {d.highlights && (
+                <ul class="mt-6 flex flex-wrap gap-2">
+                  {d.highlights.map((h) => <li class="border border-deep/40 bg-white px-3.5 py-2 text-sm text-charcoal">{h}</li>)}
+                </ul>
+              )}
+              {d.note && <p class="mt-6 bg-cream px-5 py-4 text-sm leading-relaxed text-taupe-dark">{d.note}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-6 py-16 sm:px-8 sm:py-24 lg:px-12">
+        <h2 class="itin-heading text-3xl uppercase text-charcoal sm:text-4xl">Good to know</h2>
+        <div class="mt-10 grid gap-10 md:grid-cols-3">
+          {it.goodToKnow.map((g) => (
+            <div class="border-t border-deep/40 pt-5">
+              <h3 class="text-lg font-medium text-charcoal" style="font-family: var(--font-body)">{g.heading}</h3>
+              <p class="mt-3 text-base leading-[1.8] text-taupe-dark">{g.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {yachts.length > 0 && (
+      <section class="bg-warm-white">
+        <div class="mx-auto max-w-[1280px] px-6 py-16 sm:px-8 sm:py-24 lg:px-12">
+          <h2 class="itin-heading text-3xl uppercase text-charcoal sm:text-4xl">Yachts to consider</h2>
+          <div class="mt-10 grid gap-8 md:grid-cols-3">
+            {yachts.map((y) => (
+              <a href={`/yachts/${y.slug}`} class="group block">
+                <img src={resolveImage(y.hero, "640x")} alt={y.name} loading="lazy" class="aspect-[4/3] w-full bg-beige object-cover" />
+                <h3 class="mt-5 text-lg font-medium tracking-[0.1em] text-charcoal group-hover:underline" style="font-family: var(--font-body)">{y.name}</h3>
+                <p class="num mt-1 text-sm text-taupe">{formatLength(y.length)}, {y.builder}, {y.sleeps} guests</p>
+              </a>
+            ))}
+          </div>
+          <p class="mt-8 text-sm text-taupe">Availability and cruising area are confirmed on enquiry.</p>
+        </div>
+      </section>
+    )}
+
+    <section class="bg-deep-dark">
+      <div class="mx-auto max-w-3xl px-6 py-20 text-center sm:px-8 sm:py-24">
+        <h2 class="itin-heading text-3xl uppercase text-white sm:text-4xl">Shall we plan yours?</h2>
+        <p class="mt-6 text-lg leading-relaxed text-white/90">Tell me your dates, how many of you there are and what you'd like more or less of, and I'll shape the week around that.</p>
+        <p class="mt-5 text-lg text-white">Claire Sinclair</p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="bg-white px-8 py-4 text-[12px] font-medium tracking-[0.2em] uppercase text-charcoal transition-colors hover:bg-cream">Message on WhatsApp</a>
+          <a href={mailUrl} class="border border-white/70 px-8 py-4 text-[12px] font-medium tracking-[0.2em] uppercase text-white transition-colors hover:bg-white/10">Send an email</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-warm-white">
+      <p class="mx-auto max-w-[1280px] px-6 py-8 text-sm leading-relaxed text-taupe sm:px-8 lg:px-12">
+        This is a sample itinerary. Distances and times are approximate and the map is not for navigation. The captain may change the route at any time for weather, safety or local regulations.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .itin-heading {
+    font-family: "Raleway", sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .itin-day { scroll-margin-top: 90px; }
+</style>

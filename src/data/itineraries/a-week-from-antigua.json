@@ -1,0 +1,121 @@
+{
+  "slug": "a-week-from-antigua",
+  "title": "A Week From Antigua",
+  "tagline": "English Harbour, the empty beaches of Barbuda, and long lunches in St Barths",
+  "region": "Caribbean",
+  "embark": "English Harbour, Antigua",
+  "disembark": "English Harbour, Antigua",
+  "season": "December to April",
+  "heroImage": "https://images.unsplash.com/photo-1582300857444-5ddd87c86797?w=1600&q=80&auto=format&fit=crop",
+  "heroAlt": "English Harbour and Falmouth Harbour, Antigua, in low golden light",
+  "intro": [
+    "This is a week with a proper change of pace in it. It starts among the yachts and old stone of Nelson's Dockyard, slows right down in Barbuda, then picks up again in Gustavia before a last, quiet day on Antigua's west coast.",
+    "Treat it as a starting point. Every charter is planned around the people on board, so days can be swapped, stretched or dropped altogether."
+  ],
+  "stops": [
+    { "name": "English Harbour", "lat": 17.0, "lon": -61.765, "label": "below" },
+    { "via": true, "lat": 16.99, "lon": -61.64 },
+    { "via": true, "lat": 17.14, "lon": -61.63 },
+    { "name": "Barbuda", "lat": 17.55, "lon": -61.8, "label": "right" },
+    { "via": true, "lat": 17.555, "lon": -61.905 },
+    { "name": "Low Bay", "lat": 17.655, "lon": -61.885, "label": "above" },
+    { "name": "St Barths", "lat": 17.9, "lon": -62.86, "label": "above" },
+    { "name": "Deep Bay", "lat": 17.125, "lon": -61.9, "label": "left" },
+    { "name": "Ffryes Bay", "lat": 17.045, "lon": -61.905, "label": "left" },
+    { "via": true, "lat": 16.985, "lon": -61.89 },
+    { "name": "English Harbour", "lat": 17.0, "lon": -61.765 }
+  ],
+  "days": [
+    {
+      "title": "English Harbour",
+      "body": [
+        "Step aboard in English Harbour, beneath the walls of Nelson's Dockyard. It's a UNESCO World Heritage site and still a working yacht harbour, which is a rare combination.",
+        "Settle in, have a swim, then head up to Shirley Heights for the view over both harbours as the sun goes down. Dinner can be on board or ashore, a short tender ride away."
+      ],
+      "highlights": ["Nelson's Dockyard", "Sunset from Shirley Heights"],
+      "image": "https://images.unsplash.com/photo-1771373119629-8f73d660cb7d?w=1600&q=80&auto=format&fit=crop",
+      "imageAlt": "Yachts at anchor in English Harbour, Antigua"
+    },
+    {
+      "title": "English Harbour to Barbuda",
+      "distanceNm": 40,
+      "body": [
+        "After breakfast, cruise up the east side of Antigua and north to Barbuda. The island is low, quiet and barely developed, and the first thing you notice is how much beach there is and how few people are on it.",
+        "Spend the afternoon off the south coast, swimming and walking the sand, with lunch set up on the beach if conditions allow."
+      ],
+      "highlights": ["Pink-tinged sand", "Lunch on the beach"],
+      "image": "https://images.unsplash.com/photo-1654043621928-c29594c13336?w=1600&q=80&auto=format&fit=crop",
+      "imageAlt": "Clear, shallow water over pale sand in Antigua and Barbuda"
+    },
+    {
+      "title": "Codrington Lagoon and Low Bay",
+      "distanceNm": 8,
+      "body": [
+        "Codrington Lagoon is home to one of the largest frigate bird colonies in the world. A local guide takes you in by small boat, close enough to see the males with their red throats puffed out in the breeding season.",
+        "Move round to Low Bay on the west coast for the night, with miles of open beach on one side and the lagoon behind it."
+      ],
+      "highlights": ["Frigate bird sanctuary", "A night off Low Bay"],
+      "note": "The colony can only be visited with a local guide, so we book this ahead.",
+      "image": "https://images.unsplash.com/photo-1795655739913-6c5e14b715b4?w=1600&q=80&auto=format&fit=crop",
+      "imageAlt": "A male frigate bird with its red throat pouch inflated"
+    },
+    {
+      "title": "Barbuda to St Barths",
+      "distanceNm": 59,
+      "body": [
+        "The longest stretch of the outward route, and usually a comfortable one, with the trade winds behind you. It's a good day for those who want to feel the yacht moving, and for those who'd rather read a book.",
+        "Arrive in Gustavia in time for a wander round the harbour, a little shopping and dinner ashore."
+      ],
+      "highlights": ["A downwind passage", "Evening in Gustavia"],
+      "image": "https://images.unsplash.com/photo-1709738492712-43719022a3a2?w=1600&q=80&auto=format&fit=crop",
+      "imageAlt": "Red rooftops around Gustavia harbour, St Barths"
+    },
+    {
+      "title": "St Barths",
+      "body": [
+        "A full day with nowhere to be. Start in the bay at Colombier, which has no road to it, so you arrive by water or on foot. The snorkelling is best early on.",
+        "Then it's a long lunch, a beach club or Shell Beach, whichever suits. We're happy to book tables, and in high season it pays to do that well ahead."
+      ],
+      "highlights": ["A morning at Colombier", "A long lunch ashore"],
+      "note": "Colombier is a marine reserve and yachts over 25 metres can't enter the bay. Larger yachts stay off Gustavia and plan the visit around the reserve's rules.",
+      "image": "https://images.unsplash.com/photo-1590083948592-a5a1f0310d0e?w=1600&q=80&auto=format&fit=crop",
+      "imageAlt": "Shell Beach, Gustavia, St Barths"
+    },
+    {
+      "title": "St Barths to Antigua",
+      "distanceNm": 73,
+      "body": [
+        "This is the longest passage of the week, and it heads back towards the trade winds. Some guests like an early start and a day at sea. Others prefer to have dinner in Gustavia, go to bed, and wake up in Antigua.",
+        "Either way, you finish in the calm of Deep Bay, with the ruins of Fort Barrington on the headland above."
+      ],
+      "highlights": ["Overnight or by day", "The view from Fort Barrington"],
+      "note": "Prefer not to make the passage back? The week can finish in St Barths or St Martin instead, subject to the yacht's schedule and any repositioning cost.",
+      "image": "https://images.unsplash.com/photo-1706105551132-b78c2483c267?w=1600&q=80&auto=format&fit=crop",
+      "imageAlt": "Sunset at sea off St John's, Antigua"
+    },
+    {
+      "title": "Antigua's west coast",
+      "distanceNm": 5,
+      "body": [
+        "The west coast sits in the lee of the island, so the water is flat and very blue. It's the day for paddleboards, the tender and one last long swim.",
+        "Drop down to Ffryes Bay for the afternoon and a final dinner on deck."
+      ],
+      "highlights": ["Sheltered water", "Last dinner on deck"],
+      "image": "https://images.unsplash.com/photo-1553634551-300d16aa9787?w=1600&q=80&auto=format&fit=crop",
+      "imageAlt": "Calm turquoise water off Antigua"
+    },
+    {
+      "title": "Back to English Harbour",
+      "distanceNm": 9,
+      "body": [
+        "An easy hour or so round the south-west corner of the island after breakfast, then ashore in English Harbour. The airport is roughly 45 minutes away by road."
+      ]
+    }
+  ],
+  "goodToKnow": [
+    { "heading": "Motor, sail or catamaran", "body": "The route works for all three. The difference is the two longer passages, on days four and six, which take a fast motor yacht a good part of the day and a sailing yacht or catamaran most of it." },
+    { "heading": "Weather", "body": "Trade winds blow from the east through the season and are often strongest around Christmas and the New Year. If Barbuda is too exposed, more time on Antigua's west coast is a good alternative." },
+    { "heading": "Formalities", "body": "Antigua and St Barths are separate countries for immigration. The captain handles clearance, and we'll ask for passport details before you travel." }
+  ],
+  "yachts": ["coral-ocean", "red-dragon", "hu-lysse"]
+}
