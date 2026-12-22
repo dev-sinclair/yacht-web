@@ -1,5 +1,5 @@
 {
-  "lastModified": 1794474380415,
+  "lastModified": 1797971403655,
   "uri": "c::55526516346::vessel::d5cc7956-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Gulet",
@@ -129,7 +129,32 @@
       "Dinghy 4.80 m with Special Water-Ski Equipment Bar, 100hp Yamaha Engine"
     ]
   },
-  "crew": [],
+  "crew": [
+    {
+      "name": "Tufan Arpat",
+      "avatar": "/media/media::image::c::55526516346::vessel::d5cc7956-fe8c-11ed-889f-43d4bb723744::assets::4f582aa0-fe46-11f1-8fb1-ef6ceb224777/{imageVariant}",
+      "role": "Captain",
+      "bio": "500 GT Yacht Master. Originally from Bodrum, Tufan spent seven years skippering the 24-metre schooner Pallas Athena on charter in Greece and Türkiye. He also captained the motor yacht Bellatrix for seven years. Calm and easy to talk to, Tufan is always happy to share his knowledge of the coast. His interests ashore include fishing, cooking and reading."
+    },
+    {
+      "name": "Inés Gee",
+      "avatar": "/media/media::image::c::55526516346::vessel::d5cc7956-fe8c-11ed-889f-43d4bb723744::assets::64fb9090-fe46-11f1-8fb1-ef6ceb224777/{imageVariant}",
+      "role": "Captain",
+      "bio": "Inés brings a truly international culinary background to Ecce Navigo. Her cuisine is rooted in Mediterranean traditions, enriched by the flavours and aromas of the Middle East, Türkiye, Mexico, India and Thailand. Her repertoire extends to Japanese sushi, artisan baking and creative plant-based cuisine. Drawing on her experience aboard charter yachts throughout the Mediterranean and the Caribbean, Inés combines fresh, locally sourced ingredients with international influences to create menus tailored to each group’s tastes and dietary preferences."
+    },
+    {
+      "name": "Begoña López Raya",
+      "avatar": "/media/media::image::c::55526516346::vessel::d5cc7956-fe8c-11ed-889f-43d4bb723744::assets::c4608d20-fe40-11f1-9e9b-3b2d3e3d754a/{imageVariant}",
+      "role": "Captain",
+      "bio": "Begoña comes from Málaga and speaks Spanish, English and German. A Yachtmaster Offshore, she has sailed on vessels ranging from catamarans to a 60-metre tall ship since 2012. Her background in tourism and years as a charter hostess shape the way she looks after guests, from breakfast on deck to dinner at anchor. She is also a qualified massage therapist."
+    },
+    {
+      "name": "Mutlu Bahar",
+      "avatar": "/media/media::image::c::55526516346::vessel::d5cc7956-fe8c-11ed-889f-43d4bb723744::assets::441e8950-fe40-11f1-bb8d-8bfa4c652eb6/{imageVariant}",
+      "role": "Captain",
+      "bio": "Mutlu brings more than a decade of maritime experience to the deck team, including work as an able seaman and in yacht maintenance. He already knows Ecce Navigo well and is quick to find practical solutions on board. He handles the tender for trips ashore, helps guests board and disembark, and prepares the paddleboards, kayaks and other water toys at each swim stop."
+    }
+  ],
   "pricing": {
     "weekPricingFrom": {
       "currency": "EUR",
