@@ -1,7 +1,7 @@
-const WEBSITE_ORIGIN = "https://yacht-web-indol.vercel.app";
+import { SITE_URL } from "./site";
 
 export function yachtWhatsAppUrl(yachtName: string, pathname: string): string {
-  const yachtUrl = new URL(pathname, WEBSITE_ORIGIN);
+  const yachtUrl = new URL(pathname, SITE_URL);
   yachtUrl.search = "";
   yachtUrl.hash = "";
   const message = [
