@@ -1,0 +1,678 @@
+{
+  "lastModified": 1798037701559,
+  "uri": "c::21392618129::vessel::0c4d8430-fed2-11f1-937e-bf809c0890fb",
+  "yachtType": [
+    "Sailing",
+    "Catamaran"
+  ],
+  "description": "Operating Area: St Barthélemy, St Martin, Anguilla\n\nLET'S GO is a 15.73m / 52ft Catamaran Luxury Yacht built in 2024 by  VPLP Design. Sleeping 6 guests in 3 cabins and with a crew of 2. Cruising at 9.00 kn/ph with a top speed of 15.00 kn/ph. ",
+  "blueprint": {
+    "name": "LET'S GO",
+    "images": [
+      "/media/media::image::a::vessel::0c4d8430-fed2-11f1-937e-bf809c0890fb::assets::debd3620-fed4-11f1-9b33-d13f623f8784/{imageVariant}",
+      "/media/media::image::a::vessel::0c4d8430-fed2-11f1-937e-bf809c0890fb::assets::debebcc0-fed4-11f1-9b33-d13f623f8784/{imageVariant}",
+      "/media/media::image::a::vessel::0c4d8430-fed2-11f1-937e-bf809c0890fb::assets::debe6ea0-fed4-11f1-9b33-d13f623f8784/{imageVariant}",
+      "/media/media::image::a::vessel::0c4d8430-fed2-11f1-937e-bf809c0890fb::assets::dec17be0-fed4-11f1-9b33-d13f623f8784/{imageVariant}",
+      "/media/media::image::a::vessel::0c4d8430-fed2-11f1-937e-bf809c0890fb::assets::dec0b890-fed4-11f1-9b33-d13f623f8784/{imageVariant}"
+    ],
+    "make": "VPLP Design",
+    "model": "Outremer 52",
+    "maxCrew": 2,
+    "builtYear": 2024,
+    "topSpeed": 15,
+    "cruiseSpeed": 9,
+    "cabinLayout": [],
+    "cabins": 3,
+    "length": 15.73,
+    "beam": 7.83,
+    "draft": 2.3,
+    "engines": "2 X 50 HP",
+    "toys": [
+      {
+        "label": "Paddle board"
+      },
+      {
+        "label": "Snorkeling gear"
+      }
+    ]
+  },
+  "crew": [],
+  "pricing": {
+    "dayPricingFrom": {
+      "currency": "EUR",
+      "price": 350000,
+      "displayCurrency": "EUR",
+      "displayPrice": 350000,
+      "unit": "DAY"
+    },
+    "dayPricingTo": {
+      "currency": "EUR",
+      "price": 385000,
+      "displayCurrency": "EUR",
+      "displayPrice": 385000,
+      "unit": "DAY"
+    },
+    "weekPricingFrom": {
+      "currency": "EUR",
+      "price": 2100000,
+      "displayCurrency": "EUR",
+      "displayPrice": 2100000,
+      "unit": "WEEK"
+    },
+    "weekPricingTo": {
+      "currency": "EUR",
+      "price": 2400000,
+      "displayCurrency": "EUR",
+      "displayPrice": 2400000,
+      "unit": "WEEK"
+    },
+    "pricingInfo": [
+      {
+        "name": "Weekly Price: Low Season",
+        "effectiveDates": [
+          {
+            "from": "2027-05-01T00:00:00.000Z",
+            "to": "2027-11-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-05-01T00:00:00.000Z",
+            "to": "2028-11-30T23:59:59.999Z"
+          },
+          {
+            "from": "2029-05-01T00:00:00.000Z",
+            "to": "2029-11-30T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 2100000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 2100000,
+              "amount": 2100000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 2100000,
+          "subTotal": 2100000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "St-Barthélemy",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Barthélemy"
+            ],
+            "coordinates": [
+              -62.84067778842013,
+              17.898804511167977
+            ],
+            "bbox": [
+              -62.875439453125,
+              17.875195312499997,
+              -62.799707031249994,
+              17.922265624999994
+            ]
+          },
+          {
+            "label": "St-Martin",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Martin"
+            ],
+            "coordinates": [
+              -63.03917430829937,
+              18.087081908871948
+            ],
+            "bbox": [
+              -63.14684,
+              18.033391,
+              -62.96607971191407,
+              18.13231194655747
+            ]
+          },
+          {
+            "label": "Anguilla",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "Anguilla"
+            ],
+            "coordinates": [
+              -63.18716856601395,
+              18.349638664155183
+            ],
+            "bbox": [
+              -63.47351074218751,
+              18.117139572348528,
+              -62.76214599609376,
+              18.630629930377246
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "Daily Price: Low Season",
+        "effectiveDates": [
+          {
+            "from": "2027-05-01T00:00:00.000Z",
+            "to": "2027-11-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-05-01T00:00:00.000Z",
+            "to": "2028-11-30T23:59:59.999Z"
+          },
+          {
+            "from": "2029-05-01T00:00:00.000Z",
+            "to": "2029-11-30T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 350000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "DAY",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 350000,
+              "amount": 350000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 350000,
+          "subTotal": 350000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "St-Barthélemy",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Barthélemy"
+            ],
+            "coordinates": [
+              -62.84067778842013,
+              17.898804511167977
+            ],
+            "bbox": [
+              -62.875439453125,
+              17.875195312499997,
+              -62.799707031249994,
+              17.922265624999994
+            ]
+          },
+          {
+            "label": "St-Martin",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Martin"
+            ],
+            "coordinates": [
+              -63.03917430829937,
+              18.087081908871948
+            ],
+            "bbox": [
+              -63.14684,
+              18.033391,
+              -62.96607971191407,
+              18.13231194655747
+            ]
+          },
+          {
+            "label": "Anguilla",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "Anguilla"
+            ],
+            "coordinates": [
+              -63.18716856601395,
+              18.349638664155183
+            ],
+            "bbox": [
+              -63.47351074218751,
+              18.117139572348528,
+              -62.76214599609376,
+              18.630629930377246
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "Weekly Price: High Season",
+        "effectiveDates": [
+          {
+            "from": "2026-12-01T00:00:00.000Z",
+            "to": "2026-12-17T23:59:59.999Z"
+          },
+          {
+            "from": "2027-12-01T00:00:00.000Z",
+            "to": "2027-12-17T23:59:59.999Z"
+          },
+          {
+            "from": "2028-12-01T00:00:00.000Z",
+            "to": "2028-12-17T23:59:59.999Z"
+          },
+          {
+            "from": "2027-01-11T00:00:00.000Z",
+            "to": "2027-04-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-01-11T00:00:00.000Z",
+            "to": "2028-04-30T23:59:59.999Z"
+          },
+          {
+            "from": "2029-01-11T00:00:00.000Z",
+            "to": "2029-04-30T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 2300000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 2300000,
+              "amount": 2300000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 2300000,
+          "subTotal": 2300000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "St-Barthélemy",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Barthélemy"
+            ],
+            "coordinates": [
+              -62.84067778842013,
+              17.898804511167977
+            ],
+            "bbox": [
+              -62.875439453125,
+              17.875195312499997,
+              -62.799707031249994,
+              17.922265624999994
+            ]
+          },
+          {
+            "label": "Anguilla",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "Anguilla"
+            ],
+            "coordinates": [
+              -63.18716856601395,
+              18.349638664155183
+            ],
+            "bbox": [
+              -63.47351074218751,
+              18.117139572348528,
+              -62.76214599609376,
+              18.630629930377246
+            ]
+          },
+          {
+            "label": "St-Martin",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Martin"
+            ],
+            "coordinates": [
+              -63.03917430829937,
+              18.087081908871948
+            ],
+            "bbox": [
+              -63.14684,
+              18.033391,
+              -62.96607971191407,
+              18.13231194655747
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "Daily Price: High Season",
+        "effectiveDates": [
+          {
+            "from": "2026-12-01T00:00:00.000Z",
+            "to": "2026-12-17T23:59:59.999Z"
+          },
+          {
+            "from": "2027-12-01T00:00:00.000Z",
+            "to": "2027-12-17T23:59:59.999Z"
+          },
+          {
+            "from": "2028-12-01T00:00:00.000Z",
+            "to": "2028-12-17T23:59:59.999Z"
+          },
+          {
+            "from": "2027-01-11T00:00:00.000Z",
+            "to": "2027-04-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-01-11T00:00:00.000Z",
+            "to": "2028-04-30T23:59:59.999Z"
+          },
+          {
+            "from": "2029-01-11T00:00:00.000Z",
+            "to": "2029-04-30T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 385000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "DAY",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 385000,
+              "amount": 385000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 385000,
+          "subTotal": 385000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "St-Barthélemy",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Barthélemy"
+            ],
+            "coordinates": [
+              -62.84067778842013,
+              17.898804511167977
+            ],
+            "bbox": [
+              -62.875439453125,
+              17.875195312499997,
+              -62.799707031249994,
+              17.922265624999994
+            ]
+          },
+          {
+            "label": "St-Martin",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Martin"
+            ],
+            "coordinates": [
+              -63.03917430829937,
+              18.087081908871948
+            ],
+            "bbox": [
+              -63.14684,
+              18.033391,
+              -62.96607971191407,
+              18.13231194655747
+            ]
+          },
+          {
+            "label": "Anguilla",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "Anguilla"
+            ],
+            "coordinates": [
+              -63.18716856601395,
+              18.349638664155183
+            ],
+            "bbox": [
+              -63.47351074218751,
+              18.117139572348528,
+              -62.76214599609376,
+              18.630629930377246
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "Weekly Price: Very High Season",
+        "effectiveDates": [
+          {
+            "from": "2026-12-18T00:00:00.000Z",
+            "to": "2027-01-10T23:59:59.999Z"
+          },
+          {
+            "from": "2027-12-18T00:00:00.000Z",
+            "to": "2028-01-10T23:59:59.999Z"
+          },
+          {
+            "from": "2028-12-18T00:00:00.000Z",
+            "to": "2029-01-10T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 2400000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 2400000,
+              "amount": 2400000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 2400000,
+          "subTotal": 2400000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "St-Barthélemy",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Barthélemy"
+            ],
+            "coordinates": [
+              -62.84067778842013,
+              17.898804511167977
+            ],
+            "bbox": [
+              -62.875439453125,
+              17.875195312499997,
+              -62.799707031249994,
+              17.922265624999994
+            ]
+          },
+          {
+            "label": "St-Martin",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Martin"
+            ],
+            "coordinates": [
+              -63.03917430829937,
+              18.087081908871948
+            ],
+            "bbox": [
+              -63.14684,
+              18.033391,
+              -62.96607971191407,
+              18.13231194655747
+            ]
+          },
+          {
+            "label": "Anguilla",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "Anguilla"
+            ],
+            "coordinates": [
+              -63.18716856601395,
+              18.349638664155183
+            ],
+            "bbox": [
+              -63.47351074218751,
+              18.117139572348528,
+              -62.76214599609376,
+              18.630629930377246
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "Daily Price: Very High Season",
+        "effectiveDates": [
+          {
+            "from": "2026-12-18T00:00:00.000Z",
+            "to": "2027-01-10T23:59:59.999Z"
+          },
+          {
+            "from": "2027-12-18T00:00:00.000Z",
+            "to": "2028-01-10T23:59:59.999Z"
+          },
+          {
+            "from": "2028-12-18T00:00:00.000Z",
+            "to": "2029-01-10T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 350000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "DAY",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 350000,
+              "amount": 350000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 350000,
+          "subTotal": 350000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "St-Barthélemy",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Barthélemy"
+            ],
+            "coordinates": [
+              -62.84067778842013,
+              17.898804511167977
+            ],
+            "bbox": [
+              -62.875439453125,
+              17.875195312499997,
+              -62.799707031249994,
+              17.922265624999994
+            ]
+          },
+          {
+            "label": "St-Martin",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Martin"
+            ],
+            "coordinates": [
+              -63.03917430829937,
+              18.087081908871948
+            ],
+            "bbox": [
+              -63.14684,
+              18.033391,
+              -62.96607971191407,
+              18.13231194655747
+            ]
+          },
+          {
+            "label": "Anguilla",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "Anguilla"
+            ],
+            "coordinates": [
+              -63.18716856601395,
+              18.349638664155183
+            ],
+            "bbox": [
+              -63.47351074218751,
+              18.117139572348528,
+              -62.76214599609376,
+              18.630629930377246
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      }
+    ]
+  }
+}
