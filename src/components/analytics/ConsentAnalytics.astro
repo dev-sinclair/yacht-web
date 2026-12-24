@@ -3,9 +3,9 @@
 // GA only loads after the visitor accepts. Vercel Web Analytics is
 // cookie-free and runs separately (enabled in astro.config.mjs).
 //
-// Set PUBLIC_GA_MEASUREMENT_ID (e.g. G-XXXXXXXXXX) in Vercel → Settings →
-// Environment Variables. If it is not set, nothing on this component renders.
-const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
+// The measurement ID is public (it is visible in every page that uses GA).
+// PUBLIC_GA_MEASUREMENT_ID overrides it, e.g. to test against another property.
+const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined) || "G-EM2MX0QF84";
 ---
 
 {gaId && (
@@ -17,21 +17,15 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
       aria-label="Cookie preferences"
       data-ga-id={gaId}
       hidden
-      class="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-3xl border border-beige bg-warm-white px-5 py-4 shadow-lg sm:inset-x-6 sm:bottom-6 sm:px-6 sm:py-5"
+      class="fixed bottom-3 left-3 z-[90] w-[230px] border-t-2 border-gold bg-warm-white px-[15px] py-[13px] shadow-lg sm:bottom-6 sm:left-6 sm:w-[250px]"
     >
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-[13px] leading-relaxed text-taupe-dark">
-          We use analytics cookies to understand how visitors use this site and improve it.
-          Read our <a href="/privacy-policy#cookies" class="underline underline-offset-2 hover:text-deep-text">Privacy Policy</a>.
-        </p>
-        <div class="flex shrink-0 gap-2">
-          <button type="button" data-consent="denied" class="cursor-pointer border border-deep px-4 py-2.5 text-[10px] font-medium tracking-[0.2em] uppercase text-charcoal transition-colors hover:bg-deep hover:text-white">
-            Decline
-          </button>
-          <button type="button" data-consent="granted" class="cursor-pointer border border-deep bg-deep px-4 py-2.5 text-[10px] font-medium tracking-[0.2em] uppercase text-white transition-colors hover:bg-transparent hover:text-charcoal">
-            Accept
-          </button>
-        </div>
+      <p class="text-xs leading-normal text-taupe-dark">
+        OK to use analytics cookies?
+        <a href="/privacy-policy#cookies" class="whitespace-nowrap underline underline-offset-[3px] hover:text-deep-text">Privacy policy</a>
+      </p>
+      <div class="mt-2 flex gap-[18px]">
+        <button type="button" data-consent="denied" class="cursor-pointer border-b border-deep py-1 text-xs font-semibold text-deep-text transition-colors hover:border-deep-text">No thanks</button>
+        <button type="button" data-consent="granted" class="cursor-pointer border-b border-deep py-1 text-xs font-semibold text-deep-text transition-colors hover:border-deep-text">Yes, fine</button>
       </div>
     </div>
 
@@ -57,6 +51,7 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
       function loadGa(): void {
         if (loaded || !gaId) return;
         loaded = true;
+        (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = false;
         w.gtag("consent", "update", { analytics_storage: "granted" });
         const s = document.createElement("script");
         s.async = true;
@@ -64,6 +59,18 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
         document.head.appendChild(s);
         w.gtag("js", new Date());
         w.gtag("config", gaId, { anonymize_ip: true });
+      }
+
+      // Withdrawing consent stops GA straight away and clears its cookies.
+      function stopGa(): void {
+        w.gtag("consent", "update", { analytics_storage: "denied" });
+        (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = true;
+        loaded = false;
+        const domain = location.hostname.replace(/^www\./, "");
+        document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => n.startsWith("_ga")).forEach((n) => {
+          document.cookie = `${n}=; Max-Age=0; path=/`;
+          document.cookie = `${n}=; Max-Age=0; path=/; domain=.${domain}`;
+        });
       }
 
       function readChoice(): string | null {
@@ -83,6 +90,7 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
           saveChoice(v);
           banner.hidden = true;
           if (v === "granted") loadGa();
+          else if (loaded) stopGa();
         });
       });
 
