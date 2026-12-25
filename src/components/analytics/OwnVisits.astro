@@ -1,0 +1,39 @@
+---
+// Leaves the team's own visits out of Vercel Web Analytics and Google
+// Analytics. Open any page once per browser with ?my-visits=off to be ignored
+// there, or ?my-visits=on to be counted again. Must run before both tools load.
+---
+
+<script is:inline>
+  (function () {
+    var KEY = "sy-own-visits";
+    var url = new URL(location.href);
+    var choice = url.searchParams.get("my-visits");
+    var ignored = false;
+    try {
+      if (choice === "off") localStorage.setItem(KEY, "ignored");
+      if (choice === "on") localStorage.removeItem(KEY);
+      ignored = localStorage.getItem(KEY) === "ignored";
+    } catch (e) { /* storage unavailable */ }
+    window.syIgnoreVisits = ignored;
+
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va("beforeSend", function (event) { return window.syIgnoreVisits ? null : event; });
+
+    if (choice !== "off" && choice !== "on") return;
+    url.searchParams.delete("my-visits");
+    history.replaceState(history.state, "", url);
+    document.addEventListener("DOMContentLoaded", function () {
+      var note = document.createElement("p");
+      note.setAttribute("role", "status");
+      note.textContent = choice === "on"
+        ? "Your visits from this browser are counted again."
+        : ignored
+          ? "Done. Your visits from this browser are no longer counted."
+          : "This browser didn't save the setting, so your visits are still counted. Private browsing can cause this.";
+      note.style.cssText = "position:fixed;top:120px;left:50%;transform:translateX(-50%);z-index:95;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:14px 20px;background:#FAF8F4;border-top:2px solid #BFA980;box-shadow:0 8px 24px rgba(21,26,36,.2);color:#3D3935;font-size:14px";
+      document.body.appendChild(note);
+      setTimeout(function () { note.remove(); }, 10000);
+    });
+  })();
+</script>
