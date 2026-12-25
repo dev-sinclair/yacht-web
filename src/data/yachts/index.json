@@ -13194,9 +13194,17 @@
       "Motor"
     ],
     "dayPricingFrom": null,
-    "weekPricingFrom": null,
-    "currency": "EUR",
-    "seasons": []
+    "weekPricingFrom": 4800000,
+    "currency": "USD",
+    "seasons": [
+      "summer-2027",
+      "summer-2028",
+      "summer-2029",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028",
+      "winter-2029"
+    ]
   },
   {
     "uri": "c::29886948373::vessel::8dd00d80-f2cb-11ef-bf0e-4bee349e1670",
@@ -15665,9 +15673,17 @@
       "Motor"
     ],
     "dayPricingFrom": null,
-    "weekPricingFrom": null,
-    "currency": "EUR",
-    "seasons": []
+    "weekPricingFrom": 3900000,
+    "currency": "USD",
+    "seasons": [
+      "summer-2027",
+      "summer-2028",
+      "summer-2029",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028",
+      "winter-2029"
+    ]
   },
   {
     "uri": "c::26564515478::vessel::33bd6c00-be39-11ef-bea0-a70463d25eed",
@@ -17145,6 +17161,32 @@
     ]
   },
   {
+    "uri": "c::7819352448::vessel::77934669-486c-11ee-a45f-fdfff6163a60",
+    "slug": "zenith",
+    "name": "ZENITH",
+    "hero": "/media/media::image::a::vessel::77934669-486c-11ee-a45f-fdfff6163a60::assets::1dbbee01-0392-11f1-957c-d7634ce547e1/{imageVariant}",
+    "length": 18.29,
+    "sleeps": 4,
+    "cabins": 3,
+    "builtYear": 2022,
+    "builder": "Absolute",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 6500000,
+    "currency": "USD",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
     "uri": "c::18049157535::vessel::0923e9e0-9a6f-11ee-a375-134d2c404788",
     "slug": "explora-0923e9",
     "name": "EXPLORA",
@@ -17241,24 +17283,6 @@
       "winter-2026",
       "winter-2027"
     ]
-  },
-  {
-    "uri": "c::7819352448::vessel::77934669-486c-11ee-a45f-fdfff6163a60",
-    "slug": "zenith",
-    "name": "ZENITH",
-    "hero": "/media/media::image::a::vessel::77934669-486c-11ee-a45f-fdfff6163a60::assets::1dbbee01-0392-11f1-957c-d7634ce547e1/{imageVariant}",
-    "length": 18.29,
-    "sleeps": 4,
-    "cabins": 3,
-    "builtYear": 2022,
-    "builder": "Absolute",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": null,
-    "weekPricingFrom": null,
-    "currency": "EUR",
-    "seasons": []
   },
   {
     "uri": "c::19844607888::vessel::72e07a50-a905-11f0-80c1-b1b88daef944",
@@ -21840,9 +21864,17 @@
       "Catamaran"
     ],
     "dayPricingFrom": null,
-    "weekPricingFrom": null,
+    "weekPricingFrom": 768000,
     "currency": "EUR",
-    "seasons": []
+    "seasons": [
+      "summer-2027",
+      "summer-2028",
+      "summer-2029",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028",
+      "winter-2029"
+    ]
   },
   {
     "uri": "c::7579706445::vessel::23b283e0-8559-11ef-8860-43af137a6273",

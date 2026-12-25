@@ -1,5 +1,5 @@
 {
-  "lastModified": 1784585456576,
+  "lastModified": 1798197674767,
   "uri": "c::7819352448::vessel::d5cc7a36-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Motor"
@@ -102,6 +102,163 @@
   },
   "crew": [],
   "pricing": {
-    "pricingInfo": []
+    "weekPricingFrom": {
+      "currency": "USD",
+      "price": 4800000,
+      "displayCurrency": "USD",
+      "displayPrice": 4800000,
+      "unit": "WEEK"
+    },
+    "weekPricingTo": {
+      "currency": "USD",
+      "price": 4800000,
+      "displayCurrency": "USD",
+      "displayPrice": 4800000,
+      "unit": "WEEK"
+    },
+    "pricingInfo": [
+      {
+        "name": "Weekly Rate",
+        "effectiveDates": [
+          {
+            "from": "2027-01-01T00:00:00.000Z",
+            "to": "2027-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-01-01T00:00:00.000Z",
+            "to": "2028-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2029-01-01T00:00:00.000Z",
+            "to": "2029-12-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "USD",
+          "charterFee": 4800000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 4800000,
+              "amount": 4800000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 4800000,
+          "subTotal": 4800000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Connecticut, US, United States",
+            "type": "State",
+            "category": [
+              "Connecticut"
+            ],
+            "coordinates": [
+              -72.72549337781919,
+              41.62693724196049
+            ],
+            "bbox": [
+              -73.72301474458291,
+              40.99186046560217,
+              -71.79579299137774,
+              42.05556778157003
+            ]
+          },
+          {
+            "label": "Maine, US, United States",
+            "type": "State",
+            "category": [
+              "Maine"
+            ],
+            "coordinates": [
+              -69.18910809526241,
+              45.33339970652574
+            ],
+            "bbox": [
+              -71.08454906776156,
+              43.07003437300324,
+              -66.98702205598455,
+              47.4629947456595
+            ]
+          },
+          {
+            "label": "Massachusetts, US, United States",
+            "type": "State",
+            "category": [
+              "Massachusetts"
+            ],
+            "coordinates": [
+              -71.56845108942264,
+              42.14243561026627
+            ],
+            "bbox": [
+              -73.50728719729106,
+              41.24946789730413,
+              -69.93384101605304,
+              42.881563906829285
+            ]
+          },
+          {
+            "label": "New Hampshire, US, United States",
+            "type": "State",
+            "category": [
+              "New Hampshire"
+            ],
+            "coordinates": [
+              -71.57936199287953,
+              43.68840417648867
+            ],
+            "bbox": [
+              -72.55280595970862,
+              42.702486751560514,
+              -70.73309641763596,
+              45.294007846512955
+            ]
+          },
+          {
+            "label": "Rhode Island, US, United States",
+            "type": "State",
+            "category": [
+              "Rhode Island"
+            ],
+            "coordinates": [
+              -71.55838559818731,
+              41.68222513913608
+            ],
+            "bbox": [
+              -71.84235305174761,
+              41.33090955080149,
+              -71.23205151479458,
+              42.01686294610917
+            ]
+          },
+          {
+            "label": "Vermont, US, United States",
+            "type": "State",
+            "category": [
+              "Vermont"
+            ],
+            "coordinates": [
+              -72.66637672106614,
+              44.07599171704113
+            ],
+            "bbox": [
+              -73.42613118833583,
+              42.730315121762715,
+              -71.51022535353107,
+              45.007561302382754
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      }
+    ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "lastModified": 1773683677114,
+  "lastModified": 1798198200344,
   "uri": "c::7819352448::vessel::77934669-486c-11ee-a45f-fdfff6163a60",
   "yachtType": [
     "Motor"
@@ -72,6 +72,211 @@
   },
   "crew": [],
   "pricing": {
-    "pricingInfo": []
+    "weekPricingFrom": {
+      "currency": "USD",
+      "price": 6500000,
+      "displayCurrency": "USD",
+      "displayPrice": 6500000,
+      "unit": "WEEK"
+    },
+    "weekPricingTo": {
+      "currency": "EUR",
+      "price": 6800000,
+      "displayCurrency": "EUR",
+      "displayPrice": 6800000,
+      "unit": "WEEK"
+    },
+    "pricingInfo": [
+      {
+        "name": "Low Season",
+        "effectiveDates": [
+          {
+            "from": "2026-03-01T00:00:00.000Z",
+            "to": "2026-11-30T23:59:59.999Z"
+          },
+          {
+            "from": "2027-03-01T00:00:00.000Z",
+            "to": "2027-11-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-03-01T00:00:00.000Z",
+            "to": "2028-11-30T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "USD",
+          "charterFee": 6500000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 6500000,
+              "amount": 6500000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 6500000,
+          "subTotal": 6500000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Florida, US, United States",
+            "type": "State",
+            "category": [
+              "Florida"
+            ],
+            "coordinates": [
+              -83.13354787154184,
+              28.36636070660095
+            ],
+            "bbox": [
+              -87.6074378816535,
+              24.542349340056262,
+              -80.04130722193477,
+              31.00167331692866
+            ]
+          },
+          {
+            "label": "United States of America",
+            "type": "Country",
+            "category": [
+              "North America",
+              "Northern America",
+              "United States of America"
+            ],
+            "coordinates": [
+              -126.59384474872662,
+              42.705527024621716
+            ],
+            "bbox": [
+              -171.02361140253382,
+              17.444302702056326,
+              -66.62109375000001,
+              71.93689088453002
+            ]
+          },
+          {
+            "label": "United States of America",
+            "type": "Geo subunit",
+            "category": [
+              "North America",
+              "Northern America",
+              "United States of America"
+            ],
+            "coordinates": [
+              -126.59384474872662,
+              42.705527024621716
+            ],
+            "bbox": [
+              -171.02361140253382,
+              17.444302702056326,
+              -66.62109375000001,
+              71.93689088453002
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "High Season",
+        "effectiveDates": [
+          {
+            "from": "2026-12-01T00:00:00.000Z",
+            "to": "2027-02-28T23:59:59.999Z"
+          },
+          {
+            "from": "2027-12-01T00:00:00.000Z",
+            "to": "2028-02-28T23:59:59.999Z"
+          },
+          {
+            "from": "2028-12-01T00:00:00.000Z",
+            "to": "2029-02-28T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 6800000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 6800000,
+              "amount": 6800000,
+              "conditions": "VAT & APA Excluded"
+            }
+          ],
+          "total": 6800000,
+          "subTotal": 6800000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Florida, US, United States",
+            "type": "State",
+            "category": [
+              "Florida"
+            ],
+            "coordinates": [
+              -83.13354787154184,
+              28.36636070660095
+            ],
+            "bbox": [
+              -87.6074378816535,
+              24.542349340056262,
+              -80.04130722193477,
+              31.00167331692866
+            ]
+          },
+          {
+            "label": "United States of America",
+            "type": "Country",
+            "category": [
+              "North America",
+              "Northern America",
+              "United States of America"
+            ],
+            "coordinates": [
+              -126.59384474872662,
+              42.705527024621716
+            ],
+            "bbox": [
+              -171.02361140253382,
+              17.444302702056326,
+              -66.62109375000001,
+              71.93689088453002
+            ]
+          },
+          {
+            "label": "United States of America",
+            "type": "Geo subunit",
+            "category": [
+              "North America",
+              "Northern America",
+              "United States of America"
+            ],
+            "coordinates": [
+              -126.59384474872662,
+              42.705527024621716
+            ],
+            "bbox": [
+              -171.02361140253382,
+              17.444302702056326,
+              -66.62109375000001,
+              71.93689088453002
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      }
+    ]
   }
 }
