@@ -6,7 +6,7 @@ import Footer from "../components/layout/Footer.astro";
 
 // Last reviewed date is hard-coded so the page is stable across rebuilds and
 // across user time-zones. Bump it whenever this document is revised.
-const lastUpdated = "16 December 2026";
+const lastUpdated = "25 December 2026";
 
 Astro.response.headers.set(
   "Cache-Control",
@@ -149,6 +149,13 @@ Astro.response.headers.set(
               request, and the referring URL. We do not use this data to build
               advertising profiles.
             </p>
+            <p class="mt-4">
+              If you accept cookies, we also collect the pages you view, when
+              you view them, a visitor ID and your IP address. If we already
+              know you, for example because you clicked a link in our newsletter
+              or sent us an enquiry, we may link those page views to your name
+              and contact details. See &sect;5.
+            </p>
 
             <h3 class="mt-8 text-[12px] font-medium tracking-[0.22em] uppercase text-charcoal"
               style="font-family: 'Raleway', sans-serif;">
@@ -158,8 +165,8 @@ Astro.response.headers.set(
               We do not use advertising or tracking pixels (no Meta Pixel,
               no Hotjar or similar). We do not set advertising cookies. We do
               not run session-replay tools. We do not buy or enrich your data
-              from third parties. We use analytics only as described in
-              &sect;5.
+              from third parties. We use analytics and HubSpot tracking only as
+              described in &sect;5.
             </p>
           </div>
 
@@ -180,12 +187,13 @@ Astro.response.headers.set(
               <li>Reply to your enquiry and discuss the charter, yacht, sale, build or service you&rsquo;ve asked about;</li>
               <li>Prepare proposals, itineraries and quotes you request;</li>
               <li>Keep records required by applicable UK commercial, tax and anti-money-laundering law where a transaction proceeds;</li>
+              <li>If you accept cookies, see which yachts and pages interest you, so that we can make our conversations and newsletters more relevant to you;</li>
               <li>Secure the site against abuse and keep it running.</li>
             </ul>
             <p class="mt-4">
               Under the UK GDPR and the Data Protection Act 2018, as amended, and the EU GDPR where applicable, our legal
               bases are: your <strong class="text-charcoal font-medium">consent</strong>
-              (when you submit an enquiry), the
+              (when you submit an enquiry or accept cookies), the
               <strong class="text-charcoal font-medium">performance of pre-contractual measures</strong>
               you ask us to take, our
               <strong class="text-charcoal font-medium">legitimate interest</strong>
@@ -218,6 +226,7 @@ Astro.response.headers.set(
               <li><strong class="text-charcoal font-medium">Email &amp; phone</strong> &mdash; messages sent to <a href="mailto:info@sinclairyachting.com" class="text-charcoal underline decoration-gold/40 underline-offset-4 transition-colors duration-300 hover:text-gold">info@sinclairyachting.com</a> or to <a href="tel:+447779130021" class="text-charcoal underline decoration-gold/40 underline-offset-4 transition-colors duration-300 hover:text-gold">+44 7779 130021</a> reach us through our email and telephony providers.</li>
               <li><strong class="text-charcoal font-medium">Vercel Web Analytics</strong> &mdash; cookie-free, aggregated visit statistics (pages viewed, referring site, country and device type). It does not set cookies or identify you.</li>
               <li><strong class="text-charcoal font-medium">Google Analytics</strong> &mdash; only if you accept analytics cookies. Google Ireland Ltd / Google LLC processes pseudonymous usage data (pages viewed, how the yacht search is used, which enquiry buttons are clicked) on our behalf. IP addresses are not stored by Google Analytics 4.</li>
+              <li><strong class="text-charcoal font-medium">HubSpot</strong> &mdash; HubSpot, Inc. (USA) and its group companies keep our client records and send our newsletter for us, including telling us when a newsletter is opened or a link in it is clicked. Only if you accept cookies, HubSpot also records the pages you view on this site and may link them to your contact record.</li>
               <li><strong class="text-charcoal font-medium">Ankor</strong> &mdash; we synchronise yacht specifications and availability from the Ankor charter platform. This sync runs server-side as part of our publishing process; your browser never contacts Ankor directly, and no data about you is sent to them.</li>
               <li><strong class="text-charcoal font-medium">Exchange-rate data</strong> &mdash; the currency converter uses public rates from open.er-api.com via a proxy on our own server. The upstream provider only sees a request from our server, not from you.</li>
             </ul>
@@ -244,21 +253,35 @@ Astro.response.headers.set(
               value described in &sect;2(b) is stored in your browser&rsquo;s
               localStorage so the catalogue&rsquo;s currency conversion works
               efficiently. We also store your cookie choice
-              (<code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">sy-cookie-consent</code>)
+              (<code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">sy-cookie-consent-v2</code>)
               so we don&rsquo;t ask you again on every visit.
             </p>
             <p class="mt-4">
-              <strong class="text-charcoal font-medium">Analytics cookies (optional).</strong>
+              <strong class="text-charcoal font-medium">Analytics and HubSpot cookies (optional).</strong>
               With your consent, Google Analytics sets first-party cookies
               (<code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">_ga</code> and
               <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">_ga_*</code>,
               kept for up to 2 years) to tell us how visitors find and use the
-              site, so we can improve it. These are not set unless you choose
+              site, so we can improve it. HubSpot sets
+              <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">__hstc</code> and
+              <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">hubspotutk</code>
+              (kept for up to 6 months),
+              <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">__hssc</code>
+              (30 minutes) and
+              <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">__hssrc</code>
+              (until you close your browser) to show us which pages you view.
+              If you came from our newsletter or have contacted us, we may see
+              those page views next to your name. None of these are set unless you choose
               &ldquo;Yes, fine&rdquo;, and declining has no effect on how the site works.
               Our cookie-free Vercel Web Analytics runs for all visitors and
               sets no cookies.
             </p>
             <p class="mt-4">
+              If you say no after saying yes, we stop tracking your visits and
+              remove these cookies. HubSpot then stores
+              <code class="rounded bg-cream/60 px-1.5 py-0.5 text-[13px] text-charcoal">__hs_do_not_track</code>
+              (up to 6 months) to remember that. Page views already on your
+              record stay there unless you ask us to delete them.
               You can change your choice at any time:
               <a href="#cookies" data-cookie-settings class="text-charcoal underline decoration-gold/40 underline-offset-4 transition-colors duration-300 hover:text-gold">open cookie settings</a>.
             </p>
@@ -306,7 +329,9 @@ Astro.response.headers.set(
               shorter period applies on request. Where a charter, sale or build
               proceeds, we keep the related records for the period required by
               applicable UK commercial and tax law. Server logs are kept for a
-              short retention period set by our hosting provider.
+              short retention period set by our hosting provider. Page views
+              linked to your name are kept with your contact record, and we
+              will delete them at any time if you ask.
             </p>
           </div>
 

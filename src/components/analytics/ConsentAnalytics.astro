@@ -1,11 +1,13 @@
 ---
-// Google Analytics 4 with a cookie consent banner (UK/EU PECR + GDPR).
-// GA only loads after the visitor accepts. Vercel Web Analytics is
+// Google Analytics 4 and HubSpot tracking behind one cookie consent note
+// (UK/EU PECR + GDPR). Neither loads until the visitor accepts. Vercel Web Analytics is
 // cookie-free and runs separately (enabled in astro.config.mjs).
 //
 // The measurement ID is public (it is visible in every page that uses GA).
 // PUBLIC_GA_MEASUREMENT_ID overrides it, e.g. to test against another property.
 const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined) || "G-EM2MX0QF84";
+// HubSpot links page views to a known contact, e.g. after a newsletter click.
+const hubspotId = "6994007";
 ---
 
 {gaId && (
@@ -16,11 +18,12 @@ const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined) ||
       aria-live="polite"
       aria-label="Cookie preferences"
       data-ga-id={gaId}
+      data-hubspot-id={hubspotId}
       hidden
       class="fixed bottom-3 left-3 z-[90] w-[230px] border-t-2 border-gold bg-warm-white px-[15px] py-[13px] shadow-lg sm:bottom-6 sm:left-6 sm:w-[250px]"
     >
       <p class="text-xs leading-normal text-taupe-dark">
-        OK to use analytics cookies?
+        OK to use cookies to see which pages you view? If we know you, we may link this to your name.
         <a href="/privacy-policy#cookies" class="whitespace-nowrap underline underline-offset-[3px] hover:text-deep-text">Privacy policy</a>
       </p>
       <div class="mt-2 flex gap-[18px]">
@@ -30,12 +33,14 @@ const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined) ||
     </div>
 
     <script>
-      const KEY = "sy-cookie-consent";
+      // v2: asks everyone again, because the choice now covers HubSpot too.
+      const KEY = "sy-cookie-consent-v2";
       const banner = document.getElementById("cookie-banner") as HTMLElement | null;
       const gaId = banner?.dataset.gaId;
+      const hubspotId = banner?.dataset.hubspotId;
 
       type Gtag = (...args: unknown[]) => void;
-      const w = window as unknown as { dataLayer: unknown[]; gtag: Gtag; syTrack?: (name: string, params?: Record<string, unknown>) => void };
+      const w = window as unknown as { dataLayer: unknown[]; gtag: Gtag; _hsq?: unknown[]; syIgnoreVisits?: boolean; syTrack?: (name: string, params?: Record<string, unknown>) => void };
       w.dataLayer = w.dataLayer || [];
       w.gtag = function () { w.dataLayer.push(arguments); } as Gtag;
 
@@ -62,16 +67,39 @@ const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined) ||
         w.gtag("config", gaId, { anonymize_ip: true });
       }
 
-      // Withdrawing consent stops GA straight away and clears its cookies.
+      function clearCookies(isMatch: (name: string) => boolean): void {
+        const domain = location.hostname.replace(/^www\./, "");
+        document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter(isMatch).forEach((n) => {
+          document.cookie = `${n}=; Max-Age=0; path=/`;
+          document.cookie = `${n}=; Max-Age=0; path=/; domain=.${domain}`;
+        });
+      }
+
+      function loadHubSpot(): void {
+        if (!hubspotId || w.syIgnoreVisits) return;
+        clearCookies((n) => n === "__hs_do_not_track");
+        if (document.getElementById("hs-script-loader")) {
+          // Accepted again on a page where consent was withdrawn.
+          (w._hsq = w._hsq || []).push(["doNotTrack", { track: true }]);
+          return;
+        }
+        const s = document.createElement("script");
+        s.id = "hs-script-loader";
+        s.async = true;
+        s.src = `https://js.hs-scripts.com/${hubspotId}.js`;
+        document.head.appendChild(s);
+      }
+
+      // Refusing or withdrawing consent stops both tools and clears their cookies.
       function stopGa(): void {
         w.gtag("consent", "update", { analytics_storage: "denied" });
         (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = true;
         loaded = false;
-        const domain = location.hostname.replace(/^www\./, "");
-        document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => n.startsWith("_ga")).forEach((n) => {
-          document.cookie = `${n}=; Max-Age=0; path=/`;
-          document.cookie = `${n}=; Max-Age=0; path=/; domain=.${domain}`;
-        });
+        clearCookies((n) => n.startsWith("_ga"));
+      }
+      function stopHubSpot(): void {
+        if (document.getElementById("hs-script-loader")) (w._hsq = w._hsq || []).push(["doNotTrack"]);
+        clearCookies((n) => ["__hstc", "hubspotutk", "__hssc", "__hssrc"].includes(n));
       }
 
       function readChoice(): string | null {
@@ -82,7 +110,7 @@ const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined) ||
       }
 
       const choice = readChoice();
-      if (choice === "granted") loadGa();
+      if (choice === "granted") { loadGa(); loadHubSpot(); }
       else if (choice !== "denied" && banner) banner.hidden = false;
 
       banner?.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((btn) => {
@@ -90,8 +118,8 @@ const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined) ||
           const v = btn.dataset.consent!;
           saveChoice(v);
           banner.hidden = true;
-          if (v === "granted") loadGa();
-          else if (loaded) stopGa();
+          if (v === "granted") { loadGa(); loadHubSpot(); }
+          else { stopGa(); stopHubSpot(); }
         });
       });
 
