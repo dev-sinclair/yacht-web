@@ -3,24 +3,19 @@ import "../../styles/global.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Navbar from "../../components/layout/Navbar.astro";
 import Footer from "../../components/layout/Footer.astro";
-import YachtDetailSkeleton from "../../components/yacht/YachtDetailSkeleton.astro";
-import { getAllYachts, weekEquivalentCents, formatPrice } from "../../data/yacht-service";
-
-// No data fetched in the frontmatter — page renders shell + skeleton instantly.
-// Real data loads from /api/yacht/{slug}.json. Unknown slugs trigger a
-// client-side redirect to /yachts on 404 (was a 302 before).
+import { getYachtBySlug, weekEquivalentCents, formatPrice } from "../../data/yacht-service";
+import { renderYacht, yachtEnquiryUrl, yachtStructuredData } from "../../lib/yacht-detail-html";
 
 const { slug } = Astro.params;
+const yacht = slug ? await getYachtBySlug(slug) : null;
+
+// Yachts leave the fleet from time to time; send old links to the catalogue.
+if (!yacht) return Astro.redirect("/yachts", 302);
 
 Astro.response.headers.set(
   "Cache-Control",
   "public, s-maxage=300, stale-while-revalidate=86400",
 );
-
-// Title and description come from the (memoised) snapshot index so search
-// engines and AI crawlers see the yacht's name and key facts in the HTML,
-// even though the full page content still loads client-side.
-const card = slug ? (await getAllYachts()).find((c) => c.slug === slug) : undefined;
 
 function typeLabel(types: string[]): string {
   const t = types.map((x) => x.toLowerCase());
@@ -30,35 +25,29 @@ function typeLabel(types: string[]): string {
   return "yacht";
 }
 
-let title = "Yacht for Charter | Sinclair Yachting";
-let description = "Specifications, gallery and charter rates for this crewed yacht, with enquiries handled personally by Sinclair Yachting.";
-if (card) {
-  const kind = typeLabel(card.yachtType);
-  const len = card.length ? `${Math.round(card.length)}m ` : "";
-  const kindTitle = kind.replace(/\b\w/g, (c) => c.toUpperCase());
-  title = `${card.name} | ${len}${kindTitle} for Charter | Sinclair Yachting`;
-  const weekCents = weekEquivalentCents(card);
-  const facts = [
-    card.length ? `${card.length.toFixed(1)}m` : "",
-    card.builder ? `${card.builder}` : "",
-    kind,
-  ].filter(Boolean).join(" ");
-  const guests = card.sleeps ? ` for ${card.sleeps} guests` : "";
-  const cabins = card.cabins ? ` in ${card.cabins} cabins` : "";
-  const built = card.builtYear ? `, built ${card.builtYear}` : "";
-  const price = weekCents ? ` Available for crewed charter from ${formatPrice(weekCents, card.currency)} per week.` : " Available for crewed charter.";
-  description = `${card.name}, a ${facts}${guests}${cabins}${built}.${price}`;
-}
+const { blueprint } = yacht;
+const kind = typeLabel(yacht.yachtType);
+const len = blueprint.length ? `${Math.round(blueprint.length)}m ` : "";
+const kindTitle = kind.replace(/\b\w/g, (c) => c.toUpperCase());
+const title = `${blueprint.name} | ${len}${kindTitle} for Charter | Sinclair Yachting`;
+const weekCents = weekEquivalentCents(yacht);
+const facts = [
+  blueprint.length ? `${blueprint.length.toFixed(1)}m` : "",
+  blueprint.builder,
+  kind,
+].filter(Boolean).join(" ");
+const guests = blueprint.sleeps ? ` for ${blueprint.sleeps} guests` : "";
+const cabins = yacht.cabins.total ? ` in ${yacht.cabins.total} cabins` : "";
+const built = blueprint.buildYear ? `, built ${blueprint.buildYear}` : "";
+const price = weekCents ? ` Available for crewed charter from ${formatPrice(weekCents, yacht.currency)} per week.` : " Available for crewed charter.";
+const description = `${blueprint.name}, a ${facts}${guests}${cabins}${built}.${price}`;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} structuredData={[yachtStructuredData(yacht)]}>
   <Navbar />
 
   <main id="yacht-main" data-slug={slug}>
-    <div id="yacht-skeleton">
-      <YachtDetailSkeleton />
-    </div>
-    <div id="yacht-content" hidden></div>
+    <div id="yacht-content" data-enquiry-url={yachtEnquiryUrl(yacht)} set:html={renderYacht(yacht)} />
   </main>
   <Footer />
 </BaseLayout>
@@ -67,7 +56,7 @@ if (card) {
   /* Overview "Read more" — initially collapses long descriptions to ~12rem
      with a white-to-transparent fade dissolving the cut-off into the section
      bg. JS removes the [data-collapsed] attribute on click.
-     is:global because the elements below are inserted via JS innerHTML and
+     is:global because the elements below are inserted via set:html and
      therefore don't carry Astro's scoped-style hashes. */
   .overview-collapse {
     position: relative;
@@ -129,611 +118,107 @@ if (card) {
 </style>
 
 <script>
-  import { yachtWhatsAppUrl } from "../../lib/yacht-whatsapp";
-  import type { Yacht } from "../../data/types/yacht";
-
-  // ----- formatting helpers (mirror src/data/yacht-service.ts on the client) -----
-  function formatPrice(cents: number | null | undefined, currency = "EUR"): string {
-    if (!cents) return "On Request";
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency,
-      maximumFractionDigits: 0,
-    }).format(cents / 100);
-  }
-
-  function formatLength(meters: number): string {
-    const feet = Math.round(meters * 3.28084);
-    return `${meters.toFixed(1)}m / ${feet}'`;
-  }
-
-  function escapeHtml(s: string | number | null | undefined): string {
-    if (s === null || s === undefined) return "";
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-
-  /**
-   * Pulls "Summer/Winter Base Port" and "Summer/Winter Operating Area" lines
-   * (plus a bare "Operating Area: X" line when no seasonal split is present)
-   * out of the Ankor description so they can be rendered as their own titled
-   * blocks. Returns the description with those lines removed and orphan
-   * blank lines collapsed.
-   */
-  function extractCruisingInfo(desc: string | null | undefined): {
-    summerPort: string | null;
-    winterPort: string | null;
-    summerArea: string | null;
-    winterArea: string | null;
-    operatingArea: string | null;
-    body: string;
-  } {
-    const text = desc ?? "";
-    const summerPortRe = /^[ \t]*Summer\s+Base\s+Port\s*:\s*(.+?)[ \t]*$/im;
-    const winterPortRe = /^[ \t]*Winter\s+Base\s+Port\s*:\s*(.+?)[ \t]*$/im;
-    const summerAreaRe = /^[ \t]*Summer\s+Operating\s+Area\s*:\s*(.+?)[ \t]*$/im;
-    const winterAreaRe = /^[ \t]*Winter\s+Operating\s+Area\s*:\s*(.+?)[ \t]*$/im;
-    // Bare "Operating Area:" — value may be empty (often is when seasonal
-    // variants follow). We strip the line either way.
-    const operatingAreaRe = /^[ \t]*Operating\s+Area\s*:\s*(.*?)[ \t]*$/im;
-
-    const summerPort = text.match(summerPortRe)?.[1]?.trim() || null;
-    const winterPort = text.match(winterPortRe)?.[1]?.trim() || null;
-    const summerArea = text.match(summerAreaRe)?.[1]?.trim() || null;
-    const winterArea = text.match(winterAreaRe)?.[1]?.trim() || null;
-    const opValue = text.match(operatingAreaRe)?.[1]?.trim() || null;
-    // Only surface the bare Operating Area when seasonal variants are absent —
-    // otherwise it duplicates information already in the Summer/Winter rows.
-    const operatingArea = summerArea || winterArea ? null : opValue;
-
-    const body = text
-      .replace(summerPortRe, "")
-      .replace(winterPortRe, "")
-      .replace(summerAreaRe, "")
-      .replace(winterAreaRe, "")
-      .replace(operatingAreaRe, "")
-      .replace(/\n{3,}/g, "\n\n")
-      .trim();
-    return { summerPort, winterPort, summerArea, winterArea, operatingArea, body };
-  }
-
-  // WhatsApp SVG path used by Hero, pricing card, and Inquiry CTA
-  const WA_SVG = (size: string) => `
-<svg class="${size}" viewBox="0 0 24 24" fill="currentColor">
-  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-</svg>`;
-
-  function waUrl(yachtName: string): string {
-    return yachtWhatsAppUrl(yachtName, window.location.pathname);
-  }
-
-  // Ankor cabin types sometimes already end in "Cabins" ("Double Cabins"),
-  // which used to render as "Double Cabins Cabins".
-  function cabinLabel(type: string): string {
-    const base = String(type ?? "").trim().replace(/\s*cabins?$/i, "");
-    return `${base} cabins`;
-  }
-
-  // ----- section renderers -----
-  function renderHero(yacht: Yacht): string {
-    const image = yacht.images[0] ?? { url: "", alt: yacht.blueprint.name };
-    return `
-<section class="relative h-screen w-full bg-white px-3 pb-3 sm:px-4 sm:pb-4 lg:px-5 lg:pb-5">
-  <div id="hero" class="relative h-full w-full overflow-hidden bg-deep">
-  <img src="${escapeHtml(image.url)}" alt="${escapeHtml(image.alt)}" class="absolute inset-0 h-full w-full object-cover" loading="eager" />
-  <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent"></div>
-  <div class="absolute bottom-0 left-0 right-0 z-10 px-6 pb-10 sm:px-8 lg:px-12">
-    <div class="mx-auto max-w-[1440px] flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-      <div>
-        <span class="inline-block bg-white/90 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.15em] text-charcoal backdrop-blur-sm mb-4">
-          ${escapeHtml(yacht.yachtType.join(" / "))}
-        </span>
-        <h1 class="text-4xl font-light tracking-[0.12em] uppercase text-white sm:text-5xl lg:text-6xl xl:text-7xl" style="font-family: 'Raleway', sans-serif; font-weight: 300;">
-          ${escapeHtml(yacht.blueprint.name)}
-        </h1>
-        <p class="mt-2 text-sm text-white/60 tracking-wider">
-          ${escapeHtml(yacht.blueprint.builder)} &middot; ${escapeHtml(yacht.blueprint.buildYear)}
-        </p>
-      </div>
-      <a href="${escapeHtml(waUrl(yacht.blueprint.name))}" target="_blank" rel="noopener noreferrer" class="btn-fill-light inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[11px] font-medium tracking-[0.2em] uppercase text-white shrink-0">
-        Enquire on WhatsApp ${WA_SVG("w-4 h-4")}
-      </a>
-    </div>
-  </div>
-  </div>
-</section>`.trim();
-  }
-
-  function renderQuickSpecs(yacht: Yacht): string {
-    const quickSpecs = [
-      { label: "Length", value: formatLength(yacht.blueprint.length) },
-      { label: "Beam", value: `${yacht.blueprint.beam}m` },
-      { label: "Guests", value: `${yacht.blueprint.sleeps}` },
-      { label: "Cabins", value: `${yacht.cabins.total}` },
-      { label: "Year", value: `${yacht.blueprint.buildYear}` },
-      { label: "Builder", value: yacht.blueprint.builder },
-      { label: "Top Speed", value: `${yacht.performance.topSpeed} kn` },
-      { label: "Cruising Speed", value: `${yacht.performance.cruisingSpeed} kn` },
-    ];
-    return `
-<section class="border-b border-beige/60 bg-white py-6">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
-      ${quickSpecs.map((s) => `
-        <div>
-          <p class="text-[8px] font-medium tracking-[0.15em] uppercase text-taupe-light">${escapeHtml(s.label)}</p>
-          <p class="num mt-0.5 text-sm text-charcoal">${escapeHtml(s.value)}</p>
-        </div>
-      `).join("")}
-    </div>
-  </div>
-</section>`.trim();
-  }
-
-  function renderTechSpecs(yacht: Yacht): string {
-    // Skip rows whose value is empty or zero — yachts often have partial
-    // metadata in Ankor and "Architect: " (blank) looks broken.
-    const detailSpecs = [
-      { label: "Hull Type", value: yacht.hull.type },
-      { label: "Hull Construction", value: yacht.hull.construction },
-      { label: "Draft", value: yacht.blueprint.draft > 0 ? `${yacht.blueprint.draft}m` : "" },
-      { label: "Architect", value: yacht.blueprint.architect },
-      { label: "Bathrooms", value: yacht.cabins.bathrooms > 0 ? `${yacht.cabins.bathrooms}` : "" },
-      { label: "Day Capacity", value: yacht.blueprint.cruisingCapacity > 0 ? `${yacht.blueprint.cruisingCapacity}` : "" },
-      ...(yacht.blueprint.refitYear ? [{ label: "Last Refit", value: `${yacht.blueprint.refitYear}` }] : []),
-    ].filter((s) => !!s.value && String(s.value).trim() !== "");
-    return `
-<section class="bg-white py-16 lg:py-20" id="specs">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div data-reveal>
-      <p class="text-[11px] font-light tracking-[0.3em] uppercase text-gold/70">Specifications</p>
-      <h2 class="mt-3 text-3xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-4xl" style="font-family: 'Raleway', sans-serif; font-weight: 300;">
-        Technical Details
-      </h2>
-    </div>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
-      ${detailSpecs.map((s) => `
-        <div class="flex justify-between border-b border-beige/40 py-3">
-          <span class="text-xs font-medium tracking-[0.1em] uppercase text-taupe-light">${escapeHtml(s.label)}</span>
-          <span class="num text-sm text-charcoal">${escapeHtml(s.value)}</span>
-        </div>
-      `).join("")}
-      ${yacht.cabins.byType.map((c) => `
-        <div class="flex justify-between border-b border-beige/40 py-3">
-          <span class="text-xs font-medium tracking-[0.1em] uppercase text-taupe-light">${escapeHtml(cabinLabel(c.type))}</span>
-          <span class="num text-sm text-charcoal">${escapeHtml(c.count)}</span>
-        </div>
-      `).join("")}
-    </div>
-  </div>
-</section>`.trim();
-  }
-
-  function renderDescriptionPricing(yacht: Yacht): string {
-    // Week-only display. Day-only yachts get their aggregated week price
-    // (day × 7) so the user never sees a "/day" rate on this page.
-    const weekCents =
-      yacht.weekPricingFrom != null && yacht.weekPricingFrom > 0
-        ? yacht.weekPricingFrom
-        : yacht.dayPricingFrom != null && yacht.dayPricingFrom > 0
-          ? yacht.dayPricingFrom * 7
-          : null;
-    const priceMain = weekCents != null
-      ? formatPrice(weekCents, yacht.currency)
-      : "On Request";
-    const priceUnit = weekCents != null ? "week" : "";
-    const {
-      summerPort,
-      winterPort,
-      summerArea,
-      winterArea,
-      operatingArea,
-      body: descriptionBody,
-    } = extractCruisingInfo(yacht.description);
-    const field = (label: string, value: string) => `
-      <div>
-        <p class="text-[10px] font-medium tracking-[0.15em] uppercase text-taupe-light">${escapeHtml(label)}</p>
-        <p class="mt-1 text-sm text-charcoal">${escapeHtml(value)}</p>
-      </div>`;
-    const portsRow = summerPort || winterPort ? `
-      <div class="grid gap-5 ${summerPort && winterPort ? "sm:grid-cols-2" : ""}">
-        ${summerPort ? field("Summer Base Port", summerPort) : ""}
-        ${winterPort ? field("Winter Base Port", winterPort) : ""}
-      </div>` : "";
-    const areasRow = summerArea || winterArea ? `
-      <div class="grid gap-5 ${summerArea && winterArea ? "sm:grid-cols-2" : ""}">
-        ${summerArea ? field("Summer Operating Area", summerArea) : ""}
-        ${winterArea ? field("Winter Operating Area", winterArea) : ""}
-      </div>` : "";
-    const opRow = operatingArea ? field("Operating Area", operatingArea) : "";
-    const cruisingInfoHtml = portsRow || areasRow || opRow ? `
-      <div class="mt-6 space-y-5">${portsRow}${areasRow}${opRow}</div>` : "";
-    const zonesHtml = yacht.geographicZones.length > 0 ? `
-      <div class="mt-6">
-        <p class="text-xs font-medium tracking-[0.1em] uppercase text-taupe-light mb-2">Cruising Areas</p>
-        <div class="flex flex-wrap gap-2">
-          ${yacht.geographicZones.map((z) => `
-            <span class="px-3 py-1 text-[10px] font-medium tracking-[0.1em] uppercase border border-beige/60 text-taupe">${escapeHtml(z)}</span>
-          `).join("")}
-        </div>
-      </div>` : "";
-
-    return `
-<section class="bg-white py-16 lg:py-20">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-[1fr_380px] lg:gap-20">
-      <div data-reveal>
-        <p class="text-[11px] font-light tracking-[0.3em] uppercase text-gold/70">Overview</p>
-        <h2 class="mt-3 text-3xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-4xl" style="font-family: 'Raleway', sans-serif; font-weight: 300;">
-          About ${escapeHtml(yacht.blueprint.name)}
-        </h2>
-        ${cruisingInfoHtml}
-        <div class="overview-collapse mt-6" data-collapsed="true">
-          <p class="overview-text text-base leading-[1.8] text-taupe">${escapeHtml(descriptionBody)}</p>
-          <div class="overview-fade" aria-hidden="true"></div>
-        </div>
-        <button type="button" class="overview-toggle group" aria-expanded="false">
-          Read more
-          <svg class="h-3 w-3 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-        ${zonesHtml}
-      </div>
-      <div class="lg:sticky lg:top-28 self-start" data-reveal>
-        <div class="border border-beige/60 p-6">
-          <p class="text-[10px] font-medium tracking-[0.15em] uppercase text-taupe-light">Charter from</p>
-          <p class="num mt-1 text-2xl tracking-[0.05em] text-charcoal sm:text-3xl">
-            <span
-              class="cur-price"
-              data-week-cents="${yacht.weekPricingFrom ?? ""}"
-              data-day-cents="${yacht.dayPricingFrom ?? ""}"
-              data-native="${escapeHtml(yacht.currency || "EUR")}"
-              data-unit-class="text-base text-taupe-light font-light"
-            >${escapeHtml(priceMain)}${priceUnit ? `<span class="text-base text-taupe-light font-light"> / ${priceUnit}</span>` : ""}</span>
-          </p>
-          <div class="mt-6 grid grid-cols-2 gap-3 border-t border-beige/40 pt-6">
-            <div>
-              <p class="text-[8px] font-medium tracking-[0.15em] uppercase text-taupe-light">Length</p>
-              <p class="num mt-0.5 text-sm text-charcoal">${yacht.blueprint.length.toFixed(1)}m</p>
-            </div>
-            <div>
-              <p class="text-[8px] font-medium tracking-[0.15em] uppercase text-taupe-light">Guests</p>
-              <p class="num mt-0.5 text-sm text-charcoal">${yacht.blueprint.sleeps}</p>
-            </div>
-            <div>
-              <p class="text-[8px] font-medium tracking-[0.15em] uppercase text-taupe-light">Cabins</p>
-              <p class="num mt-0.5 text-sm text-charcoal">${yacht.cabins.total}</p>
-            </div>
-            <div>
-              <p class="text-[8px] font-medium tracking-[0.15em] uppercase text-taupe-light">Crew</p>
-              <p class="num mt-0.5 text-sm text-charcoal">${yacht.crew.length}</p>
-            </div>
-          </div>
-          <a href="${escapeHtml(waUrl(yacht.blueprint.name))}" target="_blank" rel="noopener noreferrer" class="btn-fill mt-6 w-full inline-flex items-center justify-center gap-3 border border-deep/20 px-6 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase text-charcoal">
-            Enquire on WhatsApp ${WA_SVG("w-4 h-4")}
-          </a>
-          <p class="mt-4 text-[11px] font-light leading-relaxed text-taupe-light">
-            Specifications, cruising areas and rates are supplied by the yacht&rsquo;s central agent and are subject to confirmation at the time of enquiry.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>`.trim();
-  }
-
-  function renderAmenities(yacht: Yacht): string {
-    const sections = [
-      { title: "Amenities", items: yacht.amenities },
-      { title: "Toys & Water Sports", items: yacht.toys },
-      { title: "Entertainment", items: yacht.entertainment },
-      ...(yacht.tenders.length > 0 ? [{ title: "Tenders", items: yacht.tenders }] : []),
-    ].filter((s) => s.items.length > 0);
-
-    if (sections.length === 0) return "";
-
-    return `
-<section class="bg-cream/30 py-16 lg:py-20">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div data-reveal>
-      <p class="text-[11px] font-light tracking-[0.3em] uppercase text-gold/70">On Board</p>
-      <h2 class="mt-3 text-3xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-4xl" style="font-family: 'Raleway', sans-serif; font-weight: 300;">
-        Amenities & Features
-      </h2>
-    </div>
-    <div class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
-      ${sections.map((s) => `
-        <div>
-          <h3 class="text-xs font-medium tracking-[0.15em] uppercase text-charcoal mb-4" style="font-family: 'Raleway', sans-serif;">${escapeHtml(s.title)}</h3>
-          <ul class="space-y-2">
-            ${s.items.map((it) => `
-              <li class="flex items-center gap-2 text-sm text-taupe">
-                <span class="w-1 h-1 rounded-full bg-gold/50 shrink-0"></span>
-                ${escapeHtml(it)}
-              </li>
-            `).join("")}
-          </ul>
-        </div>
-      `).join("")}
-    </div>
-  </div>
-</section>`.trim();
-  }
-
-  function renderGallery(yacht: Yacht): string {
-    const images = yacht.images.slice(1);
-    if (images.length === 0) return "";
-    // Two visibility thresholds — mobile shows 6 (two rows of 3), desktop
-    // shows 8 (two rows of 4). Each image gets per-viewport flags so CSS
-    // can reveal the right set per breakpoint. The "View more" button is
-    // hidden on lg+ when desktop already shows everything.
-    const MOBILE_VISIBLE = 6;
-    const DESKTOP_VISIBLE = 8;
-    const mobileExtra = images.length - MOBILE_VISIBLE;
-    const desktopExtra = images.length - DESKTOP_VISIBLE;
-    const hasMoreMobile = mobileExtra > 0;
-    const hasMoreDesktop = desktopExtra > 0;
-    const moreLabel = (n: number) => `View ${n} more ${n === 1 ? "photo" : "photos"}`;
-    return `
-<section class="bg-white py-16 lg:py-20">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div data-reveal>
-      <p class="text-[11px] font-light tracking-[0.3em] uppercase text-gold/70">Gallery</p>
-      <h2 class="mt-3 text-3xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-4xl" style="font-family: 'Raleway', sans-serif; font-weight: 300;">
-        ${escapeHtml(yacht.blueprint.name)}
-      </h2>
-    </div>
-    <div data-gallery-grid class="mt-10 grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-4 lg:gap-4" data-reveal-stagger>
-      ${images.map((img, i) => {
-        const flags =
-          (i >= MOBILE_VISIBLE ? ' data-gallery-extra-mobile="true"' : "") +
-          (i >= DESKTOP_VISIBLE ? ' data-gallery-extra-desktop="true"' : "");
-        return `
-        <button type="button" data-gallery-item data-gallery-index="${i}" class="group/cell aspect-[4/3] overflow-hidden bg-cream cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"${flags}>
-          <img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.alt)}" class="h-full w-full object-cover transition-transform duration-500 group-hover/cell:scale-105" loading="lazy" width="400" height="300" />
-        </button>`;
-      }).join("")}
-    </div>
-    ${hasMoreMobile ? `
-    <div class="mt-8 text-center${!hasMoreDesktop ? " lg:hidden" : ""}">
-      <button type="button" data-gallery-toggle class="btn-fill inline-flex items-center gap-3 border border-deep/20 px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase text-charcoal cursor-pointer">
-        ${hasMoreDesktop
-          ? `<span class="lg:hidden">${moreLabel(mobileExtra)}</span><span class="hidden lg:inline">${moreLabel(desktopExtra)}</span>`
-          : moreLabel(mobileExtra)}
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-    </div>
-    ` : ""}
-  </div>
-
-  <!-- Lightbox: hidden by default, toggled by JS when a thumbnail is clicked. -->
-  <div data-lightbox aria-hidden="true" role="dialog" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 px-4 py-12 sm:px-12">
-    <button type="button" data-lightbox-close aria-label="Close gallery" class="absolute top-4 right-4 flex h-10 w-10 items-center justify-center text-white/80 transition-colors duration-200 hover:cursor-pointer hover:text-white sm:top-6 sm:right-6">
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
-    <button type="button" data-lightbox-prev aria-label="Previous image" class="absolute left-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center text-white/80 transition-colors duration-200 hover:cursor-pointer hover:text-white sm:left-6">
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-      </svg>
-    </button>
-    <button type="button" data-lightbox-next aria-label="Next image" class="absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center text-white/80 transition-colors duration-200 hover:cursor-pointer hover:text-white sm:right-6">
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-      </svg>
-    </button>
-    <img data-lightbox-image src="" alt="" class="max-h-full max-w-full object-contain pointer-events-none" />
-    <div data-lightbox-counter class="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] font-medium tracking-[0.25em] uppercase text-white/60 num pointer-events-none"></div>
-  </div>
-</section>`.trim();
-  }
-
-  function renderInquiry(yachtName: string): string {
-    return `
-<section class="bg-white py-20 lg:py-24">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-    <p class="text-[11px] font-light tracking-[0.3em] uppercase text-gold/70" data-reveal="fade">Interested?</p>
-    <h2 class="mt-4 text-3xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-4xl lg:text-5xl" style="font-family: 'Raleway', sans-serif; font-weight: 300;" data-reveal>
-      Enquire About ${escapeHtml(yachtName)}
-    </h2>
-    <p class="mx-auto mt-5 max-w-lg text-base text-taupe" data-reveal>
-      Speak directly with our team to check availability, or discuss itineraries.
-    </p>
-    <div class="mt-10" data-reveal>
-      <a href="${escapeHtml(waUrl(yachtName))}" target="_blank" rel="noopener noreferrer" class="btn-fill inline-flex items-center gap-3 border border-deep/20 px-10 py-4 text-[11px] font-medium tracking-[0.2em] uppercase text-charcoal">
-        Chat on WhatsApp ${WA_SVG("w-5 h-5")}
-      </a>
-    </div>
-  </div>
-</section>`.trim();
-  }
-
-  function renderJsonLd(yacht: Yacht): string {
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: yacht.blueprint.name,
-      description: yacht.description,
-      image: yacht.images[0]?.url,
-      brand: { "@type": "Brand", name: yacht.blueprint.builder },
-      ...(yacht.dayPricingFrom ? {
-        offers: {
-          "@type": "Offer",
-          priceCurrency: yacht.currency,
-          price: (yacht.dayPricingFrom / 100).toString(),
-          availability: "https://schema.org/InStock",
-        },
-      } : {}),
-    };
-    return `<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script>`;
-  }
-
-  function renderYacht(yacht: Yacht): string {
-    return [
-      renderJsonLd(yacht),
-      renderHero(yacht),
-      renderQuickSpecs(yacht),
-      renderTechSpecs(yacht),
-      renderDescriptionPricing(yacht),
-      renderGallery(yacht),
-      renderAmenities(yacht),
-      renderInquiry(yacht.blueprint.name),
-    ].join("\n");
-  }
-
   // ----- bootstrap -----
-  async function load() {
-    const main = document.getElementById("yacht-main");
-    if (!main) return;
-    const slug = main.dataset.slug;
-    if (!slug) return;
+  function init() {
+    const content = document.getElementById("yacht-content");
+    if (!content) return;
 
-    try {
-      const res = await fetch(`/api/yacht/${encodeURIComponent(slug)}.json`);
-      if (res.status === 404) {
-        location.replace("/yachts");
-        return;
-      }
-      if (!res.ok) throw new Error(`status ${res.status}`);
-      const yacht = (await res.json()) as Yacht;
+    const footerWhatsApp = document.querySelector<HTMLAnchorElement>("[data-footer-whatsapp]");
+    if (footerWhatsApp && content.dataset.enquiryUrl) footerWhatsApp.href = content.dataset.enquiryUrl;
 
-      const skel = document.getElementById("yacht-skeleton");
-      const content = document.getElementById("yacht-content");
-      if (!content) return;
-
-      content.innerHTML = renderYacht(yacht);
-      const footerWhatsApp = document.querySelector<HTMLAnchorElement>("[data-footer-whatsapp]");
-      if (footerWhatsApp) footerWhatsApp.href = waUrl(yacht.blueprint.name);
-      // Strip id="hero" from the (now hidden) skeleton so the navbar's
-      // dark-section detector finds the real hero, not the zero-sized skeleton.
-      skel?.querySelector("#hero")?.removeAttribute("id");
-      skel?.setAttribute("hidden", "");
-      content.removeAttribute("hidden");
-
-      // Update page title now that we know the yacht name
-      // Title is set server-side (see frontmatter) for SEO; keep it as-is.
-
-      // Notify the navbar's transparency check so it re-evaluates against
-      // the freshly inserted #hero element.
-      window.dispatchEvent(new Event("scroll"));
-
-      // Notify global currency binder + reveal observer
-      window.dispatchEvent(new CustomEvent("yacht:loaded"));
-
-      // Wire up the "Read more" toggle on the description. If the text fits
-      // within the collapsed max-height, expand and hide the button.
-      const wrapper = content.querySelector<HTMLElement>(".overview-collapse");
-      const text = wrapper?.querySelector<HTMLElement>(".overview-text");
-      const toggle = content.querySelector<HTMLButtonElement>(".overview-toggle");
-      if (wrapper && text && toggle) {
-        const overflows = text.scrollHeight > text.clientHeight + 4;
-        if (overflows) {
-          toggle.classList.add("is-visible");
-          toggle.addEventListener("click", () => {
-            wrapper.dataset.collapsed = "false";
-            toggle.classList.remove("is-visible");
-          });
-        } else {
+    // Wire up the "Read more" toggle on the description. If the text fits
+    // within the collapsed max-height, expand and hide the button.
+    const wrapper = content.querySelector<HTMLElement>(".overview-collapse");
+    const text = wrapper?.querySelector<HTMLElement>(".overview-text");
+    const toggle = content.querySelector<HTMLButtonElement>(".overview-toggle");
+    if (wrapper && text && toggle) {
+      const overflows = text.scrollHeight > text.clientHeight + 4;
+      if (overflows) {
+        toggle.classList.add("is-visible");
+        toggle.addEventListener("click", () => {
           wrapper.dataset.collapsed = "false";
-        }
-      }
-
-      // Gallery "View more" — reveal hidden images on click, then remove the
-      // button. One-way reveal; no collapse-back to keep the interaction
-      // simple.
-      const galleryGrid = content.querySelector<HTMLElement>("[data-gallery-grid]");
-      const galleryToggle = content.querySelector<HTMLButtonElement>("[data-gallery-toggle]");
-      if (galleryGrid && galleryToggle) {
-        galleryToggle.addEventListener("click", () => {
-          galleryGrid.setAttribute("data-gallery-expanded", "true");
-          (galleryToggle.parentElement as HTMLElement | null)?.style.setProperty("display", "none");
+          toggle.classList.remove("is-visible");
         });
-      }
-
-      // Lightbox — click a thumbnail to open a fullscreen view with prev/next
-      // controls + keyboard nav (arrows, Esc).
-      const lightbox = content.querySelector<HTMLElement>("[data-lightbox]");
-      const lightboxImg = content.querySelector<HTMLImageElement>("[data-lightbox-image]");
-      const lightboxCounter = content.querySelector<HTMLElement>("[data-lightbox-counter]");
-      const lightboxClose = content.querySelector<HTMLButtonElement>("[data-lightbox-close]");
-      const lightboxPrev = content.querySelector<HTMLButtonElement>("[data-lightbox-prev]");
-      const lightboxNext = content.querySelector<HTMLButtonElement>("[data-lightbox-next]");
-      const galleryItems = content.querySelectorAll<HTMLButtonElement>("[data-gallery-item]");
-
-      if (lightbox && lightboxImg && lightboxCounter && galleryItems.length > 0) {
-        const sources = [...galleryItems].map((btn) => {
-          const i = btn.querySelector("img");
-          return { url: i?.getAttribute("src") || "", alt: i?.getAttribute("alt") || "" };
-        });
-        let lbIdx = 0;
-
-        const showAt = (idx: number) => {
-          lbIdx = ((idx % sources.length) + sources.length) % sources.length;
-          lightboxImg.src = sources[lbIdx].url;
-          lightboxImg.alt = sources[lbIdx].alt;
-          lightboxCounter.textContent = `${lbIdx + 1} / ${sources.length}`;
-        };
-
-        const open = (idx: number) => {
-          showAt(idx);
-          lightbox.classList.remove("hidden");
-          lightbox.classList.add("flex");
-          lightbox.setAttribute("aria-hidden", "false");
-          document.body.style.overflow = "hidden";
-        };
-        const close = () => {
-          lightbox.classList.add("hidden");
-          lightbox.classList.remove("flex");
-          lightbox.setAttribute("aria-hidden", "true");
-          document.body.style.overflow = "";
-        };
-
-        galleryItems.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = parseInt(btn.dataset.galleryIndex || "0", 10);
-            open(idx);
-          });
-        });
-        lightboxClose?.addEventListener("click", close);
-        lightboxPrev?.addEventListener("click", () => showAt(lbIdx - 1));
-        lightboxNext?.addEventListener("click", () => showAt(lbIdx + 1));
-        // Click the backdrop (not the image / controls) to close.
-        lightbox.addEventListener("click", (e) => {
-          if (e.target === lightbox) close();
-        });
-        document.addEventListener("keydown", (e) => {
-          if (lightbox.classList.contains("hidden")) return;
-          if (e.key === "Escape") { e.preventDefault(); close(); }
-          else if (e.key === "ArrowRight") { e.preventDefault(); showAt(lbIdx + 1); }
-          else if (e.key === "ArrowLeft") { e.preventDefault(); showAt(lbIdx - 1); }
-        });
-      }
-
-      // Trigger reveal animations on freshly-inserted [data-reveal] nodes
-      content.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-stagger], [data-reveal-line]")
-        .forEach((el) => el.classList.add("revealed"));
-    } catch (err) {
-      console.error("[yacht/:slug] load failed:", err);
-      const skel = document.getElementById("yacht-skeleton");
-      if (skel) {
-        skel.innerHTML = `
-<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-32 text-center">
-  <p class="text-sm text-taupe">Couldn't load this yacht right now.</p>
-  <a href="/yachts" class="mt-6 inline-block text-[11px] font-medium tracking-[0.2em] uppercase text-charcoal underline">
-    Back to fleet
-  </a>
-</div>`;
+      } else {
+        wrapper.dataset.collapsed = "false";
       }
     }
+
+    // Gallery "View more" — reveal hidden images on click, then remove the
+    // button. One-way reveal; no collapse-back to keep the interaction
+    // simple.
+    const galleryGrid = content.querySelector<HTMLElement>("[data-gallery-grid]");
+    const galleryToggle = content.querySelector<HTMLButtonElement>("[data-gallery-toggle]");
+    if (galleryGrid && galleryToggle) {
+      galleryToggle.addEventListener("click", () => {
+        galleryGrid.setAttribute("data-gallery-expanded", "true");
+        (galleryToggle.parentElement as HTMLElement | null)?.style.setProperty("display", "none");
+      });
+    }
+
+    // Lightbox — click a thumbnail to open a fullscreen view with prev/next
+    // controls + keyboard nav (arrows, Esc).
+    const lightbox = content.querySelector<HTMLElement>("[data-lightbox]");
+    const lightboxImg = content.querySelector<HTMLImageElement>("[data-lightbox-image]");
+    const lightboxCounter = content.querySelector<HTMLElement>("[data-lightbox-counter]");
+    const lightboxClose = content.querySelector<HTMLButtonElement>("[data-lightbox-close]");
+    const lightboxPrev = content.querySelector<HTMLButtonElement>("[data-lightbox-prev]");
+    const lightboxNext = content.querySelector<HTMLButtonElement>("[data-lightbox-next]");
+    const galleryItems = content.querySelectorAll<HTMLButtonElement>("[data-gallery-item]");
+
+    if (lightbox && lightboxImg && lightboxCounter && galleryItems.length > 0) {
+      const sources = [...galleryItems].map((btn) => {
+        const i = btn.querySelector("img");
+        return { url: i?.getAttribute("src") || "", alt: i?.getAttribute("alt") || "" };
+      });
+      let lbIdx = 0;
+
+      const showAt = (idx: number) => {
+        lbIdx = ((idx % sources.length) + sources.length) % sources.length;
+        lightboxImg.src = sources[lbIdx].url;
+        lightboxImg.alt = sources[lbIdx].alt;
+        lightboxCounter.textContent = `${lbIdx + 1} / ${sources.length}`;
+      };
+
+      const open = (idx: number) => {
+        showAt(idx);
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      };
+      const close = () => {
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      };
+
+      galleryItems.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.galleryIndex || "0", 10);
+          open(idx);
+        });
+      });
+      lightboxClose?.addEventListener("click", close);
+      lightboxPrev?.addEventListener("click", () => showAt(lbIdx - 1));
+      lightboxNext?.addEventListener("click", () => showAt(lbIdx + 1));
+      // Click the backdrop (not the image / controls) to close.
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) close();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (lightbox.classList.contains("hidden")) return;
+        if (e.key === "Escape") { e.preventDefault(); close(); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); showAt(lbIdx + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); showAt(lbIdx - 1); }
+      });
+    }
+
+    // Trigger reveal animations on freshly-inserted [data-reveal] nodes
+    content.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-stagger], [data-reveal-line]")
+      .forEach((el) => el.classList.add("revealed"));
   }
 
-  load();
+  init();
 </script>

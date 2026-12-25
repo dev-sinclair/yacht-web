@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "(yacht-web|yacht-web-indol)\\.vercel\\.app" }],
+      "destination": "https://sinclairyachting.com/:path*",
+      "permanent": true
+    }
+  ]
+}

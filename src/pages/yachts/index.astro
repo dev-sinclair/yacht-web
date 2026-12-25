@@ -3,7 +3,6 @@ import "../../styles/global.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Navbar from "../../components/layout/Navbar.astro";
 import Container from "../../components/ui/Container.astro";
-import YachtCardSkeleton from "../../components/catalogue/YachtCardSkeleton.astro";
 import YachtFilters from "../../components/catalogue/YachtFilters.astro";
 import Footer from "../../components/layout/Footer.astro";
 import type { YachtFacets } from "../../data/types/yacht";
@@ -11,9 +10,9 @@ import { regionBySlug } from "../../lib/destinations/registry";
 import { locationBySlug } from "../../lib/destinations/location-yachts";
 import { getAllYachts, getFacets, isYachtCategory, isYachtSeason, formatSeason } from "../../data/yacht-service";
 
-// No data fetched in the frontmatter — page renders shell + skeleton instantly.
-// Real data is loaded client-side from /api/yachts.json so the user lands on
-// the page with no perceptible wait.
+// The first page of results is rendered on the server so search engines and AI
+// crawlers can follow links to every yacht. The client then loads the full
+// list from /api/yachts.json to power filters, sorting and paging.
 
 Astro.response.headers.set(
   "Cache-Control",
@@ -43,10 +42,45 @@ const activeSeasonLabel = activeSeason ? formatSeason(activeSeason) : "";
 // facet bounds for the full eligible catalog, not just the active type.
 const facets: YachtFacets = getFacets(await getAllYachts());
 import YachtDataNote from "../../components/ui/YachtDataNote.astro";
+import { absoluteUrl } from "../../lib/site";
+import { PAGE_SIZE, isSortMode, renderCard, sortYachts } from "../../lib/yacht-listing";
+import { queryYachts } from "../../lib/yacht-query";
+
+const rawSort = Astro.url.searchParams.get("sort") ?? "";
+const sort = isSortMode(rawSort) ? rawSort : "default";
+const results = sortYachts(
+  await queryYachts({ yachtType: activeType, region: activeRegion, location: activeLocation, season: activeSeason }),
+  sort,
+  activeType,
+);
+const totalPages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+const requestedPage = parseInt(Astro.url.searchParams.get("page") ?? "1", 10);
+const page = Math.min(Math.max(Number.isFinite(requestedPage) ? requestedPage : 1, 1), totalPages);
+const cardsHtml = results.length
+  ? results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(renderCard).join("")
+  : `<p class="text-sm text-taupe col-span-full">No yachts match your filters.</p>`;
+
+function pageHref(n: number): string {
+  const params = new URLSearchParams();
+  if (activeType) params.set("yachtType", activeType);
+  if (activeRegion) params.set("region", activeRegion);
+  if (activeLocation) params.set("location", activeLocation);
+  if (activeSeason) params.set("season", activeSeason);
+  if (sort !== "default") params.set("sort", sort);
+  if (n > 1) params.set("page", String(n));
+  const qs = params.toString();
+  return qs ? `/yachts?${qs}` : "/yachts";
+}
+
+// Pages of the plain catalogue are their own canonical; filtered and sorted
+// views point to the main listing (BaseLayout's default).
+const isPlainListing = !activeType && !activeRegion && !activeSeason && sort === "default";
+const canonical = isPlainListing && page > 1 ? absoluteUrl(`/yachts?page=${page}`) : undefined;
 ---
 
 <BaseLayout
-  title="Superyachts for Charter | Sinclair Yachting"
+  title={page > 1 ? `Superyachts for Charter, Page ${page} | Sinclair Yachting` : "Superyachts for Charter | Sinclair Yachting"}
+  url={canonical}
   description="Search crewed superyachts and sailing yachts for charter worldwide — filter by region, size, guests, season and weekly rate."
 >
   <Navbar />
@@ -134,28 +168,26 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
           <!-- Anchor for "scroll to grid top" on page change -->
           <div id="fleet-top"></div>
 
-          <!-- Skeleton grid (replaced once /api/yachts.json resolves) -->
-          <div id="fleet" class="grid gap-8 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
-            {Array.from({ length: 9 }).map(() => <YachtCardSkeleton />)}
-          </div>
+          <div id="fleet" class="grid gap-8 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3" set:html={cardsHtml} />
 
-          <!-- Pagination (populated client-side; hidden until data loads) -->
+          <!-- Pagination: real links for crawlers and no-JS; the script pages in place. -->
           <nav
             id="pagination"
             class="mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-6 text-[11px] font-medium tracking-[0.2em] uppercase text-charcoal"
-            hidden
+            hidden={totalPages <= 1}
             aria-label="Yacht catalogue pagination"
           >
-            <button
+            <a
               id="page-prev"
-              type="button"
-              class="inline-flex items-center gap-2 border border-deep/20 px-3 sm:px-5 py-2.5 transition-colors duration-300 hover:bg-deep hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-charcoal disabled:cursor-not-allowed"
+              href={pageHref(Math.max(page - 1, 1))}
+              aria-disabled={page <= 1 ? "true" : "false"}
+              class="inline-flex items-center gap-2 border border-deep/20 px-3 sm:px-5 py-2.5 transition-colors duration-300 hover:bg-deep hover:text-white aria-disabled:opacity-30 aria-disabled:hover:bg-transparent aria-disabled:hover:text-charcoal aria-disabled:cursor-not-allowed"
             >
               <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path d="M15 18l-6-6 6-6" />
               </svg>
               Prev
-            </button>
+            </a>
             <span class="inline-flex items-center gap-2 text-taupe">
               <span>Page</span>
               <select
@@ -163,20 +195,21 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
                 class="num border border-deep/20 bg-transparent px-2 py-1 text-[11px] tracking-[0.05em] text-charcoal transition-colors duration-300 focus:outline-none focus:border-deep cursor-pointer"
                 aria-label="Jump to page"
               >
-                <option value="1">1</option>
+                {Array.from({ length: totalPages }, (_, i) => <option value={i + 1} selected={i + 1 === page}>{i + 1}</option>)}
               </select>
-              <span>of <span id="page-total" class="num">1</span></span>
+              <span>of <span id="page-total" class="num">{totalPages}</span></span>
             </span>
-            <button
+            <a
               id="page-next"
-              type="button"
-              class="inline-flex items-center gap-2 border border-deep/20 px-3 sm:px-5 py-2.5 transition-colors duration-300 hover:bg-deep hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-charcoal disabled:cursor-not-allowed"
+              href={pageHref(Math.min(page + 1, totalPages))}
+              aria-disabled={page >= totalPages ? "true" : "false"}
+              class="inline-flex items-center gap-2 border border-deep/20 px-3 sm:px-5 py-2.5 transition-colors duration-300 hover:bg-deep hover:text-white aria-disabled:opacity-30 aria-disabled:hover:bg-transparent aria-disabled:hover:text-charcoal aria-disabled:cursor-not-allowed"
             >
               Next
               <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path d="M9 18l6-6-6-6" />
               </svg>
-            </button>
+            </a>
           </nav>
 
           <YachtDataNote class="mt-10 text-center" />
@@ -276,28 +309,11 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
 
 <script>
   import type { YachtCard, YachtFacets } from "../../data/types/yacht";
-  import { convertCents } from "../../lib/currency";
-  import { getYachtCardImage, resolveYachtCardImage } from "../../lib/yacht-card-images";
+  import { PAGE_SIZE, isSortMode, priceInEurCents, renderCard, sortYachts, type SortMode } from "../../lib/yacht-listing";
 
   interface YachtsResponse {
     items: YachtCard[];
     facets: YachtFacets;
-  }
-
-  type SortMode =
-    | "default"
-    | "name-asc"
-    | "price-asc"
-    | "price-desc"
-    | "length-asc"
-    | "length-desc";
-
-  const SORT_MODES: readonly SortMode[] = [
-    "default", "name-asc", "price-asc", "price-desc", "length-asc", "length-desc",
-  ] as const;
-
-  function isSortMode(s: string): s is SortMode {
-    return (SORT_MODES as readonly string[]).includes(s);
   }
 
   /** Filter state emitted by YachtFilters via the `yachts:filterchange` event. */
@@ -307,119 +323,6 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
     guests: { min: number; max: number; active: boolean };
     /** Price values are in EUR (not cents) to match slider units. */
     price: { min: number; max: number; active: boolean };
-  }
-
-  const PAGE_SIZE = 36;
-  // Default ordering: these yachts lead the list (see sortYachts).
-  const CORE_MIN_WEEK_EUR = 100_000;
-  const CORE_MAX_GUESTS = 12;
-  const CURRENT_YEAR = new Date().getFullYear();
-  function formatPrice(cents: number | null | undefined, currency = "EUR"): string {
-    if (!cents) return "On Request";
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency,
-      maximumFractionDigits: 0,
-    }).format(cents / 100);
-  }
-
-  function formatLength(meters: number): string {
-    const feet = Math.round(meters * 3.28084);
-    return `${meters.toFixed(1)}m / ${feet}'`;
-  }
-
-  function escapeHtml(s: string): string {
-    return s
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-
-  function renderCard(yacht: YachtCard): string {
-    const selection = getYachtCardImage(yacht);
-    const tileImage = selection?.image ?? yacht.hero;
-    const heroUrl = resolveYachtCardImage(tileImage, 640);
-    const heroUrlHi = resolveYachtCardImage(tileImage, 1280);
-    const imageDimensions = selection ? ` width="${selection.width}" height="${selection.height}"` : "";
-    // Week-only display. Day-only yachts that clear the €15k/week eligibility
-    // gate are shown with their aggregated week price (day × 7). API only
-    // ships eligible yachts so this branch is non-empty whenever it runs.
-    const weekCents =
-      yacht.weekPricingFrom != null && yacht.weekPricingFrom > 0
-        ? yacht.weekPricingFrom
-        : yacht.dayPricingFrom != null && yacht.dayPricingFrom > 0
-          ? yacht.dayPricingFrom * 7
-          : null;
-    const priceMain = weekCents != null ? formatPrice(weekCents, yacht.currency) : "On Request";
-    const priceUnit = weekCents != null ? "/ week" : "";
-    const builder = yacht.builder || "—";
-    const name = escapeHtml(yacht.name);
-    const builderEsc = escapeHtml(builder);
-
-    return `
-<a
-  href="/yachts/${escapeHtml(yacht.slug)}"
-  class="yacht-card group flex flex-col border border-beige/60 bg-white transition-all duration-500 hover:bg-deep hover:border-deep hover:shadow-lg"
-  data-yacht-type="${escapeHtml(yacht.yachtType[0] ?? "")}"
-  data-yacht-name="${escapeHtml(yacht.name.toLowerCase())}"
-  data-yacht-builder="${escapeHtml(builder.toLowerCase())}"
-  data-yacht-length="${yacht.length}"
-  data-yacht-guests="${yacht.sleeps}"
-  data-yacht-price="${yacht.weekPricingFrom ?? yacht.dayPricingFrom ?? 0}"
->
-  <div class="yacht-card-image aspect-[3/2] shrink-0 overflow-hidden bg-cream">
-    ${heroUrl
-      ? `<img src="${escapeHtml(heroUrl)}" srcset="${escapeHtml(heroUrl)} 640w, ${escapeHtml(heroUrlHi)} 1280w" sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw" alt="${name}"${imageDimensions} class="block h-full w-full object-cover" loading="lazy" />`
-      : `<div class="aspect-[3/2] w-full bg-cream"></div>`}
-  </div>
-  <div class="flex flex-1 flex-col">
-    <div class="px-5 pt-5">
-      <h3 class="marquee-on-overflow text-xl tracking-[0.1em] uppercase text-charcoal transition-colors duration-500 group-hover:text-white" style="font-family: 'Raleway', sans-serif; font-weight: 500;">
-        <span class="marquee-track">
-          <span class="marquee-text">${name}</span>
-          <span class="marquee-text marquee-clone" aria-hidden="true">${name}</span>
-        </span>
-      </h3>
-    </div>
-    <div class="flex items-baseline justify-between gap-3 px-5 pt-1.5 pb-3">
-      <span class="marquee-on-overflow min-w-0 flex-1 text-[10px] font-medium tracking-[0.15em] uppercase text-taupe-light transition-colors duration-500 group-hover:text-white/50">
-        <span class="marquee-track">
-          <span class="marquee-text">${builderEsc}</span>
-          <span class="marquee-text marquee-clone" aria-hidden="true">${builderEsc}</span>
-        </span>
-      </span>
-      <p class="num text-sm tracking-[0.05em] text-charcoal transition-colors duration-500 group-hover:text-white whitespace-nowrap shrink-0">
-        <span
-          class="cur-price"
-          data-week-cents="${yacht.weekPricingFrom ?? ""}"
-          data-day-cents="${yacht.dayPricingFrom ?? ""}"
-          data-native="${escapeHtml(yacht.currency || "EUR")}"
-          data-unit-class="text-[10px] font-light text-taupe-light transition-colors duration-500 group-hover:text-white/60"
-        >${priceMain}${priceUnit ? `<span class="text-[10px] font-light text-taupe-light transition-colors duration-500 group-hover:text-white/60"> ${priceUnit}</span>` : ""}</span>
-      </p>
-    </div>
-    <div class="mt-auto grid grid-cols-4 gap-x-4 border-t border-beige/60 px-5 py-2.5 transition-colors duration-500 group-hover:border-white/10">
-      <div>
-        <p class="text-[8px] font-medium tracking-[0.15em] uppercase text-taupe-light transition-colors duration-500 group-hover:text-white/40">Length</p>
-        <p class="num mt-0.5 text-[11px] text-charcoal transition-colors duration-500 group-hover:text-white/80">${formatLength(yacht.length)}</p>
-      </div>
-      <div>
-        <p class="text-[8px] font-medium tracking-[0.15em] uppercase text-taupe-light transition-colors duration-500 group-hover:text-white/40">Guests</p>
-        <p class="num mt-0.5 text-[11px] text-charcoal transition-colors duration-500 group-hover:text-white/80">${yacht.sleeps || "—"}</p>
-      </div>
-      <div>
-        <p class="text-[8px] font-medium tracking-[0.15em] uppercase text-taupe-light transition-colors duration-500 group-hover:text-white/40">Year</p>
-        <p class="num mt-0.5 text-[11px] text-charcoal transition-colors duration-500 group-hover:text-white/80">${yacht.builtYear ?? "—"}</p>
-      </div>
-      <div>
-        <p class="text-[8px] font-medium tracking-[0.15em] uppercase text-taupe-light transition-colors duration-500 group-hover:text-white/40">Cabins</p>
-        <p class="num mt-0.5 text-[11px] text-charcoal transition-colors duration-500 group-hover:text-white/80">${yacht.cabins || "—"}</p>
-      </div>
-    </div>
-  </div>
-</a>`.trim();
   }
 
   // ---------------------------------------------------------------------------
@@ -446,80 +349,6 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
   let filterState: FilterState = EMPTY_FILTER;
   let sortMode: SortMode = "default";
 
-  /**
-   * EUR-equivalent price in cents for a yacht. Returns null for "On Request"
-   * yachts (no week or day price set, or ≤ 0). Conversion uses the current
-   * activeRates from currency.ts — which start at fallbacks and update once
-   * /api/fx-rates.json resolves. We deliberately do NOT re-sort when rates
-   * arrive (would shuffle cards under the user); fallback rates are within
-   * a few percent of live, so initial page-1 ordering is correct.
-   */
-  function priceInEurCents(y: YachtCard): number | null {
-    const native = y.weekPricingFrom != null && y.weekPricingFrom > 0
-      ? y.weekPricingFrom
-      : y.dayPricingFrom != null && y.dayPricingFrom > 0
-        ? y.dayPricingFrom * 7
-        : null;
-    if (native == null || native <= 0) return null;
-    return convertCents(native, y.currency, "EUR");
-  }
-
-  function compareByPrice(a: YachtCard, b: YachtCard, dir: "asc" | "desc"): number {
-    const ap = priceInEurCents(a);
-    const bp = priceInEurCents(b);
-    // "On Request" always sorts last regardless of direction.
-    if (ap == null && bp == null) return 0;
-    if (ap == null) return 1;
-    if (bp == null) return -1;
-    return dir === "asc" ? ap - bp : bp - ap;
-  }
-
-  function sortYachts(items: YachtCard[], mode: SortMode): YachtCard[] {
-    if (mode === "default") {
-      // On the broad /yachts listing, lead with the curated subset: skip
-      // boats >100m and any Sailing/Classic. Excluded boats aren't removed —
-      // they fall to later pages via pagination. Category-filtered views
-      // (?yachtType=...) keep the snapshot order untouched.
-      if (activeYachtType) return items;
-      // Core business leads: from €100,000/week and up to 12 guests (private
-      // superyacht charter). Within each group, newer yachts come first and
-      // classics rank alongside the newest (they're desirable in their own
-      // right). Yachts over 100m go last. Nothing is removed, so clients
-      // filtering for larger groups or lower budgets still find everything.
-      const core: YachtCard[] = [];
-      const eligible: YachtCard[] = [];
-      const tail: YachtCard[] = [];
-      for (const y of items) {
-        if (y.length > 100) { tail.push(y); continue; }
-        const eur = priceInEurCents(y);
-        const isCore =
-          eur != null && eur >= CORE_MIN_WEEK_EUR * 100 &&
-          Number.isFinite(y.sleeps) && y.sleeps > 0 && y.sleeps <= CORE_MAX_GUESTS;
-        (isCore ? core : eligible).push(y);
-      }
-      const rankYear = (y: YachtCard): number => {
-        const types = y.yachtType ?? [];
-        if (types.includes("Classic")) return CURRENT_YEAR;
-        return y.builtYear ?? 0;
-      };
-      // Stable sort: equal years keep the curated snapshot order.
-      const byDesirability = (list: YachtCard[]) =>
-        list.map((y, i) => ({ y, i }))
-          .sort((p, q) => rankYear(q.y) - rankYear(p.y) || p.i - q.i)
-          .map((x) => x.y);
-      return [...byDesirability(core), ...byDesirability(eligible), ...tail];
-    }
-    const out = items.slice();
-    switch (mode) {
-      case "name-asc":    out.sort((a, b) => a.name.localeCompare(b.name)); break;
-      case "price-asc":   out.sort((a, b) => compareByPrice(a, b, "asc")); break;
-      case "price-desc":  out.sort((a, b) => compareByPrice(a, b, "desc")); break;
-      case "length-asc":  out.sort((a, b) => a.length - b.length); break;
-      case "length-desc": out.sort((a, b) => b.length - a.length); break;
-    }
-    return out;
-  }
-
   function matchesFilter(y: YachtCard, f: FilterState): boolean {
     const q = f.search.trim().toLowerCase();
     if (q) {
@@ -543,16 +372,21 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
     return true;
   }
 
-  function buildUrl(): string {
+  function buildUrl(page = currentPage): string {
     const params = new URLSearchParams();
     if (activeYachtType) params.set("yachtType", activeYachtType);
     if (activeRegion) params.set("region", activeRegion);
     if (activeLocation) params.set("location", activeLocation);
     if (activeSeason) params.set("season", activeSeason);
     if (sortMode !== "default") params.set("sort", sortMode);
-    if (currentPage > 1) params.set("page", String(currentPage));
+    if (page > 1) params.set("page", String(page));
     const qs = params.toString();
     return qs ? `/yachts?${qs}` : "/yachts";
+  }
+
+  function setPageLink(link: HTMLAnchorElement, page: number, disabled: boolean): void {
+    link.setAttribute("aria-disabled", String(disabled));
+    link.href = buildUrl(disabled ? currentPage : page);
   }
 
   function syncUrl(): void {
@@ -599,8 +433,8 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
     const pagination = document.getElementById("pagination") as HTMLElement | null;
     const select = document.getElementById("page-select") as HTMLSelectElement | null;
     const totalEl = document.getElementById("page-total");
-    const prevBtn = document.getElementById("page-prev") as HTMLButtonElement | null;
-    const nextBtn = document.getElementById("page-next") as HTMLButtonElement | null;
+    const prevBtn = document.getElementById("page-prev") as HTMLAnchorElement | null;
+    const nextBtn = document.getElementById("page-next") as HTMLAnchorElement | null;
     const sortSelect = document.getElementById("yacht-sort") as HTMLSelectElement | null;
     if (!fleet) return;
 
@@ -609,7 +443,7 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
     if (sortSelect && sortSelect.value !== sortMode) sortSelect.value = sortMode;
 
     const filtered = allYachts.filter((y) => matchesFilter(y, filterState));
-    const sorted = sortYachts(filtered, sortMode);
+    const sorted = sortYachts(filtered, sortMode, activeYachtType);
     trackSearch(filtered.length);
     const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
     if (currentPage > totalPages) currentPage = totalPages;
@@ -621,7 +455,11 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
     } else {
       const start = (currentPage - 1) * PAGE_SIZE;
       const slice = sorted.slice(start, start + PAGE_SIZE);
-      fleet.innerHTML = slice.map(renderCard).join("");
+      // Leave the server-rendered cards alone when they already match.
+      const shown = [...fleet.querySelectorAll(".yacht-card")].map((c) => c.getAttribute("href")).join();
+      if (shown !== slice.map((y) => `/yachts/${y.slug}`).join()) {
+        fleet.innerHTML = slice.map(renderCard).join("");
+      }
       if (totalPages > 1) {
         pagination?.removeAttribute("hidden");
         if (select && totalPages !== renderedTotalPages) {
@@ -633,8 +471,8 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
         }
         if (select) select.value = String(currentPage);
         if (totalEl) totalEl.textContent = String(totalPages);
-        if (prevBtn) prevBtn.disabled = currentPage <= 1;
-        if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+        if (prevBtn) setPageLink(prevBtn, currentPage - 1, currentPage <= 1);
+        if (nextBtn) setPageLink(nextBtn, currentPage + 1, currentPage >= totalPages);
       } else {
         // Single-page result set — no need to show paginator.
         pagination?.setAttribute("hidden", "");
@@ -708,8 +546,8 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
     } catch (err) {
       console.error("[yachts] load failed:", err);
       const errMsg = document.getElementById("yachts-error");
-      const fleet = document.getElementById("fleet");
-      if (fleet) fleet.innerHTML = "";
+      // Keep the server-rendered cards; only say so if there are none.
+      if (document.querySelector("#fleet .yacht-card")) return;
       errMsg?.classList.remove("hidden");
     }
   }
@@ -719,8 +557,16 @@ import YachtDataNote from "../../components/ui/YachtDataNote.astro";
     const next = document.getElementById("page-next");
     const select = document.getElementById("page-select") as HTMLSelectElement | null;
 
-    prev?.addEventListener("click", () => setPage(currentPage - 1, { scroll: true }));
-    next?.addEventListener("click", () => setPage(currentPage + 1, { scroll: true }));
+    const onPageClick = (delta: number) => (e: MouseEvent) => {
+      const disabled = (e.currentTarget as HTMLElement).getAttribute("aria-disabled") === "true";
+      if (disabled) { e.preventDefault(); return; }
+      // Let the browser handle new-tab clicks, and plain links if the full list hasn't loaded.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || allYachts.length === 0) return;
+      e.preventDefault();
+      setPage(currentPage + delta, { scroll: true });
+    };
+    prev?.addEventListener("click", onPageClick(-1));
+    next?.addEventListener("click", onPageClick(1));
     select?.addEventListener("change", () => {
       const v = parseInt(select.value, 10);
       if (Number.isFinite(v) && v >= 1) setPage(v, { scroll: true });
