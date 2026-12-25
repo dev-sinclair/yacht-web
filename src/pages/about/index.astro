@@ -1,0 +1,138 @@
+---
+import { Image } from "astro:assets";
+import "../../styles/global.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/layout/Navbar.astro";
+import Footer from "../../components/layout/Footer.astro";
+import Container from "../../components/ui/Container.astro";
+import portraitImg from "../../assets/dock.jpg";
+import { SITE_URL, absoluteUrl } from "../../lib/site";
+
+const services = [
+  {
+    label: "Yacht charter",
+    href: "/charter",
+    text: "Choosing the right yacht, negotiating the terms and planning the itinerary, in the Mediterranean and worldwide.",
+  },
+  {
+    label: "Buying and selling",
+    href: "/sales",
+    text: "Introductions and advice for superyacht buyers and sellers.",
+  },
+  {
+    label: "Yacht owners",
+    href: "/charter-management",
+    text: "Independent advice, and someone to represent your interests.",
+  },
+];
+
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: absoluteUrl("/about"),
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${SITE_URL}/about#claire-sinclair`,
+    name: "Claire Sinclair",
+    jobTitle: "Founder",
+    description: "Independent yacht charter broker and founder of Sinclair Yachting, based between Palma de Mallorca and the UK.",
+    worksFor: { "@id": `${SITE_URL}/#organization` },
+    knowsAbout: ["Superyacht charter", "Mediterranean yacht charter", "Superyacht sales", "Yacht owner advisory"],
+    sameAs: ["https://www.linkedin.com/in/claire-sinclair-171519102/"],
+  },
+};
+---
+
+<BaseLayout
+  title="Claire Sinclair, Yacht Charter Broker | Sinclair Yachting"
+  description="Meet Claire Sinclair, founder of Sinclair Yachting. An independent yacht charter broker with over ten years in yachting, based between Palma and the UK."
+  structuredData={[profile]}
+>
+  <Navbar />
+
+  <main>
+    <section class="bg-warm-white pt-36 pb-16 lg:pt-44 lg:pb-24">
+      <Container>
+        <div class="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-20">
+          <div>
+            <p class="text-[11px] font-light tracking-[0.3em] uppercase text-deep-dark">Founder, Sinclair Yachting</p>
+            <h1
+              class="mt-4 text-4xl leading-[1.15] tracking-[0.12em] uppercase text-charcoal sm:text-5xl lg:text-6xl"
+              style="font-family: 'Raleway', sans-serif; font-weight: 300;"
+            >
+              Claire Sinclair
+            </h1>
+            <div class="mt-6 h-px w-10 bg-deep/40"></div>
+            <div class="mt-8 max-w-xl space-y-5 text-base leading-[1.8] text-charcoal/80">
+              <p>
+                Hello, I'm Claire. I'm an independent yacht charter broker, and I also advise on buying and selling superyachts. You'll deal with me directly, from the first call to the day you step off the yacht.
+              </p>
+              <p>
+                I've spent more than ten years in yachting, advising owners and private clients across the Mediterranean and the rest of the world. Sinclair Yachting is independent, so my advice is free from conflicts of interest.
+              </p>
+              <p>
+                I work with the leading brokerage houses internationally, which gives you access to the worldwide fleet. You also get one person who knows how you like to travel, looks after the details and keeps things discreet.
+              </p>
+              <p>I'm based between Palma de Mallorca and the UK, and I work with clients all over the world.</p>
+            </div>
+          </div>
+          <div class="relative aspect-[4/5] w-full overflow-hidden">
+            <Image
+              src={portraitImg}
+              alt=""
+              class="absolute inset-0 h-full w-full object-cover"
+              widths={[640, 960]}
+              sizes="(min-width: 1024px) 460px, 100vw"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="bg-white py-16 lg:py-24">
+      <Container>
+        <h2
+          class="text-3xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-4xl"
+          style="font-family: 'Raleway', sans-serif; font-weight: 300;"
+        >
+          How I can help
+        </h2>
+        <div class="mt-10 grid gap-10 sm:grid-cols-3">
+          {services.map((s) => (
+            <div>
+              <h3 class="text-lg tracking-[0.12em] uppercase text-charcoal" style="font-family: 'Raleway', sans-serif; font-weight: 400;">
+                <a href={s.href} class="transition-colors duration-300 hover:text-deep">{s.label}</a>
+              </h3>
+              <p class="mt-3 text-base leading-[1.7] text-taupe">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    <section class="bg-cream/40 py-16 text-center lg:py-20">
+      <Container>
+        <h2
+          class="text-3xl font-light tracking-[0.15em] uppercase text-charcoal sm:text-4xl"
+          style="font-family: 'Raleway', sans-serif; font-weight: 300;"
+        >
+          Let's talk
+        </h2>
+        <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-taupe">
+          Tell me your dates, who's coming and where you'd like to go, and I'll take it from there.
+        </p>
+        <div class="mt-8">
+          <a
+            href="/#contact"
+            class="btn-fill inline-flex items-center gap-3 border border-deep/20 px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] uppercase text-charcoal"
+          >
+            Get in touch
+          </a>
+        </div>
+      </Container>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
