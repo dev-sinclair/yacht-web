@@ -1,5 +1,6 @@
 ---
 import ConsentAnalytics from "../components/analytics/ConsentAnalytics.astro";
+import OwnVisits from "../components/analytics/OwnVisits.astro";
 import { SITE_URL, BUSINESS, absoluteUrl } from "../lib/site";
 
 interface Props {
@@ -70,6 +71,7 @@ const jsonLd = [organisation, website, ...structuredData];
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <OwnVisits />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>

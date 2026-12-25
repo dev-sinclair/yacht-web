@@ -50,6 +50,7 @@ const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined) ||
       let loaded = false;
       function loadGa(): void {
         if (loaded || !gaId) return;
+        if ((window as unknown as { syIgnoreVisits?: boolean }).syIgnoreVisits) return;
         loaded = true;
         (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = false;
         w.gtag("consent", "update", { analytics_storage: "granted" });
