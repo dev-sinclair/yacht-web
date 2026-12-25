@@ -6,6 +6,11 @@ export const prerender = false;
 // Private enquiry delivery inbox; the public-facing address remains info@.
 const TO_ADDRESS = "claire@sinclairyachting.com";
 
+// HubSpot form "Website enquiries". Submissions create or update a
+// non-marketing contact, who then appears in the "Enquiries" segment.
+const HUBSPOT_FORM_URL =
+  "https://api.hsforms.com/submissions/v3/integration/submit/6994007/ce654623-bbac-4f7b-bec8-217544bacd6f";
+
 // Same validation envelope the client form already enforces — duplicated
 // here so a curl-by-hand request can't bypass it.
 const LIMITS = { name: 80, email: 254, message: 2000 } as const;
@@ -31,6 +36,35 @@ function json(status: number, body: Record<string, unknown>): Response {
     status,
     headers: { "Content-Type": "application/json" },
   });
+}
+
+// Best effort: the enquiry email has already been sent, so a HubSpot problem is
+// logged but never shown to the visitor.
+async function addToHubSpot(name: string, email: string): Promise<void> {
+  const [firstname, ...rest] = name.split(/\s+/);
+  const fields = [
+    { objectTypeId: "0-1", name: "email", value: email },
+    { objectTypeId: "0-1", name: "firstname", value: firstname },
+  ];
+  if (rest.length) {
+    fields.push({ objectTypeId: "0-1", name: "lastname", value: rest.join(" ") });
+  }
+  try {
+    const res = await fetch(HUBSPOT_FORM_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fields,
+        context: { pageName: "Website enquiry form" },
+      }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) {
+      console.error("[api/contact] HubSpot error:", res.status, await res.text());
+    }
+  } catch (err) {
+    console.error("[api/contact] HubSpot unreachable:", err);
+  }
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -95,6 +129,8 @@ export const POST: APIRoute = async ({ request }) => {
       console.error("[api/contact] Resend error:", error);
       return json(502, { ok: false, error: "Failed to send email" });
     }
+
+    await addToHubSpot(name, email);
 
     return json(200, { ok: true, id: data?.id });
   } catch (err) {
