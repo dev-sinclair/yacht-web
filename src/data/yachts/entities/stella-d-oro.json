@@ -1,5 +1,5 @@
 {
-  "lastModified": 1761129843809,
+  "lastModified": 1798300719493,
   "uri": "c::9333019154::vessel::b68f6650-8d08-11ee-8898-310d64ea482b",
   "yachtType": [
     "Motor"
@@ -43,11 +43,11 @@
     "maxCrew": 3,
     "sleeps": 8,
     "basePort": {
-      "uri": "a::place::b0540b80-583e-11f0-b330-1b4360ce1a56",
-      "name": "D-Marin Tribunj Marina",
+      "uri": "a::place::a0201e12-b3ee-11ed-9c67-325096b39f47",
+      "name": "Trogir",
       "coordinates": {
-        "latitude": 43.75534947109751,
-        "longitude": 15.7464749967803
+        "latitude": 43.51634848,
+        "longitude": 16.2502206
       },
       "country": "Croatia"
     },
@@ -164,10 +164,10 @@
   },
   "crew": [
     {
-      "name": "GORAN ČEKO",
-      "avatar": "/media/media::image::c::9333019154::vessel::b68f6650-8d08-11ee-8898-310d64ea482b::assets::59c1c8f0-99b0-11ee-b165-43321e293344.jpeg/{imageVariant}",
+      "name": "TONI BERKET",
+      "avatar": "/media/media::image::c::9333019154::vessel::b68f6650-8d08-11ee-8898-310d64ea482b::assets::df95d850-0144-11f2-bf01-b9cebf616f2a/{imageVariant}",
       "role": "Captain",
-      "bio": "CAPTAIN GORAN ČEKO IS AN EXPERIENCED AND QUALIFIED CAPTAIN WITH OVER 10 YEARS OF EXPERIENCE IN THE YACHTING INDUSTRY. HE HOLDS AN MCA MASTER 500 GT CERTIFICATE AND HAS NAVIGATED THE WATERS OF THE MEDITERRANEAN, CARIBBEAN, AND THE ADRIATIC SEA.CAPTAIN GORAN IS DEDICATED TO ENSURING THE SAFETY OF HIS PASSENGERS AND CREW,  WHILE ALSO DELIVERING A HIGH-QUALITY YACHTING EXPERIENCE. HE IS KNOWLEDGEABLE ABOUT YACHT MAINTENANCE, GUEST RELATIONS, AND TEAM MANAGEMENT, MAKING HIM AN IDEAL LEADER FOR THE CREW OF THE MOTOR YACHT FERRETTI 731 \"STELLA D'ORO\"."
+      "bio": "CAPTAIN TONI BERKET IS AN EXPERIENCED YACHT CAPTAIN AND TECHNICAL LEADER, KNOWN FOR STAYING CALM UNDER PRESSURE AND RUNNING SMOOTH, GUEST-FOCUSED CHARTERS. HE HAS CAPTAINED PRIVATE AND CHARTER MOTOR YACHTS ACROSS THE MEDITERRANEAN AND HOLDS YACHT MASTER CATEGORY B (UP TO 500 GT) AND CATEGORY A (UP TO 100 GT) CERTIFICATIONS, WITH FULL STCW TRAINING. HANDS ON AND HIGHLY PROACTIVE, TONI IS ALSO STRONG IN MAINTENANCE PLANNING AND ONBOARD SYSTEMS, ENSURING STELLA D’ORO IS KEPT TO EXCELLENT STANDARDS THROUGHOUT THE SEASON."
     },
     {
       "name": "GORAN BONAČIĆ",
@@ -176,35 +176,31 @@
       "bio": "GORAN BONAČIĆ IS A HIGHLY MOTIVATED AND EXPERIENCED CHEF WITH 14 YEARS OF CULINARY EXPERTISE IN INTERNATIONAL AND MEDITERRANEAN CUISINE. WITH A KEEN EYE FOR DETAIL, HE PRESENTS BEAUTIFUL PLATES WHILE KEEPING THE INTEGRITY OF THE DISH INTACT. GORAN'S SKILLS INCLUDE MENU DEVELOPMENT, RECIPE CREATION, AS WELL AS WINE AND SPIRITS KNOWLEDGE. HE HAS CATERED TO VARIOUS DIETARY REQUIREMENTS SUCH AS GLUTEN-FREE, LOW-CARB, VEGAN, AND PESCATARIAN. HIS EXPERIENCE RANGES FROM LUXURY MOTOR YACHTS TO AUTHENTIC DOMESTIC RESTAURANTS, WHERE HE HAS CONSISTENTLY DELIVERED EXCEPTIONAL MEALS TO HIGH STANDARDS."
     },
     {
-      "name": "MARINA ŠEGVIĆ",
-      "avatar": "/media/media::image::c::9333019154::vessel::b68f6650-8d08-11ee-8898-310d64ea482b::assets::86774000-99b0-11ee-b165-43321e293344.jpeg/{imageVariant}",
+      "name": "LARA RAKO",
+      "avatar": "/media/media::image::c::9333019154::vessel::b68f6650-8d08-11ee-8898-310d64ea482b::assets::a44c1480-0144-11f2-bf01-b9cebf616f2a/{imageVariant}",
       "role": "Steward",
-      "bio": "MARINA IS A SKILLED CREW MEMBER WHO HAS EXPERIENCE WORKING AS A HOSTESS ON A CHARTER YACHT WHERE SHE TOOK CARE OF THE INTERIOR, COOKED AND HELPED IN MOORING THE BOAT. SHE HAS EXCELLENT COMMUNICATION AND SERVICE SKILLS AND IS A RESPONSIBLE AND AMBITIOUS PERSON. MARINA ALSO HAS EXPERIENCE DRIVING BOATS\nUP TO 7 METERS AND HAS WORKED AS A SECOND SKIPPER ON A SPEEDBOAT FOR DAY TRIPS. SHE IS CURRENTLY STUDYING AT THE UNIVERSITY DEPARTMENT OF MARINE STUDIES IN SPLIT. WITH HER POSITIVE ATTITUDE AND DEDICATION TO CLIENT SATISFACTION, SHE IS A VALUABLE ASSET TO THIS CHARTER YACHT."
+      "bio": "STEWARDESS LARA RAKO BRINGS A WARM, POLISHED HOSPITALITY STYLE TO THE INTERIOR OF STELLA D’ORO. WITH EXPERIENCE AS A MAIN HOST ON A 22M MOTOR YACHT AND A STRONG RESTAURANT BACKGROUND (BARISTA/SERVER AND WAITER ROLES, PLUS KITCHEN EXPERIENCE), SHE IS ATTENTIVE, ORGANIZED, AND NATURALLY GUEST-FOCUSED. LARA HOLDS STCW BASIC TRAINING (VI/1), AN ENG1 MEDICAL CERTIFICATE, AND A SEAMAN’S BOOK, AND IS CURRENTLY COMPLETING A BACHELOR’S DEGREE IN HOTEL MANAGEMENT AND GASTRONOMY. "
     }
   ],
   "pricing": {
     "weekPricingFrom": {
+      "currency": "EUR",
+      "price": 2800000,
+      "displayCurrency": "EUR",
+      "displayPrice": 2800000,
+      "unit": "WEEK"
+    },
+    "weekPricingTo": {
       "currency": "EUR",
       "price": 3000000,
       "displayCurrency": "EUR",
       "displayPrice": 3000000,
       "unit": "WEEK"
     },
-    "weekPricingTo": {
-      "currency": "EUR",
-      "price": 3200000,
-      "displayCurrency": "EUR",
-      "displayPrice": 3200000,
-      "unit": "WEEK"
-    },
     "pricingInfo": [
       {
         "name": "Low Season",
         "effectiveDates": [
-          {
-            "from": "2026-01-01T00:00:00.000Z",
-            "to": "2026-06-30T23:59:59.999Z"
-          },
           {
             "from": "2027-01-01T00:00:00.000Z",
             "to": "2027-06-30T23:59:59.999Z"
@@ -214,35 +210,50 @@
             "to": "2028-06-30T23:59:59.999Z"
           },
           {
-            "from": "2026-09-01T00:00:00.000Z",
-            "to": "2026-12-31T23:59:59.999Z"
+            "from": "2029-01-01T00:00:00.000Z",
+            "to": "2029-06-30T23:59:59.999Z"
           },
           {
-            "from": "2027-09-01T00:00:00.000Z",
+            "from": "2026-12-31T00:00:00.000Z",
             "to": "2027-12-31T23:59:59.999Z"
           },
           {
-            "from": "2028-09-01T00:00:00.000Z",
+            "from": "2027-12-31T00:00:00.000Z",
             "to": "2028-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-12-31T00:00:00.000Z",
+            "to": "2029-12-31T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
           "inputAmountTaxed": "EXCLUSIVE",
-          "subTotal": 3000000,
-          "totalTax": 0,
-          "total": 3000000,
+          "subTotal": 3780000,
+          "totalTax": 364000,
+          "total": 4144000,
           "lineItems": [
             {
               "item": "Charter Fee",
               "conditions": "VAT & APA Excluded",
               "quantity": 1,
-              "unitPrice": 3000000,
-              "amount": 3000000
+              "unitPrice": 2800000,
+              "amount": 2800000,
+              "taxRate": {
+                "label": "VAT",
+                "value": 0.13
+              }
+            },
+            {
+              "item": "APA",
+              "conditions": "",
+              "quantity": 0.35,
+              "unitPrice": 2800000,
+              "amount": 979999.9999999999
             }
           ],
           "note": "",
-          "charterFee": 3000000,
+          "charterFee": 2800000,
           "unit": "WEEK"
         },
         "inclusionZones": [
@@ -306,16 +317,16 @@
         "pricing": {
           "currency": "EUR",
           "inputAmountTaxed": "EXCLUSIVE",
-          "subTotal": 4320000,
-          "totalTax": 416000,
-          "total": 4736000,
+          "subTotal": 4050000,
+          "totalTax": 390000,
+          "total": 4440000,
           "lineItems": [
             {
               "item": "Charter Fee",
               "conditions": "VAT & APA Excluded",
               "quantity": 1,
-              "unitPrice": 3200000,
-              "amount": 3200000,
+              "unitPrice": 3000000,
+              "amount": 3000000,
               "taxRate": {
                 "label": "VAT",
                 "value": 0.13
@@ -325,11 +336,11 @@
               "item": "APA",
               "conditions": "",
               "quantity": 0.35,
-              "unitPrice": 3200000,
-              "amount": 1120000
+              "unitPrice": 3000000,
+              "amount": 1050000
             }
           ],
-          "charterFee": 3200000,
+          "charterFee": 3000000,
           "unit": "WEEK"
         },
         "inclusionZones": [
