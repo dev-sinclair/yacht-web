@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { Resend } from "resend";
+import { canReceiveMail } from "../../lib/email-domain";
 import { junkReasons } from "../../lib/enquiry-filter";
 
 export const prerender = false;
@@ -106,6 +107,9 @@ export const POST: APIRoute = async ({ request }) => {
     trap: payload.subject,
     elapsedMs: payload.elapsedMs,
   });
+  if (!(await canReceiveMail(email))) {
+    reasons.push("the email address can't receive mail");
+  }
   const isJunk = reasons.length > 0;
   const junkNote = `Marked as possible junk because ${reasons.join("; ")}.`;
 
