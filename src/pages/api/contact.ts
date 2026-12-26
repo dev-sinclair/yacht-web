@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { Resend } from "resend";
+import { junkReasons } from "../../lib/enquiry-filter";
 
 export const prerender = false;
 
@@ -20,6 +21,8 @@ interface ContactPayload {
   name?: unknown;
   email?: unknown;
   message?: unknown;
+  subject?: unknown;
+  elapsedMs?: unknown;
 }
 
 function escapeHtml(s: string): string {
@@ -96,6 +99,16 @@ export const POST: APIRoute = async ({ request }) => {
     return json(400, { ok: false, error: "Invalid message" });
   }
 
+  const reasons = junkReasons({
+    name,
+    email,
+    message,
+    trap: payload.subject,
+    elapsedMs: payload.elapsedMs,
+  });
+  const isJunk = reasons.length > 0;
+  const junkNote = `Marked as possible junk because ${reasons.join("; ")}.`;
+
   // Resend requires the from-address domain to be verified in their dashboard.
   // Falls back to onboarding@resend.dev so the route still works pre-verification —
   // production deployments should set RESEND_FROM to a verified address.
@@ -109,19 +122,23 @@ export const POST: APIRoute = async ({ request }) => {
       from,
       to: TO_ADDRESS,
       replyTo: email,
-      subject: `Yacht inquiry from ${name}`,
+      subject: isJunk
+        ? `Possible junk website enquiry from ${name}`
+        : `Yacht inquiry from ${name}`,
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
         "",
         "Message:",
         message,
+        ...(isJunk ? ["", junkNote] : []),
       ].join("\n"),
       html: [
         `<p><strong>Name:</strong> ${escapeHtml(name)}</p>`,
         `<p><strong>Email:</strong> ${escapeHtml(email)}</p>`,
         `<p><strong>Message:</strong></p>`,
         `<p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`,
+        ...(isJunk ? [`<p><em>${escapeHtml(junkNote)}</em></p>`] : []),
       ].join(""),
     });
 
@@ -130,7 +147,7 @@ export const POST: APIRoute = async ({ request }) => {
       return json(502, { ok: false, error: "Failed to send email" });
     }
 
-    await addToHubSpot(name, email);
+    if (!isJunk) await addToHubSpot(name, email);
 
     return json(200, { ok: true, id: data?.id });
   } catch (err) {
