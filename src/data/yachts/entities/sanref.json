@@ -1,10 +1,10 @@
 {
-  "lastModified": 1783007096551,
+  "lastModified": 1798530562387,
   "uri": "c::7819256863::vessel::d5cc239b-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Motor"
   ],
-  "description": "Operating Area: Aegean to Mediterrenan Turkish Coast (Bodrum, Bozburun, Marmaris, Göcek, Fethiye, Kekova), South and North Dodecanese Greek Islands\n\nBuilt in 2007, Sanref  is a Falcon 115, luxury Motor Yacht, offering a wealth of spacious living areas and fabulous amenities, you’ll be in for a treat from the moment you step on board.\n\nSanref offers guest accommodation for up to 12 guests in 5suites comprising a master suite and si2 VIP cabins and 2 Twin +Bunk bed cabins. Additionally, there is a staff cabin on board. A crew of 6 members , who specialize in creating exceptional charters, are on hand to provide guests with a yacht charter vacation to remember.\n\nCruising Area: Aegean to Mediterranean Turkish Coast (Bodrum, Bozburun, Marmaris, Göcek, Fethiye, Kekova), South and North Dodecanese Islands.",
+  "description": "Operating Area: Aegean to Mediterrenan Turkish Coast (Bodrum, Bozburun, Marmaris, Göcek, Fethiye, Kekova), South and North Dodecanese Greek Islands\n\nBuilt in 2007, Sanref  is a Falcon 115, luxury Motor Yacht, offering a wealth of spacious living areas and fabulous amenities, you’ll be in for a treat from the moment you step on board.\n\nSanref offers guest accommodation for up to 12 guests in 5 suites comprising a master suite and 2 VIP cabins and 2 Twin+Bunk bed cabins. Additionally, there is a staff cabin on board. A crew of 5-6 members , who specialize in creating exceptional charters, are on hand to provide guests with a yacht charter vacation to remember.\n\nCruising Area: Aegean to Mediterranean Turkish Coast (Bodrum, Bozburun, Marmaris, Göcek, Fethiye, Kekova), South and North Dodecanese Islands.",
   "blueprint": {
     "name": "SANREF",
     "images": [
@@ -81,9 +81,9 @@
     "cruisingCapacity": 0,
     "staticCapacity": 0,
     "builtYear": 2006,
-    "refitYear": 2022,
-    "topSpeed": "",
-    "cruiseSpeed": 0,
+    "refitYear": 2025,
+    "topSpeed": 23,
+    "cruiseSpeed": 15,
     "fuelCapacity": 0,
     "cabinLayout": [
       {
@@ -100,7 +100,7 @@
       }
     ],
     "cabins": 5,
-    "bathrooms": 0,
+    "bathrooms": 6,
     "length": 35,
     "beam": 6.8,
     "draft": 3.3,
@@ -141,9 +141,6 @@
     ],
     "toys": [
       {
-        "label": "Jet-Ski"
-      },
-      {
         "label": "Paddleboard"
       },
       {
@@ -161,78 +158,46 @@
   },
   "crew": [],
   "pricing": {
-    "weekPricingFrom": {
+    "dayPricingFrom": {
       "currency": "EUR",
-      "price": 4200000,
+      "price": 600000,
       "displayCurrency": "EUR",
-      "displayPrice": 4200000,
-      "unit": "WEEK"
+      "displayPrice": 600000,
+      "unit": "DAY"
     },
-    "weekPricingTo": {
+    "dayPricingTo": {
       "currency": "EUR",
-      "price": 5600000,
+      "price": 800000,
       "displayCurrency": "EUR",
-      "displayPrice": 5600000,
-      "unit": "WEEK"
+      "displayPrice": 800000,
+      "unit": "DAY"
     },
     "pricingInfo": [
       {
-        "name": "Off-Season Term Charter",
+        "name": "Low-Season",
         "effectiveDates": [
-          {
-            "from": "2025-04-01T00:00:00.000Z",
-            "to": "2025-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2026-04-01T00:00:00.000Z",
-            "to": "2026-05-31T23:59:59.999Z"
-          },
           {
             "from": "2027-04-01T00:00:00.000Z",
             "to": "2027-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2025-10-01T00:00:00.000Z",
-            "to": "2025-11-30T23:59:59.999Z"
-          },
-          {
-            "from": "2026-10-01T00:00:00.000Z",
-            "to": "2026-11-30T23:59:59.999Z"
           },
           {
             "from": "2027-10-01T00:00:00.000Z",
             "to": "2027-11-30T23:59:59.999Z"
-          },
-          {
-            "from": "2026-04-01T00:00:00.000Z",
-            "to": "2026-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2027-04-01T00:00:00.000Z",
-            "to": "2027-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2028-04-01T00:00:00.000Z",
-            "to": "2028-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2026-10-01T00:00:00.000Z",
-            "to": "2026-11-30T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 4200000,
+          "charterFee": 600000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 4200000,
-              "amount": 4200000,
-              "conditions": "Weekly ",
+              "unitPrice": 600000,
+              "amount": 600000,
+              "conditions": "Minimum 3 Days ",
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
@@ -242,13 +207,13 @@
               "item": "APA",
               "conditions": "",
               "quantity": 0.3,
-              "unitPrice": 1260000,
-              "amount": 378000
+              "unitPrice": 600000,
+              "amount": 180000
             }
           ],
-          "total": 5418000,
-          "subTotal": 4578000,
-          "totalTax": 840000
+          "total": 900000,
+          "subTotal": 780000,
+          "totalTax": 120000
         },
         "inclusionZones": [
           {
@@ -328,70 +293,30 @@
         "petsAllowed": false
       },
       {
-        "name": "Low Season Term Charter",
+        "name": "Mid-Season",
         "effectiveDates": [
           {
-            "from": "2025-06-01T00:00:00.000Z",
-            "to": "2025-06-30T23:59:59.999Z"
-          },
-          {
-            "from": "2026-06-01T00:00:00.000Z",
-            "to": "2026-06-30T23:59:59.999Z"
-          },
-          {
             "from": "2027-06-01T00:00:00.000Z",
             "to": "2027-06-30T23:59:59.999Z"
           },
           {
-            "from": "2025-09-01T00:00:00.000Z",
-            "to": "2025-09-30T23:59:59.999Z"
-          },
-          {
-            "from": "2026-09-01T00:00:00.000Z",
-            "to": "2026-09-30T23:59:59.999Z"
-          },
-          {
             "from": "2027-09-01T00:00:00.000Z",
             "to": "2027-09-30T23:59:59.999Z"
-          },
-          {
-            "from": "2026-06-01T00:00:00.000Z",
-            "to": "2026-06-30T23:59:59.999Z"
-          },
-          {
-            "from": "2027-06-01T00:00:00.000Z",
-            "to": "2027-06-30T23:59:59.999Z"
-          },
-          {
-            "from": "2028-06-01T00:00:00.000Z",
-            "to": "2028-06-30T23:59:59.999Z"
-          },
-          {
-            "from": "2026-09-01T00:00:00.000Z",
-            "to": "2026-09-30T23:59:59.999Z"
-          },
-          {
-            "from": "2027-09-01T00:00:00.000Z",
-            "to": "2027-09-30T23:59:59.999Z"
-          },
-          {
-            "from": "2028-09-01T00:00:00.000Z",
-            "to": "2028-09-30T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 4900000,
+          "charterFee": 700000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 4900000,
-              "amount": 4900000,
-              "conditions": "Weekly",
+              "unitPrice": 700000,
+              "amount": 700000,
+              "conditions": "Minimum 3 Days",
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
@@ -405,9 +330,9 @@
               "amount": 210000
             }
           ],
-          "total": 6090000,
-          "subTotal": 5110000,
-          "totalTax": 980000
+          "total": 1050000,
+          "subTotal": 910000,
+          "totalTax": 140000
         },
         "inclusionZones": [
           {
@@ -487,38 +412,26 @@
         "petsAllowed": false
       },
       {
-        "name": "High Season Term Charter",
+        "name": "High-Season",
         "effectiveDates": [
-          {
-            "from": "2025-07-01T00:00:00.000Z",
-            "to": "2025-08-31T23:59:59.999Z"
-          },
-          {
-            "from": "2026-07-01T00:00:00.000Z",
-            "to": "2026-08-31T23:59:59.999Z"
-          },
           {
             "from": "2027-07-01T00:00:00.000Z",
             "to": "2027-08-31T23:59:59.999Z"
-          },
-          {
-            "from": "2026-07-01T00:00:00.000Z",
-            "to": "2026-08-31T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 5600000,
+          "charterFee": 800000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 5600000,
-              "amount": 5600000,
-              "conditions": "Weekly",
+              "unitPrice": 800000,
+              "amount": 800000,
+              "conditions": "Minimum 3 Days",
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
@@ -528,13 +441,13 @@
               "item": "APA",
               "conditions": "",
               "quantity": 0.3,
-              "unitPrice": 1680000,
-              "amount": 504000
+              "unitPrice": 800000,
+              "amount": 240000
             }
           ],
-          "total": 7224000,
-          "subTotal": 6104000,
-          "totalTax": 1120000
+          "total": 1200000,
+          "subTotal": 1040000,
+          "totalTax": 160000
         },
         "inclusionZones": [
           {

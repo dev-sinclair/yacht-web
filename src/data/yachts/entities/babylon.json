@@ -1,5 +1,5 @@
 {
-  "lastModified": 1789464413386,
+  "lastModified": 1798529710544,
   "uri": "c::7819256863::vessel::d5cbfb8a-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Gulet",
@@ -174,66 +174,71 @@
   },
   "crew": [],
   "pricing": {
-    "weekPricingFrom": {
+    "dayPricingFrom": {
       "currency": "EUR",
-      "price": 2800000,
+      "price": 400000,
       "displayCurrency": "EUR",
-      "displayPrice": 2800000,
-      "unit": "WEEK"
+      "displayPrice": 400000,
+      "unit": "DAY"
     },
-    "weekPricingTo": {
+    "dayPricingTo": {
       "currency": "EUR",
-      "price": 3850000,
+      "price": 550000,
       "displayCurrency": "EUR",
-      "displayPrice": 3850000,
-      "unit": "WEEK"
+      "displayPrice": 550000,
+      "unit": "DAY"
     },
     "pricingInfo": [
       {
-        "name": "Off-Season",
+        "name": "Low-Season",
         "effectiveDates": [
           {
-            "from": "2026-04-01T00:00:00.000Z",
-            "to": "2026-05-31T23:59:59.999Z"
+            "from": "2027-04-01T00:00:00.000Z",
+            "to": "2027-05-31T23:59:59.999Z"
           },
           {
-            "from": "2026-10-01T00:00:00.000Z",
-            "to": "2026-11-30T23:59:59.999Z"
+            "from": "2028-04-01T00:00:00.000Z",
+            "to": "2028-05-31T23:59:59.999Z"
+          },
+          {
+            "from": "2029-04-01T00:00:00.000Z",
+            "to": "2029-05-31T23:59:59.999Z"
+          },
+          {
+            "from": "2027-10-01T00:00:00.000Z",
+            "to": "2027-11-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-10-01T00:00:00.000Z",
+            "to": "2028-11-30T23:59:59.999Z"
+          },
+          {
+            "from": "2029-10-01T00:00:00.000Z",
+            "to": "2029-11-30T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 2800000,
+          "charterFee": 400000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 2800000,
-              "amount": 2800000,
+              "unitPrice": 400000,
+              "amount": 400000,
               "conditions": "",
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
               }
-            },
-            {
-              "item": "APA",
-              "conditions": "",
-              "quantity": 1,
-              "unitPrice": 840000,
-              "amount": 840000,
-              "taxRate": {
-                "label": "VAT",
-                "value": 0
-              }
             }
           ],
-          "total": 4200000,
-          "subTotal": 3640000,
-          "totalTax": 560000
+          "total": 480000,
+          "subTotal": 400000,
+          "totalTax": 80000
         },
         "inclusionZones": [
           {
@@ -313,46 +318,39 @@
         "petsAllowed": false
       },
       {
-        "name": "Low-Season",
+        "name": "Mid-Season",
         "effectiveDates": [
           {
-            "from": "2026-06-01T00:00:00.000Z",
-            "to": "2026-06-30T23:59:59.999Z"
+            "from": "2027-06-01T00:00:00.000Z",
+            "to": "2027-06-30T23:59:59.999Z"
           },
           {
-            "from": "2026-09-01T00:00:00.000Z",
-            "to": "2026-09-30T23:59:59.999Z"
+            "from": "2026-09-30T00:00:00.000Z",
+            "to": "2027-09-30T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 3150000,
+          "charterFee": 450000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 3150000,
-              "amount": 3150000,
+              "unitPrice": 450000,
+              "amount": 450000,
               "conditions": "",
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
               }
-            },
-            {
-              "item": "APA",
-              "conditions": "",
-              "quantity": 0.3,
-              "unitPrice": 945000,
-              "amount": 283500
             }
           ],
-          "total": 4063500,
-          "subTotal": 3433500,
-          "totalTax": 630000
+          "total": 540000,
+          "subTotal": 450000,
+          "totalTax": 90000
         },
         "inclusionZones": [
           {
@@ -435,43 +433,32 @@
         "name": "High-Season",
         "effectiveDates": [
           {
-            "from": "2026-07-01T00:00:00.000Z",
-            "to": "2026-08-31T23:59:59.999Z"
+            "from": "2027-07-01T00:00:00.000Z",
+            "to": "2027-08-31T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 3850000,
+          "charterFee": 550000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 3850000,
-              "amount": 3850000,
+              "unitPrice": 550000,
+              "amount": 550000,
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
               },
               "conditions": ""
-            },
-            {
-              "item": "APA",
-              "conditions": "",
-              "quantity": 0.3,
-              "unitPrice": 1155000,
-              "amount": 346500,
-              "taxRate": {
-                "label": "VAT",
-                "value": 0
-              }
             }
           ],
-          "total": 4966500,
-          "subTotal": 4196500,
-          "totalTax": 770000
+          "total": 660000,
+          "subTotal": 550000,
+          "totalTax": 110000
         },
         "inclusionZones": [
           {

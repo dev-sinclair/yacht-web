@@ -1,5 +1,5 @@
 {
-  "lastModified": 1783528698959,
+  "lastModified": 1798531208442,
   "uri": "c::7819256863::vessel::e0c4b530-d516-11f0-b973-071e2633a35d",
   "yachtType": [
     "Motor"
@@ -113,9 +113,9 @@
   "pricing": {
     "dayPricingFrom": {
       "currency": "EUR",
-      "price": 375000,
+      "price": 300000,
       "displayCurrency": "EUR",
-      "displayPrice": 375000,
+      "displayPrice": 300000,
       "unit": "DAY"
     },
     "dayPricingTo": {
@@ -125,35 +125,13 @@
       "displayPrice": 375000,
       "unit": "DAY"
     },
-    "weekPricingFrom": {
-      "currency": "EUR",
-      "price": 2625000,
-      "displayCurrency": "EUR",
-      "displayPrice": 2625000,
-      "unit": "WEEK"
-    },
-    "weekPricingTo": {
-      "currency": "EUR",
-      "price": 2625000,
-      "displayCurrency": "EUR",
-      "displayPrice": 2625000,
-      "unit": "WEEK"
-    },
     "pricingInfo": [
       {
-        "name": "Daily Price",
+        "name": "Daily Charter (10:00-17:00)",
         "effectiveDates": [
           {
-            "from": "2025-01-01T00:00:00.000Z",
-            "to": "2025-12-31T23:59:59.999Z"
-          },
-          {
-            "from": "2026-01-01T00:00:00.000Z",
-            "to": "2026-12-31T23:59:59.999Z"
-          },
-          {
-            "from": "2027-01-01T00:00:00.000Z",
-            "to": "2027-12-31T23:59:59.999Z"
+            "from": "2027-04-01T00:00:00.000Z",
+            "to": "2027-11-30T23:59:59.999Z"
           }
         ],
         "pricing": {
@@ -168,7 +146,7 @@
               "quantity": 1,
               "unitPrice": 375000,
               "amount": 375000,
-              "conditions": "VAT & APA Excluded",
+              "conditions": "10:00-17:00",
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
@@ -257,24 +235,20 @@
         "petsAllowed": false
       },
       {
-        "name": "Short-Term/Daily Rate",
+        "name": "Low-Season",
         "effectiveDates": [
           {
-            "from": "2025-01-01T00:00:00.000Z",
-            "to": "2025-12-31T23:59:59.999Z"
+            "from": "2025-04-01T00:00:00.000Z",
+            "to": "2027-05-31T23:59:59.999Z"
           },
           {
-            "from": "2026-01-01T00:00:00.000Z",
-            "to": "2026-12-31T23:59:59.999Z"
-          },
-          {
-            "from": "2027-01-01T00:00:00.000Z",
-            "to": "2027-12-31T23:59:59.999Z"
+            "from": "2027-10-01T00:00:00.000Z",
+            "to": "2027-11-30T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 375000,
+          "charterFee": 300000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
           "unit": "DAY",
@@ -282,9 +256,9 @@
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 375000,
-              "amount": 375000,
-              "conditions": "VAT & APA Excluded",
+              "unitPrice": 300000,
+              "amount": 300000,
+              "conditions": "Maximum 3 Nights",
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
@@ -294,13 +268,13 @@
               "item": "APA",
               "conditions": "",
               "quantity": 0.3,
-              "unitPrice": 375000,
-              "amount": 112500
+              "unitPrice": 300000,
+              "amount": 90000
             }
           ],
-          "total": 562500,
-          "subTotal": 487500,
-          "totalTax": 75000
+          "total": 450000,
+          "subTotal": 390000,
+          "totalTax": 60000
         },
         "inclusionZones": [
           {
@@ -335,25 +309,6 @@
               30.83036652274312,
               36.18826175308399,
               43.82670502377162
-            ]
-          },
-          {
-            "label": "Greece",
-            "type": "Sovereign country",
-            "category": [
-              "Europe",
-              "Southern Europe",
-              "Greece"
-            ],
-            "coordinates": [
-              24.208266084703272,
-              38.07874263978093
-            ],
-            "bbox": [
-              19.333190917968754,
-              34.337078172828036,
-              28.475189208984375,
-              41.44066745847661
             ]
           },
           {
@@ -380,34 +335,30 @@
         "petsAllowed": false
       },
       {
-        "name": "Weekly Price",
+        "name": "Mid-Season",
         "effectiveDates": [
           {
-            "from": "2025-01-01T00:00:00.000Z",
-            "to": "2025-12-31T23:59:59.999Z"
+            "from": "2027-06-01T00:00:00.000Z",
+            "to": "2027-06-30T23:59:59.999Z"
           },
           {
-            "from": "2026-01-01T00:00:00.000Z",
-            "to": "2026-12-31T23:59:59.999Z"
-          },
-          {
-            "from": "2027-01-01T00:00:00.000Z",
-            "to": "2027-12-31T23:59:59.999Z"
+            "from": "2027-09-01T00:00:00.000Z",
+            "to": "2027-09-30T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 2625000,
+          "charterFee": 350000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 2625000,
-              "amount": 2625000,
-              "conditions": "VAT & APA Excluded",
+              "unitPrice": 350000,
+              "amount": 350000,
+              "conditions": "",
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
@@ -417,15 +368,34 @@
               "item": "APA",
               "conditions": "",
               "quantity": 0.3,
-              "unitPrice": 2625000,
-              "amount": 787500
+              "unitPrice": 350000,
+              "amount": 105000
             }
           ],
-          "total": 3937500,
-          "subTotal": 3412500,
-          "totalTax": 525000
+          "total": 525000,
+          "subTotal": 455000,
+          "totalTax": 70000
         },
         "inclusionZones": [
+          {
+            "label": "Turkey",
+            "type": "Sovereign country",
+            "category": [
+              "Asia",
+              "Western Asia",
+              "Turkey"
+            ],
+            "coordinates": [
+              34.22296144950354,
+              38.99754168989646
+            ],
+            "bbox": [
+              25.61737060546875,
+              35.86011779983257,
+              43.24218750000001,
+              42.08485046623532
+            ]
+          },
           {
             "label": "Aegean Sea",
             "type": "Custom Area",
@@ -459,26 +429,46 @@
               36.18826175308399,
               43.82670502377162
             ]
-          },
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "High-Season",
+        "effectiveDates": [
           {
-            "label": "Greece",
-            "type": "Sovereign country",
-            "category": [
-              "Europe",
-              "Southern Europe",
-              "Greece"
-            ],
-            "coordinates": [
-              24.208266084703272,
-              38.07874263978093
-            ],
-            "bbox": [
-              19.333190917968754,
-              34.337078172828036,
-              28.475189208984375,
-              41.44066745847661
-            ]
-          },
+            "from": "2027-07-01T00:00:00.000Z",
+            "to": "2027-08-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 375000,
+          "inputAmountTaxed": "EXCLUSIVE",
+          "note": "",
+          "unit": "DAY",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 375000,
+              "amount": 375000,
+              "conditions": ""
+            },
+            {
+              "item": "APA",
+              "conditions": "",
+              "quantity": 0.3,
+              "unitPrice": 375000,
+              "amount": 112500
+            }
+          ],
+          "total": 487500,
+          "subTotal": 487500,
+          "totalTax": 0
+        },
+        "inclusionZones": [
           {
             "label": "Turkey",
             "type": "Sovereign country",
@@ -496,6 +486,40 @@
               35.86011779983257,
               43.24218750000001,
               42.08485046623532
+            ]
+          },
+          {
+            "label": "Aegean Sea",
+            "type": "Custom Area",
+            "category": [
+              "Aegean Sea"
+            ],
+            "coordinates": [
+              25.17433827229007,
+              38.821119014422294
+            ],
+            "bbox": [
+              22.569093051857664,
+              36.51149262139869,
+              28.2422868181564,
+              40.99460399023168
+            ]
+          },
+          {
+            "label": "Mediterranean Sea",
+            "type": "Custom Area",
+            "category": [
+              "Mediterranean Sea"
+            ],
+            "coordinates": [
+              17.891338226172916,
+              35.763473470161784
+            ],
+            "bbox": [
+              -2.0911329817696185,
+              30.83036652274312,
+              36.18826175308399,
+              43.82670502377162
             ]
           }
         ],

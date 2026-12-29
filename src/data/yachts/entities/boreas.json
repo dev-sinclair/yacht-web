@@ -1,11 +1,11 @@
 {
-  "lastModified": 1789464643576,
+  "lastModified": 1798529677716,
   "uri": "c::7819256863::vessel::ece51d30-7719-11ee-8795-3b423882fcc9",
   "yachtType": [
     "Gulet",
     "Sailing"
   ],
-  "description": "Please note that Boreas is operating the tours in 2026 in Friday-Friday basis.\n\nOperating Area: Aegean to Mediterrenan Turkish Coast (Bodrum, Bozburun, Marmaris, Göcek, Fethiye, Kekova), South and North Dodecanese Greek Islands\n\nBoreas is a 43m luxury gulet yacht for charter in Turkey & Greece. Boreas can accommodate up to 36 passengers in 16 cabins, including 6 Superior Double, 6 Superior Triple, 2 Superior Double and 2 Doubles. She provides a once-in-a-lifetime experience on a beautifully constructed modern gulet for  families or multiple small parties. She can accommodate up to 6 crew members onboard to ensure a relaxing luxury yacht experience. The team provides five-star personalised service, privacy, and flexibility to ensure that your trip is the best it can be.\nShe provides timeless styling, lovely furnishings, and comfy seating throughout to create an attractive and welcoming environment. Boreas  outstanding leisure and water recreation facilities make her the ideal charter boat for entertaining family and friends.",
+  "description": "Please note that Boreas is operating the tours in 2027 in Friday-Friday basis.\n\nOperating Area: Aegean to Mediterrenan Turkish Coast (Bodrum, Bozburun, Marmaris, Göcek, Fethiye, Kekova), South and North Dodecanese Greek Islands\n\nBoreas is a 43m luxury gulet yacht for charter in Turkey & Greece. Boreas can accommodate up to 36 passengers in 16 cabins, including 6 Superior Double, 6 Superior Triple, 2 Superior Double and 2 Doubles. She provides a once-in-a-lifetime experience on a beautifully constructed modern gulet for  families or multiple small parties. She can accommodate up to 6 crew members onboard to ensure a relaxing luxury yacht experience. The team provides five-star personalised service, privacy, and flexibility to ensure that your trip is the best it can be.\nShe provides timeless styling, lovely furnishings, and comfy seating throughout to create an attractive and welcoming environment. Boreas  outstanding leisure and water recreation facilities make her the ideal charter boat for entertaining family and friends.",
   "blueprint": {
     "name": "BOREAS",
     "images": [
@@ -165,45 +165,45 @@
   },
   "crew": [],
   "pricing": {
-    "weekPricingFrom": {
+    "dayPricingFrom": {
       "currency": "EUR",
-      "price": 3850000,
+      "price": 550000,
       "displayCurrency": "EUR",
-      "displayPrice": 3850000,
-      "unit": "WEEK"
+      "displayPrice": 550000,
+      "unit": "DAY"
     },
-    "weekPricingTo": {
+    "dayPricingTo": {
       "currency": "EUR",
-      "price": 4550000,
+      "price": 700000,
       "displayCurrency": "EUR",
-      "displayPrice": 4550000,
-      "unit": "WEEK"
+      "displayPrice": 700000,
+      "unit": "DAY"
     },
     "pricingInfo": [
       {
-        "name": "Off-Season",
+        "name": "Low-Season",
         "effectiveDates": [
           {
-            "from": "2026-04-01T00:00:00.000Z",
-            "to": "2026-05-31T23:59:59.999Z"
+            "from": "2027-04-01T00:00:00.000Z",
+            "to": "2027-05-31T23:59:59.999Z"
           },
           {
             "from": "2026-10-01T00:00:00.000Z",
-            "to": "2026-11-30T23:59:59.999Z"
+            "to": "2027-10-31T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 3850000,
+          "charterFee": 550000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 3850000,
-              "amount": 3850000,
+              "unitPrice": 550000,
+              "amount": 550000,
               "conditions": "",
               "taxRate": {
                 "label": "VAT",
@@ -211,9 +211,9 @@
               }
             }
           ],
-          "total": 4620000,
-          "subTotal": 3850000,
-          "totalTax": 770000
+          "total": 660000,
+          "subTotal": 550000,
+          "totalTax": 110000
         },
         "inclusionZones": [
           {
@@ -276,29 +276,45 @@
         "petsAllowed": false
       },
       {
-        "name": "Low-Season",
+        "name": "Mid-Season",
         "effectiveDates": [
           {
-            "from": "2026-06-01T00:00:00.000Z",
-            "to": "2026-06-30T23:59:59.999Z"
+            "from": "2027-06-01T00:00:00.000Z",
+            "to": "2027-06-30T23:59:59.999Z"
           },
           {
-            "from": "2026-09-01T00:00:00.000Z",
-            "to": "2026-09-30T23:59:59.999Z"
+            "from": "2028-06-01T00:00:00.000Z",
+            "to": "2028-06-30T23:59:59.999Z"
+          },
+          {
+            "from": "2029-06-01T00:00:00.000Z",
+            "to": "2029-06-30T23:59:59.999Z"
+          },
+          {
+            "from": "2027-09-01T00:00:00.000Z",
+            "to": "2027-09-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-09-01T00:00:00.000Z",
+            "to": "2028-09-30T23:59:59.999Z"
+          },
+          {
+            "from": "2029-09-01T00:00:00.000Z",
+            "to": "2029-09-30T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 4200000,
+          "charterFee": 600000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 4200000,
-              "amount": 4200000,
+              "unitPrice": 600000,
+              "amount": 600000,
               "conditions": "",
               "taxRate": {
                 "label": "VAT",
@@ -306,9 +322,9 @@
               }
             }
           ],
-          "total": 5040000,
-          "subTotal": 4200000,
-          "totalTax": 840000
+          "total": 720000,
+          "subTotal": 600000,
+          "totalTax": 120000
         },
         "inclusionZones": [
           {
@@ -374,22 +390,22 @@
         "name": "July/August",
         "effectiveDates": [
           {
-            "from": "2026-07-01T00:00:00.000Z",
-            "to": "2026-08-31T23:59:59.999Z"
+            "from": "2027-07-01T00:00:00.000Z",
+            "to": "2027-08-31T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 4550000,
+          "charterFee": 700000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 4550000,
-              "amount": 4550000,
+              "unitPrice": 700000,
+              "amount": 700000,
               "conditions": "",
               "taxRate": {
                 "label": "VAT",
@@ -397,9 +413,9 @@
               }
             }
           ],
-          "total": 5460000,
-          "subTotal": 4550000,
-          "totalTax": 910000
+          "total": 840000,
+          "subTotal": 700000,
+          "totalTax": 140000
         },
         "inclusionZones": [
           {

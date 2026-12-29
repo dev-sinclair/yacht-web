@@ -1,5 +1,5 @@
 {
-  "lastModified": 1794220101577,
+  "lastModified": 1798529614858,
   "uri": "c::7819256863::vessel::d5cbfb09-fe8c-11ed-889f-43d4bb723744",
   "yachtType": [
     "Gulet"
@@ -74,7 +74,7 @@
     "cruisingCapacity": 36,
     "builtYear": 2013,
     "architect": "",
-    "refitYear": 2024,
+    "refitYear": 2026,
     "topSpeed": "",
     "cruiseSpeed": 10,
     "fuelCapacity": "",
@@ -171,61 +171,45 @@
   },
   "crew": [],
   "pricing": {
-    "weekPricingFrom": {
+    "dayPricingFrom": {
       "currency": "EUR",
-      "price": 4200000,
+      "price": 600000,
       "displayCurrency": "EUR",
-      "displayPrice": 4200000,
-      "unit": "WEEK"
+      "displayPrice": 600000,
+      "unit": "DAY"
     },
-    "weekPricingTo": {
+    "dayPricingTo": {
       "currency": "EUR",
-      "price": 4900000,
+      "price": 700000,
       "displayCurrency": "EUR",
-      "displayPrice": 4900000,
-      "unit": "WEEK"
+      "displayPrice": 700000,
+      "unit": "DAY"
     },
     "pricingInfo": [
       {
-        "name": "Off-Season",
+        "name": "Low-Season",
         "effectiveDates": [
           {
-            "from": "2026-04-01T00:00:00.000Z",
+            "from": "2027-04-01T00:00:00.000Z",
             "to": "2027-05-31T23:59:59.999Z"
           },
           {
-            "from": "2027-04-01T00:00:00.000Z",
-            "to": "2028-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2028-04-01T00:00:00.000Z",
-            "to": "2029-05-31T23:59:59.999Z"
-          },
-          {
-            "from": "2026-10-01T00:00:00.000Z",
-            "to": "2027-10-31T23:59:59.999Z"
-          },
-          {
             "from": "2027-10-01T00:00:00.000Z",
-            "to": "2028-10-31T23:59:59.999Z"
-          },
-          {
-            "from": "2028-10-01T00:00:00.000Z",
-            "to": "2029-10-31T23:59:59.999Z"
+            "to": "2027-10-31T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 4200000,
+          "charterFee": 600000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 4200000,
-              "amount": 4200000,
+              "unitPrice": 600000,
+              "amount": 600000,
               "conditions": "-",
               "taxRate": {
                 "label": "VAT",
@@ -233,9 +217,9 @@
               }
             }
           ],
-          "total": 5040000,
-          "subTotal": 4200000,
-          "totalTax": 840000
+          "total": 720000,
+          "subTotal": 600000,
+          "totalTax": 120000
         },
         "inclusionZones": [
           {
@@ -315,45 +299,29 @@
         "petsAllowed": false
       },
       {
-        "name": "Low-Season",
+        "name": "Mid-Season",
         "effectiveDates": [
           {
-            "from": "2026-06-01T00:00:00.000Z",
+            "from": "2027-06-01T00:00:00.000Z",
             "to": "2027-06-30T23:59:59.999Z"
           },
           {
-            "from": "2027-06-01T00:00:00.000Z",
-            "to": "2028-06-30T23:59:59.999Z"
-          },
-          {
-            "from": "2028-06-01T00:00:00.000Z",
-            "to": "2029-06-30T23:59:59.999Z"
-          },
-          {
-            "from": "2026-09-30T00:00:00.000Z",
+            "from": "2027-09-01T00:00:00.000Z",
             "to": "2027-09-30T23:59:59.999Z"
-          },
-          {
-            "from": "2027-09-30T00:00:00.000Z",
-            "to": "2028-09-30T23:59:59.999Z"
-          },
-          {
-            "from": "2028-09-30T00:00:00.000Z",
-            "to": "2029-09-30T23:59:59.999Z"
           }
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 4550000,
+          "charterFee": 650000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 4550000,
-              "amount": 4550000,
+              "unitPrice": 650000,
+              "amount": 650000,
               "conditions": "",
               "taxRate": {
                 "label": "VAT",
@@ -361,9 +329,9 @@
               }
             }
           ],
-          "total": 5460000,
-          "subTotal": 4550000,
-          "totalTax": 910000
+          "total": 780000,
+          "subTotal": 650000,
+          "totalTax": 130000
         },
         "inclusionZones": [
           {
@@ -452,16 +420,16 @@
         ],
         "pricing": {
           "currency": "EUR",
-          "charterFee": 4900000,
+          "charterFee": 700000,
           "inputAmountTaxed": "EXCLUSIVE",
           "note": "",
-          "unit": "WEEK",
+          "unit": "DAY",
           "lineItems": [
             {
               "item": "Charter Fee",
               "quantity": 1,
-              "unitPrice": 4900000,
-              "amount": 4900000,
+              "unitPrice": 700000,
+              "amount": 700000,
               "taxRate": {
                 "label": "VAT",
                 "value": 0.2
@@ -469,9 +437,9 @@
               "conditions": ""
             }
           ],
-          "total": 5880000,
-          "subTotal": 4900000,
-          "totalTax": 980000
+          "total": 840000,
+          "subTotal": 700000,
+          "totalTax": 140000
         },
         "inclusionZones": [
           {
