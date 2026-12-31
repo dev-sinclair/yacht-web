@@ -8239,32 +8239,6 @@
     ]
   },
   {
-    "uri": "c::39480359087::vessel::8bea7900-e7bd-11f0-9a46-0d14717cce0d",
-    "slug": "tamurel-ii",
-    "name": "TAMUREL II",
-    "hero": "/media/media::image::a::vessel::8bea7900-e7bd-11f0-9a46-0d14717cce0d::assets::0039b5f0-e7be-11f0-b096-5be3d91a22dd/{imageVariant}",
-    "length": 27,
-    "sleeps": 7,
-    "cabins": 3,
-    "builtYear": 2004,
-    "builder": "Alfamarine",
-    "yachtType": [
-      "Motor"
-    ],
-    "dayPricingFrom": 380000,
-    "weekPricingFrom": 3000000,
-    "currency": "EUR",
-    "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
-    ]
-  },
-  {
     "uri": "c::8294320436::vessel::260a42c0-1ba0-11f1-8c88-73b19f1925aa",
     "slug": "funky-choice",
     "name": "FUNKY CHOICE",
@@ -8286,6 +8260,32 @@
       "summer-2027",
       "summer-2028",
       "summer-2029",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
+    "uri": "c::39480359087::vessel::8bea7900-e7bd-11f0-9a46-0d14717cce0d",
+    "slug": "tamurel-ii",
+    "name": "TAMUREL II",
+    "hero": "/media/media::image::a::vessel::8bea7900-e7bd-11f0-9a46-0d14717cce0d::assets::0039b5f0-e7be-11f0-b096-5be3d91a22dd/{imageVariant}",
+    "length": 27,
+    "sleeps": 7,
+    "cabins": 3,
+    "builtYear": 2004,
+    "builder": "Alfamarine",
+    "yachtType": [
+      "Motor"
+    ],
+    "dayPricingFrom": 380000,
+    "weekPricingFrom": 3000000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
       "winter-2026",
       "winter-2027",
       "winter-2028"
@@ -10241,6 +10241,33 @@
     ]
   },
   {
+    "uri": "c::8275378522::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7",
+    "slug": "endless-horizon",
+    "name": "ENDLESS HORIZON",
+    "hero": "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c491d910-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+    "length": 24.4,
+    "sleeps": 8,
+    "cabins": 4,
+    "builtYear": 2022,
+    "builder": "Sunreef Yachts",
+    "yachtType": [
+      "Sailing",
+      "Catamaran"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 8700000,
+    "currency": "USD",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "summer-2029",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
+    ]
+  },
+  {
     "uri": "c::7819240017::vessel::d08102f0-f2df-11f0-a15f-b193ead1d7fe",
     "slug": "afforded-leisure",
     "name": "AFFORDED LEISURE",
@@ -11906,13 +11933,7 @@
     "weekPricingFrom": 2500000,
     "currency": "EUR",
     "seasons": [
-      "summer-2026",
-      "summer-2027",
-      "summer-2028",
-      "winter-2025",
-      "winter-2026",
-      "winter-2027",
-      "winter-2028"
+      "summer-2027"
     ]
   },
   {
@@ -22494,6 +22515,33 @@
       "winter-2025",
       "winter-2026",
       "winter-2027"
+    ]
+  },
+  {
+    "uri": "c::8275378522::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7",
+    "slug": "athena-blu",
+    "name": "ATHENA BLU",
+    "hero": "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b605aee0-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+    "length": 15.35,
+    "sleeps": 10,
+    "cabins": 5,
+    "builtYear": 2025,
+    "builder": "Lagoon",
+    "yachtType": [
+      "Sailing",
+      "Catamaran"
+    ],
+    "dayPricingFrom": null,
+    "weekPricingFrom": 1450000,
+    "currency": "EUR",
+    "seasons": [
+      "summer-2026",
+      "summer-2027",
+      "summer-2028",
+      "winter-2025",
+      "winter-2026",
+      "winter-2027",
+      "winter-2028"
     ]
   },
   {

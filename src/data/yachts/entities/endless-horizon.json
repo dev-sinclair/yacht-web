@@ -1,0 +1,344 @@
+{
+  "lastModified": null,
+  "uri": "c::8275378522::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7",
+  "yachtType": [
+    "Sailing",
+    "Catamaran"
+  ],
+  "description": "ENDLESS HORIZON is a 24.4m / 80ft Catamaran Luxury Yacht built in 2022 by Sunreef Yachts. Sleeping 8 guests in 4 cabins and with a crew of 4. Cruising at 8.00 kn/ph with a top speed of 10.00 kn/ph. The guest cabin comprise of a Master cabin with king size bed, and three double cabins with queen size beds, all with en-suite bathroom facilities.\n",
+  "blueprint": {
+    "name": "ENDLESS HORIZON",
+    "images": [
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c491d910-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c493fbf0-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c4935fb0-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c4907980-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c48ef2e0-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c48ea4c0-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c48d6c40-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c4924e40-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c4929c60-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c48fb631-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c490eeb0-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c4942300-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c48fb630-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c4913cd0-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c4902b60-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}",
+      "/media/media::image::a::vessel::62897b80-a6d8-11f1-835b-95d84e67f5b7::assets::c49115c0-a6da-11f1-a0b7-5b8a3fa8099c/{imageVariant}"
+    ],
+    "make": "Sunreef Yachts",
+    "maxCrew": 4,
+    "sleeps": 8,
+    "basePort": {
+      "uri": "a::place::a0201b56-b3ee-11ed-8a74-325096b39f47",
+      "name": "Tortola",
+      "coordinates": {
+        "latitude": 18.4335216,
+        "longitude": -64.63325746
+      },
+      "country": "British Virgin Islands"
+    },
+    "builtYear": 2022,
+    "topSpeed": 10,
+    "cruiseSpeed": 8,
+    "cabinLayout": [
+      {
+        "label": "Master Cabin",
+        "value": "1"
+      },
+      {
+        "label": "Double Cabins",
+        "value": "3"
+      }
+    ],
+    "cabins": 4,
+    "bathrooms": 4,
+    "length": 24.4,
+    "beam": 11.5,
+    "draft": 2.2,
+    "hullType": "Catamaran",
+    "engines": "2x John Deere 270hp",
+    "amenities": [
+      {
+        "label": "Air conditioning"
+      },
+      {
+        "label": "Bimini"
+      },
+      {
+        "label": "BBQ"
+      },
+      {
+        "label": "Deck Shower"
+      },
+      {
+        "label": "Hair Dryers"
+      },
+      {
+        "label": "Ice Maker"
+      },
+      {
+        "label": "Generator"
+      },
+      {
+        "label": "Inverter"
+      },
+      {
+        "label": "Water makers"
+      },
+      {
+        "label": "Wet bars"
+      },
+      {
+        "label": "Wine Fridges"
+      },
+      {
+        "label": "Drink/Beer Fridges"
+      }
+    ],
+    "toys": [
+      {
+        "label": "Water Skis Adult"
+      },
+      {
+        "label": "Kayaks - 2 Man",
+        "quantity": "2"
+      },
+      {
+        "label": "Swim Platform"
+      },
+      {
+        "label": "Side boarding ladder"
+      },
+      {
+        "label": "Snorkel Gear"
+      },
+      {
+        "label": "Wakeboards",
+        "quantity": "1"
+      },
+      {
+        "label": "Sea Bobs",
+        "quantity": "2"
+      },
+      {
+        "label": "Fishing Gear"
+      },
+      {
+        "label": "Tube",
+        "quantity": "1"
+      },
+      {
+        "label": "Under Water Camera"
+      },
+      {
+        "label": "Under Water Video"
+      },
+      {
+        "label": "Stand-up Paddle Boards",
+        "quantity": "2"
+      },
+      {
+        "label": "Foldable bicycles",
+        "quantity": "3"
+      },
+      {
+        "label": "Floating 10x10 Bote hangout"
+      },
+      {
+        "label": "E-Foil",
+        "quantity": "2"
+      }
+    ],
+    "entertainment": [
+      "Onboard WIFI",
+      "Salon TV/DVD",
+      "Salon Stereo/Music",
+      "iPod/MP3 Hookups",
+      "Videos",
+      "CDs/Music",
+      "DVDs/Movies",
+      "Books",
+      "Board Games",
+      "STARLINK"
+    ],
+    "tenders": [
+      "Highfield Patrol 520 100hp Honda"
+    ]
+  },
+  "crew": [],
+  "pricing": {
+    "weekPricingFrom": {
+      "currency": "USD",
+      "price": 8700000,
+      "displayCurrency": "USD",
+      "displayPrice": 8700000,
+      "unit": "WEEK"
+    },
+    "weekPricingTo": {
+      "currency": "USD",
+      "price": 9200000,
+      "displayCurrency": "USD",
+      "displayPrice": 9200000,
+      "unit": "WEEK"
+    },
+    "pricingInfo": [
+      {
+        "name": "High Season",
+        "effectiveDates": [
+          {
+            "from": "2026-05-01T00:00:00.000Z",
+            "to": "2027-04-30T23:59:59.999Z"
+          },
+          {
+            "from": "2027-05-01T00:00:00.000Z",
+            "to": "2028-04-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-05-01T00:00:00.000Z",
+            "to": "2029-04-30T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "USD",
+          "charterFee": 9200000,
+          "inputAmountTaxed": "INCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 9200000,
+              "amount": 9200000,
+              "conditions": "VAT is Included"
+            }
+          ],
+          "total": 9200000,
+          "subTotal": 9200000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Bahamas",
+            "type": "Sovereign country",
+            "category": [
+              "North America",
+              "Caribbean",
+              "Bahamas"
+            ],
+            "coordinates": [
+              -76.40805957420893,
+              24.072061577895774
+            ],
+            "bbox": [
+              -79.83764648437501,
+              20.58136735381002,
+              -72.58666992187501,
+              27.459539332717906
+            ]
+          },
+          {
+            "label": "British Virgin Is.",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "British Virgin Is."
+            ],
+            "coordinates": [
+              -64.49227394002254,
+              18.551988899151098
+            ],
+            "bbox": [
+              -64.78706359863283,
+              18.316070168322522,
+              -64.22744750976564,
+              18.817267538160497
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "Low Season",
+        "effectiveDates": [
+          {
+            "from": "2027-05-01T00:00:00.000Z",
+            "to": "2027-10-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-05-01T00:00:00.000Z",
+            "to": "2028-10-31T23:59:59.999Z"
+          },
+          {
+            "from": "2029-05-01T00:00:00.000Z",
+            "to": "2029-10-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "USD",
+          "charterFee": 8700000,
+          "inputAmountTaxed": "INCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 8700000,
+              "amount": 8700000,
+              "conditions": "VAT is Included"
+            }
+          ],
+          "total": 8700000,
+          "subTotal": 8700000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "Bahamas",
+            "type": "Sovereign country",
+            "category": [
+              "North America",
+              "Caribbean",
+              "Bahamas"
+            ],
+            "coordinates": [
+              -76.40805957420893,
+              24.072061577895774
+            ],
+            "bbox": [
+              -79.83764648437501,
+              20.58136735381002,
+              -72.58666992187501,
+              27.459539332717906
+            ]
+          },
+          {
+            "label": "British Virgin Is.",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "British Virgin Is."
+            ],
+            "coordinates": [
+              -64.49227394002254,
+              18.551988899151098
+            ],
+            "bbox": [
+              -64.78706359863283,
+              18.316070168322522,
+              -64.22744750976564,
+              18.817267538160497
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      }
+    ]
+  }
+}

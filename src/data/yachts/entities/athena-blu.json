@@ -1,0 +1,356 @@
+{
+  "lastModified": null,
+  "uri": "c::8275378522::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7",
+  "yachtType": [
+    "Sailing",
+    "Catamaran"
+  ],
+  "description": "Winter Operating Area: St. Martin, Anguilla, St. Barth's\nSummer Operating Area: Greece, Ionian Islands\n\nATHENA BLU is a 15.35m / 50ft Catamaran Luxury Yacht built in 2025 by Lagoon. Sleeping 10 guests in 5 cabins and with a crew of 2. The guest cabins comprise of five queen cabins.",
+  "blueprint": {
+    "name": "ATHENA BLU",
+    "images": [
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b605aee0-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b60783a0-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b603b310-04ee-11f2-a29d-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b60316d0-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6042840-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6073580-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b60316d0-04ee-11f2-a29d-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b61195c0-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6075c90-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6047660-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6067230-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b60539b0-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6042841-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b60364f0-04ee-11f2-a29d-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6062411-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b605d5f0-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6062410-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b606e760-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6047661-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b60c8cb0-04ee-11f2-a29e-e98bceda2814/{imageVariant}",
+      "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::b6027a90-04ee-11f2-a29d-e98bceda2814/{imageVariant}"
+    ],
+    "make": "Lagoon",
+    "model": "Lagoon 51",
+    "maxCrew": 2,
+    "sleeps": 10,
+    "basePort": {
+      "name": "Marigot, Saint Martin",
+      "coordinates": {
+        "longitude": -63.082125,
+        "latitude": 18.066352
+      }
+    },
+    "builtYear": 2025,
+    "cabinLayout": [
+      {
+        "label": "Queen Cabins",
+        "value": "5"
+      }
+    ],
+    "cabins": 5,
+    "bathrooms": 4,
+    "length": 15.35,
+    "beam": 8.1,
+    "draft": 1.4,
+    "hullType": "Catamaran",
+    "amenities": [
+      {
+        "label": "Air conditioning"
+      },
+      {
+        "label": "BBQ"
+      },
+      {
+        "label": "Bimini"
+      },
+      {
+        "label": "Deck Shower"
+      },
+      {
+        "label": "Generator"
+      },
+      {
+        "label": "Hair Dryers"
+      },
+      {
+        "label": "Hammock"
+      },
+      {
+        "label": "Ice Maker"
+      },
+      {
+        "label": "Inverter"
+      },
+      {
+        "label": "Port/Hatches"
+      },
+      {
+        "label": "Sun Awning"
+      },
+      {
+        "label": "Board Games"
+      },
+      {
+        "label": "Books"
+      },
+      {
+        "label": "Water Maker"
+      },
+      {
+        "label": "Generator"
+      },
+      {
+        "label": "Solar Panel"
+      }
+    ],
+    "toys": [
+      {
+        "label": "Fishing Gear"
+      },
+      {
+        "label": "Sea Bobs"
+      },
+      {
+        "label": "Snorkel Gear"
+      },
+      {
+        "label": "Stand-up Paddle Boards"
+      },
+      {
+        "label": "Hydraulic Swim Platform"
+      },
+      {
+        "label": "Tube"
+      },
+      {
+        "label": "Water Skis Kids"
+      }
+    ],
+    "entertainment": [
+      "Onboard Internet",
+      "Salon Stereo/Music",
+      "CDs/Music"
+    ],
+    "tenders": [
+      "Dinghy"
+    ]
+  },
+  "crew": [
+    {
+      "name": "Kiriakos Botonis",
+      "avatar": "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::3a0e2600-04ee-11f2-a29d-e98bceda2814/{imageVariant}",
+      "role": "Captain",
+      "bio": "Nationality: Canadian\nLanguages: English, Greek\n\nBorn and raised in Toronto, Canada, with deep Greek roots, and is fluent in both English and Greek. From a young age, Greece played a huge role in his life. Almost every summer was spent surrounded by the sea, island villages, fishing boats, family, food, and the lifestyle that comes with living close to the water. Leaving at the end of each summer was never easy and always left him wanting more time in the place that felt most like home.\nAt just 19 years old, Chris built a successful high end landscaping company serving high net worth homeowners and commercial properties. Building that business taught him discipline, leadership, attention to detail, and the importance of delivering exceptional service. Combined with his Greek upbringing, hospitality and making people feel welcomed came naturally to him.\nAt 22 years old, while sitting in Fiskardo Marina in Kefalonia, he noticed a man relaxing on a sailing catamaran with an Australian flag hanging off the stern. It hit him that this man had sailed halfway across the world and looked completely relaxed, free, and at peace. That moment inspired Chris to start learning how to sail.\nWhat began as curiosity quickly became a passion and eventually a lifestyle. Over the years, Chris has sailed thousands of nautical miles throughout the Mediterranean and Caribbean and now sails Athena Blu across the Atlantic between Europe and the Caribbean each year.\nChris enjoys sharing that lifestyle and knowledge with guests along the way, whether it’s the basics of sailing, weather, fishing, island history, or discovering hidden places away from the crowds. Athena Blu was built to create experiences that feel authentic, relaxed, adventurous, and connected to the ocean and local culture. He values good energy on board, attention to detail, genuine hospitality, and creating an atmosphere where people can slow down, connect, and enjoy the experience together. Over time, strangers become friends, crews become families, and the memories created at sea last long after the trip ends."
+    },
+    {
+      "name": "Amanda Pearson",
+      "avatar": "/media/media::image::a::vessel::817fee50-04ea-11f2-96d3-a32e398dbdc7::assets::a2026460-04ee-11f2-a29d-e98bceda2814/{imageVariant}",
+      "role": "Captain",
+      "bio": "Nationality: Canadian\nLanguages: English\n\nGrowing up in Canada, Amanda developed a deep passion for adventure, travel, and life on the water from an early age. Her sailing journey began in 2021 while exploring the Caribbean, where she quickly fell in love with the freedom and lifestyle that sailing offers. Soon after, she completed both her basic and intermediate sailing certifications and began building hands-on experience aboard charter yachts throughout the islands.\n\nAmanda first entered the yachting industry working as a hostess aboard a monohull yacht, where she discovered her passion for creating unforgettable guest experiences through attentive service, beautiful presentation, and exceptional cuisine. In 2025, she joined Athena Blu, combining her love for hospitality, luxury travel, and sailing into a boutique charter experience focused on adventure, comfort, and personalized service.\nCooking has always been one of Amanda’s greatest passions. She studied culinary arts in Toronto, Canada, and continues to expand her knowledge through ongoing culinary courses and training focused on international cuisine, modern techniques, and elevated presentation. Her dream is to one day continue her culinary education at the world-renowned Le Cordon Bleu.\nInspired by Mediterranean flavors, fresh local ingredients, and healthy coastal cuisine, Amanda enjoys creating meals that are both refined and welcoming, tailored to each guest’s preferences.\nAmanda brings a warm, welcoming energy onboard and genuinely loves creating experiences that make guests feel comfortable, cared for, and connected to the journey. She believes some of the best moments in life happen around the table, at sea, or discovering places that most travelers never get to see. From preparing fresh, thoughtfully crafted meals to sharing stories, and unforgettable sunsets, Amanda puts her heart into every detail of the experience. Her goal is for every guest to leave not only with incredible memories, but feeling like they truly lived the destination rather than simply visited it."
+    }
+  ],
+  "pricing": {
+    "weekPricingFrom": {
+      "currency": "EUR",
+      "price": 1450000,
+      "displayCurrency": "EUR",
+      "displayPrice": 1450000,
+      "unit": "WEEK"
+    },
+    "weekPricingTo": {
+      "currency": "USD",
+      "price": 2500000,
+      "displayCurrency": "USD",
+      "displayPrice": 2500000,
+      "unit": "WEEK"
+    },
+    "pricingInfo": [
+      {
+        "name": "Winter: Caribbean - Weekly Rate",
+        "effectiveDates": [
+          {
+            "from": "2026-11-01T00:00:00.000Z",
+            "to": "2027-04-30T23:59:59.999Z"
+          },
+          {
+            "from": "2027-11-01T00:00:00.000Z",
+            "to": "2028-04-30T23:59:59.999Z"
+          },
+          {
+            "from": "2028-11-01T00:00:00.000Z",
+            "to": "2029-04-30T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "USD",
+          "charterFee": 2500000,
+          "inputAmountTaxed": "INCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 2500000,
+              "amount": 2500000,
+              "conditions": "VAT is Included"
+            },
+            {
+              "item": "APA",
+              "conditions": "",
+              "quantity": 0.25,
+              "unitPrice": 2500000,
+              "amount": 625000
+            }
+          ],
+          "total": 3125000,
+          "subTotal": 3125000,
+          "totalTax": 0
+        },
+        "inclusionZones": [
+          {
+            "label": "St-Martin",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Martin"
+            ],
+            "coordinates": [
+              -63.03917430829937,
+              18.087081908871948
+            ],
+            "bbox": [
+              -63.14684,
+              18.033391,
+              -62.96607971191407,
+              18.13231194655747
+            ]
+          },
+          {
+            "label": "Anguilla",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "Anguilla"
+            ],
+            "coordinates": [
+              -63.18716856601395,
+              18.349638664155183
+            ],
+            "bbox": [
+              -63.47351074218751,
+              18.117139572348528,
+              -62.76214599609376,
+              18.630629930377246
+            ]
+          },
+          {
+            "label": "St-Barthélemy",
+            "type": "Dependency",
+            "category": [
+              "North America",
+              "Caribbean",
+              "St-Barthélemy"
+            ],
+            "coordinates": [
+              -62.84067778842013,
+              17.898804511167977
+            ],
+            "bbox": [
+              -62.875439453125,
+              17.875195312499997,
+              -62.799707031249994,
+              17.922265624999994
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      },
+      {
+        "name": "Summer: Mediterranean - Weekly Rate",
+        "effectiveDates": [
+          {
+            "from": "2026-01-01T00:00:00.000Z",
+            "to": "2026-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2027-01-01T00:00:00.000Z",
+            "to": "2027-12-31T23:59:59.999Z"
+          },
+          {
+            "from": "2028-01-01T00:00:00.000Z",
+            "to": "2028-12-31T23:59:59.999Z"
+          }
+        ],
+        "pricing": {
+          "currency": "EUR",
+          "charterFee": 1450000,
+          "inputAmountTaxed": "INCLUSIVE",
+          "note": "",
+          "unit": "WEEK",
+          "lineItems": [
+            {
+              "item": "Charter Fee",
+              "quantity": 1,
+              "unitPrice": 1450000,
+              "amount": 1450000,
+              "conditions": "VAT is Included",
+              "taxRate": {
+                "label": "VAT",
+                "value": 0.12
+              }
+            }
+          ],
+          "total": 1450000,
+          "subTotal": 1450000,
+          "totalTax": 174000
+        },
+        "inclusionZones": [
+          {
+            "label": "Greece",
+            "type": "Sovereign country",
+            "category": [
+              "Europe",
+              "Southern Europe",
+              "Greece"
+            ],
+            "coordinates": [
+              24.208266084703272,
+              38.07874263978093
+            ],
+            "bbox": [
+              19.333190917968754,
+              34.337078172828036,
+              28.475189208984375,
+              41.44066745847661
+            ]
+          },
+          {
+            "label": "Ionian Sea",
+            "type": "Custom Area",
+            "category": [
+              "Ionian Sea"
+            ],
+            "coordinates": [
+              18.523506214085312,
+              38.039692558677544
+            ],
+            "bbox": [
+              15.099368116931942,
+              36.46281342217971,
+              23.183474155375762,
+              40.51357392024279
+            ]
+          }
+        ],
+        "exclusionZones": [],
+        "petsAllowed": false
+      }
+    ]
+  }
+}
